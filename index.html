@@ -137,7 +137,7 @@ button.pri{background:linear-gradient(90deg,#60a5fa,#a855f7);border:none;color:#
 .bar{height:8px;border-radius:4px;background:#ef444455;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:#22c55e}
 .lnk .r{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:4px 0;border-bottom:1px solid #ffffff12;font-size:14px}.lnk .r b{text-align:left}
 .xr{font-size:12px;font-weight:700;margin-top:2px}
-.nitem{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px;background:#ffffff06}.nitem.big{border-color:#f59e0b}.nitem h4{margin:2px 0 4px;font-size:17px;line-height:1.4}.nitem .nd{font-size:12.5px;color:var(--mut,#8b96ad)}.nitem p{margin:8px 0;line-height:1.6;font-size:15px}.nitem .lab{font-weight:700;margin-top:10px;font-size:15px}.nitem ul{margin:4px 0;padding-right:18px}.nitem li{margin:3px 0;line-height:1.55;font-size:14.5px}.nitem .src a{color:#93c5fd;font-size:12.5px;word-break:break-all}
+.nitem{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px;background:#ffffff06}.nitem.big{border-color:#f59e0b;direction:rtl;unicode-bidi:normal;font-size:inherit;font-weight:inherit}.nitem h4{margin:2px 0 4px;font-size:17px;line-height:1.4}.nitem .nd{font-size:12.5px;color:var(--mut,#8b96ad)}.nitem p{margin:8px 0;line-height:1.6;font-size:15px}.nitem .lab{font-weight:700;margin-top:10px;font-size:15px}.nitem ul{margin:4px 0;padding-right:18px}.nitem li{margin:3px 0;line-height:1.55;font-size:14.5px}.nitem .src a{color:#93c5fd;font-size:12.5px;word-break:break-all}
 .hrow{border-right:4px solid var(--line);padding:6px 10px 8px;margin:10px 0;background:#ffffff05;border-radius:8px}.hrow.hup{border-right-color:#22c55e}.hrow.hdown{border-right-color:#ef4444}.hrow .hd{font-size:12.5px;color:var(--mut,#8b96ad)}.hrow b.t{display:block;font-size:15.5px;margin:2px 0}.hrow div{font-size:14px;line-height:1.55;margin:2px 0}.hrow .src a{color:#93c5fd;font-size:12px}
 .hsep{font-weight:700;margin:14px 0 4px;color:var(--mut,#8b96ad);font-size:14px}
 #newsModal .box{width:min(560px,94vw);max-height:86vh;overflow:auto}
@@ -2197,15 +2197,17 @@ function updateNewsBtn(){
 function newsItemHtml(x,open){
   const nm=sym=>{ const s=S.symbols.find(y=>y.sym===sym); return s?s.name:sym; };
   const mine=(x.assets||[]).filter(a=>S.symbols.some(y=>y.sym===a.sym));
+  // +4.7% / -1.45% shown left-to-right and colored, so the sign stays in front of the number inside Hebrew text
+  const nn=t=>esc(t).replace(/([+-])(\d[\d.,]*%)/g,(m,sg,n)=>`<b dir="ltr" class="${sg==='+'?'up':'down'}">${sg}${n}</b>`);
   return `<div class="nitem ${x.level==='big'?'big':''}">
     <div class="nd">${esc(x.when||x.date||'')}${x.level==='big'?' · ⚠️ דרמטי':''}</div>
     <h4>${esc(x.title)}</h4>
-    <p>${esc(x.what||'')}</p>
-    ${open?`${(x.why||[]).length?`<div class="lab">למה זה קרה</div><ul>${x.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:''}
+    <p>${nn(x.what||'')}</p>
+    ${open?`${(x.why||[]).length?`<div class="lab">למה זה קרה</div><ul>${x.why.map(w=>`<li>${nn(w)}</li>`).join('')}</ul>`:''}
     ${x.past||x.impact?`<p class="hint">💡 מה קרה בעבר אחרי יום כזה, ואיך זה יכול להשפיע – בחלונית התובנות.</p>`:''}
-    ${mine.length?`<div class="lab">המניות שלך</div><ul>${mine.map(a=>`<li><b>${esc(nm(a.sym))}</b> – ${esc(a.note)}</li>`).join('')}</ul>`:''}
-    ${x.unsure?`<p class="hint">❓ ${esc(x.unsure)}</p>`:''}
-    ${(x.sources||[]).length?`<div class="lab">מקורות</div><div class="src">${x.sources.map(c=>`<div><a href="${esc(c.u)}" target="_blank" rel="noopener">${esc(c.t)}</a></div>`).join('')}</div>`:''}`
+    ${mine.length?`<div class="lab">המניות שלך</div><ul>${mine.map(a=>`<li><b>${esc(nm(a.sym))}</b> – ${nn(a.note)}</li>`).join('')}</ul>`:''}
+    ${x.unsure?`<p class="hint">❓ ${nn(x.unsure)}</p>`:''}
+    ${(x.sources||[]).length?`<div class="lab">מקורות</div><div class="src">${x.sources.map(c=>`<div><a dir="auto" href="${esc(c.u)}" target="_blank" rel="noopener">${esc(c.t)}</a></div>`).join('')}</div>`:''}`
     :`<button class="nopen" data-id="${esc(x.id)}">להסבר המלא</button>`}
   </div>`;
 }
@@ -2238,7 +2240,7 @@ function renderNews(){
   markSeen(items.map(x=>x.id)); updateNewsBtn();
 }
 const insNums=t=>esc(t).replace(/([+-])(\d[\d.,]*%)/g,(m,sg,n)=>`<b dir="ltr" class="${sg==='+'?'up':'down'}">${sg}${n}</b>`);
-const insSrc=a=>(a||[]).length?`<div class="src">${a.map(c=>`<a href="${esc(c.u)}" target="_blank" rel="noopener">${esc(c.t)}</a>`).join(' · ')}</div>`:'';
+const insSrc=a=>(a||[]).length?`<div class="src">${a.map(c=>`<a dir="auto" href="${esc(c.u)}" target="_blank" rel="noopener">${esc(c.t)}</a>`).join(' · ')}</div>`:'';
 function renderInsights(){
   const N=NEWS||{}, H=N.history||[], hid=new Map(H.map(h=>[h.id,h]));
   const d=x=>{ const [y,m,dd]=(x.date||'').split('-'); return dd?`${dd}/${m}`:esc(x.date||''); };
@@ -2260,7 +2262,7 @@ function renderHistory(){
   const d=x=>{ const [y,m,dd]=(x.date||'').split('-'); return dd?`${dd}/${m}/${y}`:esc(x.date||''); };
   const row=x=>`<div class="hrow ${x.dir==='up'?'hup':'hdown'}"><div class="hd">${d(x)} · <span class="${x.dir==='up'?'up':'down'}">${x.dir==='up'?'▲ עלייה חדה':'▼ נפילה חדה'}</span></div><b class="t">${esc(x.title)}</b>
     ${x.move?`<div>📊 ${nums(x.move)}</div>`:''}${x.cause?`<div>❔ <b>למה:</b> ${esc(x.cause)}</div>`:''}${x.after?`<div>⏩ <b>מה קרה אחר כך:</b> ${nums(x.after)}</div>`:''}
-    ${(x.src||[]).length?`<div class="src">${x.src.map(c=>`<a href="${esc(c.u)}" target="_blank" rel="noopener">${esc(c.t)}</a>`).join(' · ')}</div>`:''}</div>`;
+    ${(x.src||[]).length?`<div class="src">${x.src.map(c=>`<a dir="auto" href="${esc(c.u)}" target="_blank" rel="noopener">${esc(c.t)}</a>`).join(' · ')}</div>`:''}</div>`;
   const recent=H.filter(x=>!x.record), rec=H.filter(x=>x.record);
   $('newsHist').innerHTML=`<div class="panel"><h3 style="margin:0 0 6px">📜 היסטוריה שהשפיעה</h3>
     <p class="hint">תקציר של ימים עם עליות או נפילות חדות – ומה קרה אחריהם. הימים האלה נשמרים, וכל עדכון חדשות חדש משווה אליהם.</p>
