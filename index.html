@@ -162,6 +162,7 @@ button.pri{background:linear-gradient(90deg,#60a5fa,#a855f7);border:none;color:#
 .card.gannhot{animation:pulse 1.3s ease-in-out infinite;border-color:#f59e0b}
 .hotb{display:table;border-radius:10px;padding:1px 8px;font-size:11px;font-weight:700;margin-top:5px}
 .hotb.hup{background:#22c55e;color:#062}.hotb.hdown{background:#ef4444;color:#fff}
+.anomb{border-color:#ef4444!important;color:#fecaca}.anomb .cnt,#anomCnt{background:#ef4444;color:#fff}.abox{border:1px solid #ef4444;background:#ef444414;border-radius:12px;padding:10px 12px;margin:8px 0}.abox h4{margin:0 0 6px;color:#fca5a5;font-size:16px}.aflag{margin:6px 0;line-height:1.55;font-size:14px}.aflag b{color:#fecaca}.acard{cursor:pointer}
 .cnt{display:inline-block;background:#f59e0b;color:#111;border-radius:10px;padding:0 7px;font-weight:700;margin-right:4px}
 #gannAlert{cursor:pointer}
 .btnlink{display:inline-block;text-decoration:none;border-radius:8px;padding:7px 12px;font-size:14px}
@@ -177,6 +178,7 @@ button.pri{background:linear-gradient(90deg,#60a5fa,#a855f7);border:none;color:#
     <button id="gannBtn">📐 גאן</button>
     <button id="dowBtn">📊 דאו</button>
     <button id="moodBtn">🌡️ <span id="moodLbl">מצב השוק</span></button>
+    <button id="anomBtn" class="anomb">🚨 חריג <span class="cnt hidden" id="anomCnt"></span></button>
     <button id="newsBtn">📰 חדשות <span class="cnt hidden" id="newsCnt"></span></button>
     <button id="insBtn">💡 תובנות</button>
     <button id="diaBtn">💎 היהלום <span class="cnt hidden" id="diaCnt"></span></button>
@@ -274,6 +276,13 @@ button.pri{background:linear-gradient(90deg,#60a5fa,#a855f7);border:none;color:#
       <div id="newsMoves"></div>
     </div>
     <div id="newsList"></div>
+  </section>
+  <section id="anom" class="hidden">
+    <div class="panel">
+      <div class="row" style="justify-content:space-between"><h2 style="margin:0;color:#f87171">🚨 חריג – מה מוזר במניות</h2><button id="anomBack">→ חזרה</button></div>
+      <p class="hint">כאן מופיעות מניות שיש בהן משהו לא רגיל: הוצאות גבוהות מההכנסות, הפסד גדול, צמיחה או ירידה חריגה, רווח חד־פעמי, מסחר ער מהרגיל או ירידה חדה מהשיא. זה לא אומר "טוב" או "רע" – רק "שווה לשים לב". לחיצה על מניה פותחת אותה.</p>
+    </div>
+    <div id="anomBody"></div>
   </section>
   <section id="insights" class="hidden">
     <div class="panel">
@@ -686,7 +695,7 @@ async function refreshQuotesInner(){
         const arr=S.ticks[s]=S.ticks[s]||[];
         arr.push([Date.now(), price]); if(arr.length>MAX_TICKS) arr.splice(0,arr.length-MAX_TICKS);
       }
-      save('quotes','ticks'); renderGrid(); if(cur && ch.includes(cur)) renderDetail();
+      save('quotes','ticks'); renderGrid(); try{ updateAnomBtn(); }catch(e){} if(cur && ch.includes(cur)) renderDetail();
       if(cur && ch.includes(cur) && range==='ticks') loadIntra(cur).then(()=>{ if(cur&&range==='ticks') renderDetail(); }).catch(()=>{});
     }catch(e){ errs.push(ch.join(',')+': '+e.message); }
   }
@@ -1977,8 +1986,8 @@ $('askCancel').onclick=()=>history.back();
 
 /* ---------- detail ---------- */
 let cur=null, range='90', chart=null, series=[];
-const VIEWS=['trend','risk','gann','dow','diamond','news','insights','alerts','mood'];
-const RENDER={trend:()=>renderTrend(), risk:()=>renderRisk(), gann:()=>renderGann(), dow:()=>renderDow(), diamond:()=>renderDiamond(), news:()=>renderNews(), insights:()=>renderInsights(), alerts:()=>renderAlertsView(), mood:()=>renderMood()};
+const VIEWS=['anom','trend','risk','gann','dow','diamond','news','insights','alerts','mood'];
+const RENDER={anom:()=>renderAnom(), trend:()=>renderTrend(), risk:()=>renderRisk(), gann:()=>renderGann(), dow:()=>renderDow(), diamond:()=>renderDiamond(), news:()=>renderNews(), insights:()=>renderInsights(), alerts:()=>renderAlertsView(), mood:()=>renderMood()};
 let pendingView=null;
 function openView(v){
   if(!$('noteModal').classList.contains('hidden')||!$('askModal').classList.contains('hidden')) return;
@@ -2012,9 +2021,10 @@ $('dowBtn').onclick=()=>openView('dow');
 $('diaBtn').onclick=()=>openView('diamond');
 $('newsBtn').onclick=()=>openView('news');
 $('insBtn').onclick=()=>openView('insights');
+$('anomBtn').onclick=()=>openView('anom');
 $('moodBtn').onclick=()=>openView('mood');
 $('alertBtn').onclick=()=>openView('alerts');
-['moodBack','riskBack','trendBack','gannBack','dowBack','diaBack','newsBack','insBack','alertsBack'].forEach(id=>$(id).onclick=()=>history.back());
+['anomBack','moodBack','riskBack','trendBack','gannBack','dowBack','diaBack','newsBack','insBack','alertsBack'].forEach(id=>$(id).onclick=()=>history.back());
 $('backBtn').onclick=()=>history.back();
 /* phone back button: close the top layer instead of leaving the app */
 window.addEventListener('popstate',()=>{
@@ -2065,7 +2075,7 @@ function renderDetail(){
 }
 /* ---------- "נתונים": company data (fundamentals.json, written by Claude) + today's trading volume (from the live quote) ---------- */
 let FUND=null;
-async function loadFund(){ try{ const r=await fetch('fundamentals.json?t='+Date.now(),{cache:'no-store'}); if(r.ok){ FUND=await r.json(); if(cur) renderData(); } }catch(e){} }
+async function loadFund(){ try{ const r=await fetch('fundamentals.json?t='+Date.now(),{cache:'no-store'}); if(r.ok){ FUND=await r.json(); updateAnomBtn(); if(cur) renderData(); if(!$('anom').classList.contains('hidden')) renderAnom(); } }catch(e){} }
 const fBig=(n,cur='$')=>{ if(n==null||isNaN(n)) return '—'; const a=Math.abs(n), sg=n<0?'-':''; let t;
   if(a>=1e12) t=(a/1e12).toFixed(2)+'</bdi> טריליון'; else if(a>=1e9) t=(a/1e9).toFixed(a>=1e11?0:1)+'</bdi> מיליארד'; else if(a>=1e6) t=(a/1e6).toFixed(a>=1e8?0:1)+'</bdi> מיליון'; else t=Math.round(a).toLocaleString('en-US')+'</bdi>';
   return '<bdi dir="ltr">'+sg+t+(cur?' '+cur:''); };
@@ -2081,6 +2091,7 @@ function renderData(){
   let h=`<div class="row" style="justify-content:space-between"><h3 style="margin:0">📊 נתונים</h3><button id="dataToggle">${open?'הסתר':'הצג'}</button></div>`;
   if(!open){ el.innerHTML=h; $('dataToggle').onclick=()=>{ S.dataOpen=true; save(); renderData(); }; return; }
   // trading today (live quote)
+  { const af=anomFlags(cur); if(af.length) h+=anomBox(af,'🚨 חריג במניה הזו'); }
   h+=`<div class="dsec">📈 מסחר היום</div>`;
   if(q.vol!=null&&!isNaN(q.vol)&&q.vol>0){
     const r=q.avgVol>0?q.vol/q.avgVol:null;
@@ -2147,6 +2158,34 @@ function renderData(){
   } else h+=`<p class="hint">עוד אין נתוני חברה לנכס הזה. היקף המסחר היומי מופיע למעלה.</p>`;
   el.innerHTML=h;
   $('dataToggle').onclick=()=>{ S.dataOpen=false; save(); renderData(); };
+}
+/* ---------- "חריג": unusual things in each stock – rules over fundamentals.json + today's live quote ---------- */
+function anomFlags(sym){
+  const out=[], F=FUND||{}, st=(F.stocks||{})[sym], q=S.quotes[sym]||{}, W=(st&&st.why)||{};
+  const add=(k,t,d)=>out.push({t,d:d+(W[k]?` (${W[k]})`:'')});
+  if(st){
+    if(st.om!=null&&st.om<0) add('opl','ההוצאות גבוהות מההכנסות',`הרווח התפעולי שלילי: ${fPc(st.om,0)} מההכנסות. כלומר הפעילות עצמה מפסידה.`);
+    if(st.ni_ttm!=null&&st.ni_ttm<0) add('loss','הפסד נקי',`הפסד של ${fBig(Math.abs(st.ni_ttm))} ב־12 החודשים האחרונים, מול הכנסות של ${fBig(st.rev_ttm)}.`+(st.om>0?' זה למרות שהפעילות עצמה מרוויחה – ההפסד מגיע ממקום אחר.':''));
+    if(st.ni_ttm>0&&st.rev_ttm>0&&st.om!=null&&st.ni_ttm/st.rev_ttm*100>st.om+10) add('oneoff','הרווח הנקי גבוה מהרגיל',`הרווח הנקי הוא ${fPc(st.ni_ttm/st.rev_ttm*100,0)} מההכנסות, יותר מהרווח מהפעילות (${fPc(st.om,0)}). בדרך כלל זה סימן לרווח חד־פעמי, שלא יחזור.`);
+    if((st.rev_growth!=null&&st.rev_growth>=100)||(st.q_growth!=null&&st.q_growth>=100)) add('growth','צמיחה חריגה בהכנסות',`ההכנסות ברבעון האחרון: ${fSgn(st.q_growth)} לעומת שנה שעברה`+(st.rev_growth!=null?`; ב־12 החודשים: ${fSgn(st.rev_growth)}.`:'.'));
+    if((st.rev_growth!=null&&st.rev_growth<0)||(st.q_growth!=null&&st.q_growth<=-5)) add('decline','ההכנסות יורדות',`ברבעון האחרון: ${fSgn(st.q_growth)}`+(st.rev_growth!=null?`; ב־12 החודשים: ${fSgn(st.rev_growth)}.`:'.'));
+    if(st.pe&&st.fpe&&st.pe/st.fpe>=2.5) add('expect','השוק מצפה לקפיצה גדולה ברווח',`מכפיל הרווח היום ${st.pe.toFixed(0)}, אבל לפי הרווח הצפוי בשנה הבאה – ${st.fpe.toFixed(0)}. כלומר האנליסטים מצפים שהרווח יגדל פי ${(st.pe/st.fpe).toFixed(1)}. אם זה לא יקרה – המניה יקרה.`);
+    if(st.backlog&&st.rev_ttm&&st.backlog>=3*st.rev_ttm) add('backlog','צבר הזמנות ענק',`הזמנות של ${fBig(st.backlog)} שעוד לא סופקו – כמו ${(st.backlog/st.rev_ttm).toFixed(1)} שנים של הכנסות.`);
+    if(st.btc_held&&st.btc_cost){ const b=(S.quotes['BTC/USD']||{}).price; if(b&&b<st.btc_cost) add('btc','הביטקוין שלה שווה פחות ממה ששילמה',`קנתה במחיר ממוצע של ${fmt(st.btc_cost,0)} $, והיום הביטקוין ב־${fmt(b,0)} $ (${fSgn((b-st.btc_cost)/st.btc_cost*100)}). ההפסד על הנייר: כ־${fBig(st.btc_held*(st.btc_cost-b))}.`); }
+    (st.extra||[]).forEach(x=>out.push({t:esc(x.t),d:esc(x.d)}));
+  }
+  if(q.vol>0&&q.avgVol>0&&q.vol/q.avgVol>=2) out.push({t:'מסחר ער מאוד היום',d:`נסחרו פי ${(q.vol/q.avgVol).toFixed(1)} יותר מניות מהרגיל. בדרך כלל זה קורה כשיש חדשות.`});
+  const w=q.wk52; if(w&&w.high&&q.price){ const hi=parseFloat(w.high), dn=(q.price-hi)/hi*100; if(dn<=-40) out.push({t:'רחוקה מאוד מהשיא',d:`המחיר ${fSgn(dn)} מתחת לשיא של השנה האחרונה (${fmt(hi)}).`}); }
+  return out;
+}
+function anomAll(){ return S.symbols.map((s,i)=>({s,i,f:anomFlags(s.sym)})).filter(x=>x.f.length); }
+function updateAnomBtn(){ const n=anomAll().length; $('anomCnt').textContent=n; $('anomCnt').classList.toggle('hidden',!n); }
+const anomBox=(f,title)=>`<div class="abox">${title?`<h4>${title}</h4>`:''}${f.map(x=>`<div class="aflag">🚩 <b>${x.t}</b> – ${x.d}</div>`).join('')}</div>`;
+function renderAnom(){
+  const A=anomAll(); updateAnomBtn();
+  $('anomBody').innerHTML=A.length?A.map(({s,i,f})=>{ const L=look(s.sym,i); return `<div class="panel acard" data-sym="${esc(s.sym)}">${anomBox(f,`${L.i} ${esc(s.name)} <span class="tk">${esc(s.sym)}</span> · ${f.length} ${f.length>1?'דברים חריגים':'דבר חריג'}`)}</div>`; }).join('')+`<p class="hint" style="padding:0 6px">הבדיקה מבוססת על הדוחות הכספיים (נכון ל־${fDd((FUND||{}).updated)}) ועל המסחר היום. זה לא המלצה.</p>`
+    :`<div class="panel"><p class="hint">${FUND?'אין כרגע מניות עם משהו חריג.':'טוען נתונים…'}</p></div>`;
+  $('anomBody').querySelectorAll('[data-sym]').forEach(el=>el.onclick=()=>openDetail(el.dataset.sym));
 }
 $('dataBtn').onclick=()=>{ if(S.dataOpen===false){ S.dataOpen=true; save(); renderData(); } $('dataPanel').scrollIntoView({behavior:'smooth',block:'start'}); };
 function noteIndex(n){
