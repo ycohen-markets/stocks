@@ -137,6 +137,7 @@ button.pri{background:linear-gradient(90deg,#60a5fa,#a855f7);border:none;color:#
 .bar{height:8px;border-radius:4px;background:#ef444455;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:#22c55e}
 .lnk .r{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:4px 0;border-bottom:1px solid #ffffff12;font-size:14px}.lnk .r b{text-align:left}
 .xr{font-size:12px;font-weight:700;margin-top:2px}
+.dsec{margin:14px 0 4px;font-weight:700;font-size:15px}.drow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}.drow .v{font-weight:700;text-align:left;white-space:nowrap}.drow .dh{display:block;font-size:12px;color:var(--mut);font-weight:400;margin-top:2px}.dtxt{font-size:14px;line-height:1.6;margin:6px 0}.dsrc a{color:#93c5fd;font-size:12px;word-break:break-all}
 .nitem{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px;background:#ffffff06}.nitem.big{border-color:#f59e0b;direction:rtl;unicode-bidi:normal;font-size:inherit;font-weight:inherit}.nitem h4{margin:2px 0 4px;font-size:17px;line-height:1.4}.nitem .nd{font-size:12.5px;color:var(--mut,#8b96ad)}.nitem p{margin:8px 0;line-height:1.6;font-size:15px}.nitem .lab{font-weight:700;margin-top:10px;font-size:15px}.nitem ul{margin:4px 0;padding-right:18px}.nitem li{margin:3px 0;line-height:1.55;font-size:14.5px}.nitem .src a{color:#93c5fd;font-size:12.5px;word-break:break-all}
 .hrow{border-right:4px solid var(--line);padding:6px 10px 8px;margin:10px 0;background:#ffffff05;border-radius:8px}.hrow.hup{border-right-color:#22c55e}.hrow.hdown{border-right-color:#ef4444}.hrow .hd{font-size:12.5px;color:var(--mut,#8b96ad)}.hrow b.t{display:block;font-size:15.5px;margin:2px 0}.hrow div{font-size:14px;line-height:1.55;margin:2px 0}.hrow .src a{color:#93c5fd;font-size:12px}
 .hsep{font-weight:700;margin:14px 0 4px;color:var(--mut,#8b96ad);font-size:14px}
@@ -413,13 +414,14 @@ button.pri{background:linear-gradient(90deg,#60a5fa,#a855f7);border:none;color:#
           <button data-r="all">ארבע שנים</button>
           <button data-r="max">מאז ההקמה</button>
         </div>
-        <div class="row"><button id="askClaude">💬 לשאול את Claude על המניה</button><button class="pri" id="addNoteNow">+ סימון במחיר הנוכחי</button></div>
+        <div class="row"><button id="dataBtn">📊 נתונים</button><button id="askClaude">💬 לשאול את Claude על המניה</button><button class="pri" id="addNoteNow">+ סימון במחיר הנוכחי</button></div>
       </div>
       <div id="dHours" style="margin-bottom:10px"></div>
       <div class="stats" id="dStats"></div>
       <div class="chartwrap"><canvas id="chart"></canvas></div>
       <p class="hint">לחיצה על נקודה בגרף מוסיפה סימון בתאריך ובמחיר של אותה נקודה. סימונים מופיעים בגרף כעיגולים צבעוניים.</p>
     </div>
+    <div class="panel" id="dataPanel"></div>
     <div class="panel hidden lnk" id="linkPanel"></div>
     <div class="panel" id="storyPanel"></div>
     <div class="panel" id="gannPanel">
@@ -680,7 +682,7 @@ async function refreshQuotesInner(){
       for(const s of ch){
         const q=map[s]; if(!q || q.status==='error' || q.code){ errs.push(s); continue; }
         const price=parseFloat(q.close);
-        S.quotes[s]={d:(q.datetime||'').slice(0,10)||today(), price, change:parseFloat(q.change), pct:parseFloat(q.percent_change), prev:parseFloat(q.previous_close), open:parseFloat(q.open), high:parseFloat(q.high), low:parseFloat(q.low), wk52:q.fifty_two_week||null, open_mkt:q.is_market_open, t:Date.now()};
+        S.quotes[s]={d:(q.datetime||'').slice(0,10)||today(), price, change:parseFloat(q.change), pct:parseFloat(q.percent_change), prev:parseFloat(q.previous_close), open:parseFloat(q.open), high:parseFloat(q.high), low:parseFloat(q.low), wk52:q.fifty_two_week||null, vol:q.volume!=null?parseFloat(q.volume):null, avgVol:q.average_volume!=null?parseFloat(q.average_volume):null, open_mkt:q.is_market_open, t:Date.now()};
         const arr=S.ticks[s]=S.ticks[s]||[];
         arr.push([Date.now(), price]); if(arr.length>MAX_TICKS) arr.splice(0,arr.length-MAX_TICKS);
       }
@@ -2059,8 +2061,94 @@ function renderDetail(){
       <span>פתיחה היום: <b>${fmt(q.open)}</b></span><span>טווח יומי: <b>${fmt(q.low)} – ${fmt(q.high)}</b></span>
       <span>נקודות: <b>${vals.length}</b></span>`;
   } else $('dStats').innerHTML='<span>עדיין אין נתונים לטווח הזה</span>';
-  computeGann(); drawChart(); renderNotes(); renderGannUI(); renderStory(); try{ renderLink(); }catch(e){ $('linkPanel').classList.add('hidden'); }
+  computeGann(); drawChart(); renderNotes(); renderGannUI(); renderStory(); renderData(); try{ renderLink(); }catch(e){ $('linkPanel').classList.add('hidden'); }
 }
+/* ---------- "נתונים": company data (fundamentals.json, written by Claude) + today's trading volume (from the live quote) ---------- */
+let FUND=null;
+async function loadFund(){ try{ const r=await fetch('fundamentals.json?t='+Date.now(),{cache:'no-store'}); if(r.ok){ FUND=await r.json(); if(cur) renderData(); } }catch(e){} }
+const fBig=(n,cur='$')=>{ if(n==null||isNaN(n)) return '—'; const a=Math.abs(n), sg=n<0?'-':''; let t;
+  if(a>=1e12) t=(a/1e12).toFixed(2)+'</bdi> טריליון'; else if(a>=1e9) t=(a/1e9).toFixed(a>=1e11?0:1)+'</bdi> מיליארד'; else if(a>=1e6) t=(a/1e6).toFixed(a>=1e8?0:1)+'</bdi> מיליון'; else t=Math.round(a).toLocaleString('en-US')+'</bdi>';
+  return '<bdi dir="ltr">'+sg+t+(cur?' '+cur:''); };
+const fCnt=n=>fBig(n,'');
+const fSgn=n=>n==null||isNaN(n)?'—':`<b dir="ltr" class="${n>=0?'up':'down'}">${n>=0?'+':''}${Number(n).toFixed(Math.abs(n)>=100?0:1)}%</b>`;
+const fPc=(n,d=1)=>n==null||isNaN(n)?'—':`<bdi dir="ltr">${Number(n).toFixed(d)}%</bdi>`;
+const fDd=x=>{ if(!x) return ''; const [y,m,d]=x.split('-'); return `${d}/${m}/${y}`; };
+const fRow=(k,v,h)=>`<div class="drow"><span>${k}${h?`<span class="dh">${h}</span>`:''}</span><span class="v">${v}</span></div>`;
+function renderData(){
+  const el=$('dataPanel'); if(!el||!cur) return;
+  const q=S.quotes[cur]||{}, F=FUND||{}, st=(F.stocks||{})[cur], fd=(F.funds||{})[cur], cr=(F.crypto||{})[cur], px=q.price;
+  const open=S.dataOpen!==false, un=st?'מניות':cr?'₿':'יחידות';
+  let h=`<div class="row" style="justify-content:space-between"><h3 style="margin:0">📊 נתונים</h3><button id="dataToggle">${open?'הסתר':'הצג'}</button></div>`;
+  if(!open){ el.innerHTML=h; $('dataToggle').onclick=()=>{ S.dataOpen=true; save(); renderData(); }; return; }
+  // trading today (live quote)
+  h+=`<div class="dsec">📈 מסחר היום</div>`;
+  if(q.vol!=null&&!isNaN(q.vol)&&q.vol>0){
+    const r=q.avgVol>0?q.vol/q.avgVol:null;
+    h+=fRow('היקף המסחר היום',fCnt(q.vol)+' '+un,'כמה מניות (או יחידות) עברו ידיים היום');
+    if(px) h+=fRow('שווי המסחר היום',fBig(q.vol*px),'היקף המסחר × המחיר – בקירוב');
+    if(q.avgVol>0) h+=fRow('היקף מסחר ממוצע',fCnt(q.avgVol)+' '+un,'ממוצע יומי בתקופה האחרונה');
+    if(r!=null) h+=fRow('היום לעומת הרגיל',`<span style="color:${r>=2?'#ef4444':r>=1.5?'#f59e0b':'inherit'}">פי <bdi dir="ltr">${r.toFixed(1)}</bdi></span>`,r>=1.5?'מסחר ער מהרגיל – הרבה אנשים קונים ומוכרים':'');
+  } else h+=`<p class="hint">עוד אין נתון היקף מסחר. הוא יופיע אחרי רענון המחירים הבא.</p>`;
+  const w=q.wk52; if(w&&w.high){ const hi=parseFloat(w.high), lo=parseFloat(w.low);
+    h+=fRow('טווח המחיר בשנה האחרונה',`<bdi dir="ltr">${fmt(lo)} – ${fmt(hi)}</bdi>`,'המחיר הכי נמוך והכי גבוה ב־52 השבועות האחרונים');
+    if(px) h+=fRow('מרחק מהשיא של השנה',fSgn((px-hi)/hi*100)); }
+  if(st){
+    const liveCap=st.shares&&px?st.shares*px:null, cap=liveCap||st.mcap, C=st.cur||{};
+    const pe=st.eps>0&&px?px/st.eps:st.pe;
+    h+=`<div class="dsec">🏢 גודל החברה</div>`;
+    h+=fRow('שווי שוק',fBig(cap),liveCap?'כמה שווה כל החברה בבורסה (מחיר × מספר המניות), לפי המחיר עכשיו':'כמה שווה כל החברה בבורסה, נכון ל־'+fDd(st.mcap_date));
+    if(st.shares) h+=fRow('מספר המניות',fCnt(st.shares));
+    if(st.employees) h+=fRow('עובדים',fCnt(st.employees));
+    h+=`<div class="dsec">💰 מכירות ורווח – 12 החודשים האחרונים</div>`;
+    h+=fRow('הכנסות (מכירות)',fBig(st.rev_ttm),'כל הכסף שנכנס מלקוחות');
+    if(st.rev_growth!=null) h+=fRow('צמיחה בהכנסות',fSgn(st.rev_growth),'לעומת 12 החודשים שלפני כן');
+    h+=fRow(st.ni_ttm<0?'הפסד נקי':'רווח נקי',`<span class="${st.ni_ttm<0?'down':''}">${fBig(st.ni_ttm)}</span>`,'מה שנשאר אחרי כל ההוצאות והמסים');
+    if(st.gm!=null) h+=fRow('רווח גולמי',fPc(st.gm),'מכל 100 $ מכירות – כמה נשאר אחרי עלות הייצור');
+    if(st.om!=null) h+=fRow('רווח תפעולי',fPc(st.om),'מכל 100 $ מכירות – כמה נשאר אחרי כל הוצאות הפעילות');
+    h+=`<div class="dsec">🧾 הדוח האחרון (פורסם ${fDd(st.q_date)})</div>`;
+    h+=fRow('הכנסות ברבעון',fBig(st.q_rev,C.q_rev||'$'),'רבעון = שלושה חודשים');
+    if(st.q_growth!=null) h+=fRow('צמיחה לעומת אותו רבעון אשתקד',fSgn(st.q_growth));
+    if(st.q_ni!=null) h+=fRow(st.q_ni<0?'הפסד נקי ברבעון':'רווח נקי ברבעון',`<span class="${st.q_ni<0?'down':''}">${fBig(st.q_ni,C.q_ni||'$')}</span>`);
+    if(st.next_earn) h+=fRow('הדוח הבא',fDd(st.next_earn),'סביב דוחות המניה זזה בדרך כלל חזק');
+    if(st.rev_fy) h+=fRow(`הכנסות בשנת הכספים האחרונה`,fBig(st.rev_fy,C.rev_fy||'$'),st.fy);
+    h+=`<div class="dsec">⚖️ כמה המניה "יקרה"</div>`;
+    h+=fRow('מכפיל רווח',pe?`<bdi dir="ltr">${pe.toFixed(1)}</bdi>`:'— (אין רווח)','כמה שנים של הרווח הנוכחי משלמים על המניה. גבוה = המשקיעים מצפים לצמיחה');
+    if(st.fpe) h+=fRow('מכפיל רווח עתידי',`<bdi dir="ltr">${st.fpe.toFixed(1)}</bdi>`,'לפי הרווח שהאנליסטים מצפים לו בשנה הבאה');
+    if(st.eps!=null) h+=fRow('רווח למניה',`<bdi dir="ltr">${st.eps<0?'-':''}${fmt(Math.abs(st.eps))} $</bdi>`,'הרווח הנקי לחלק למספר המניות');
+    h+=fRow('דיבידנד',st.div_yield?fPc(st.div_yield,2)+' בשנה':'אין','כסף שהחברה מחלקת לבעלי המניות');
+    h+=`<div class="dsec">🏦 קופה וחובות</div>`;
+    h+=fRow('מזומן והשקעות קצרות',fBig(st.cash));
+    h+=fRow('חוב',fBig(st.debt),st.cash!=null&&st.debt!=null?(st.cash>=st.debt?'יש יותר מזומן מחוב':'יש יותר חוב ממזומן'):'');
+    if(st.backlog) h+=fRow('צבר הזמנות',fBig(st.backlog),'הזמנות שנחתמו ועוד לא סופקו');
+    if(st.btc_held){ h+=fRow('ביטקוין שהחברה מחזיקה',fCnt(st.btc_held)+' ₿'); const b=(S.quotes['BTC/USD']||{}).price; if(b) h+=fRow('שווי הביטקוין שלה עכשיו',fBig(st.btc_held*b)); }
+    if(st.ipo_date) h+=fRow('הנפקה בבורסה',`${fDd(st.ipo_date)} · <bdi dir="ltr">${st.ipo_price} $</bdi>`);
+    if(st.seg) h+=`<div class="dsec">🧩 מאיפה הכסף מגיע</div><p class="dtxt">${insNums(st.seg)}</p>`;
+    if(st.note) h+=`<p class="hint">ℹ️ ${esc(st.note)}</p>`;
+    h+=`<p class="hint">הנתונים מהדוחות הכספיים, נכון ל־${fDd(F.updated)}. שווי השוק, מכפיל הרווח וההיקף היומי מתעדכנים לפי המחיר עכשיו.</p>`;
+    h+=`<div class="dsrc">${(st.src||[]).map(u=>`<div><a dir="ltr" href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\/(www\.)?/,'').slice(0,60))}</a></div>`).join('')}</div>`;
+  } else if(fd){
+    h+=`<div class="dsec">🧺 על הקרן</div>`;
+    h+=`<p class="dtxt">זו קרן סל (תעודת סל) – קונים יחידה אחת ומקבלים חלק קטן מהרבה נכסים יחד. היא עוקבת אחרי: <b>${esc(fd.tracks)}</b>.</p>`;
+    h+=fRow('גודל הקרן',fBig(fd.aum),fd.aum_date?'כמה כסף מושקע בה, נכון ל־'+fDd(fd.aum_date):'כמה כסף מושקע בה');
+    h+=fRow('דמי ניהול',fPc(fd.expense,2)+' בשנה','כמה הקרן לוקחת בשנה מהכסף שמושקע');
+    if(fd.holdings) h+=fRow('מספר הנכסים בקרן',fCnt(fd.holdings));
+    if(fd.top) h+=fRow('הגדולים בקרן',`<span style="white-space:normal">${esc(fd.top)}</span>`);
+    h+=fRow('דיבידנד',fd.div_yield?fPc(fd.div_yield,2)+' בשנה':'אין');
+    h+=fRow('מנהלת הקרן',esc(fd.issuer)+(fd.inception?' · מאז '+fd.inception:''));
+    h+=`<div class="dsrc">${(fd.src||[]).map(u=>`<div><a dir="ltr" href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\/(www\.)?/,'').slice(0,60))}</a></div>`).join('')}</div>`;
+  } else if(cr){
+    h+=`<div class="dsec">₿ על הביטקוין</div>`;
+    h+=fRow('שווי שוק',fBig(cr.supply&&px?cr.supply*px:cr.mcap),'מחיר × כמות הביטקוין שקיימת');
+    h+=fRow('כמה ביטקוין קיימים',fCnt(cr.supply)+' ₿');
+    h+=fRow('המקסימום שאי פעם יהיה',fCnt(cr.max_supply)+' ₿','הכמות מוגבלת בתוכנה של הביטקוין');
+    h+=fRow('השיא של כל הזמנים',`<bdi dir="ltr">${fmt(cr.ath,0)} $</bdi>`,fDd(cr.ath_date));
+    if(px) h+=fRow('מרחק מהשיא',fSgn((px-cr.ath)/cr.ath*100));
+    if(cr.vol24) h+=fRow('מחזור מסחר ב־24 שעות',fBig(cr.vol24),'בכל הבורסות, נכון ל־'+fDd(cr.mcap_date));
+  } else h+=`<p class="hint">עוד אין נתוני חברה לנכס הזה. היקף המסחר היומי מופיע למעלה.</p>`;
+  el.innerHTML=h;
+  $('dataToggle').onclick=()=>{ S.dataOpen=false; save(); renderData(); };
+}
+$('dataBtn').onclick=()=>{ if(S.dataOpen===false){ S.dataOpen=true; save(); renderData(); } $('dataPanel').scrollIntoView({behavior:'smooth',block:'start'}); };
 function noteIndex(n){
   if(!series.length) return -1;
   if(range==='ticks'){
@@ -2183,6 +2271,7 @@ let NEWS=null;
 function seenNews(){ try{ return JSON.parse(localStorage.getItem('st_news_seen')||'[]'); }catch(e){ return []; } }
 function markSeen(ids){ try{ const s=new Set(seenNews()); ids.forEach(i=>s.add(i)); localStorage.setItem('st_news_seen',JSON.stringify([...s].slice(-200))); }catch(e){} }
 async function loadNews(){
+  loadFund();
   try{ const r=await fetch('news.json?t='+Date.now(),{cache:'no-store'}); if(!r.ok) return; NEWS=await r.json(); }catch(e){ return; }
   updateNewsBtn(); updateMoodBtn();
   const seen=new Set(seenNews()), fresh=(NEWS.items||[]).filter(x=>x.level==='big'&&!seen.has(x.id));
