@@ -591,9 +591,11 @@ function save(...keys){ keys.forEach(k=>dirty.add(k)); clearTimeout(saveTimer); 
 },300); }
 
 const $ = id => document.getElementById(id);
-const today = () => new Date().toISOString().slice(0,10);
+const today = () => { try{ return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jerusalem'}).format(new Date()); }catch(e){ return new Date().toISOString().slice(0,10); } };
+const utcDay = () => new Date().toISOString().slice(0,10);
 const fmt = (n,d=2) => n==null||isNaN(n) ? '—' : Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
 const pct = n => n==null||isNaN(n) ? '' : (n>=0?'+':'')+Number(n).toFixed(2)+'%';
+const pctH = n => n==null||isNaN(n) ? '' : '<bdi dir="ltr">'+pct(n)+'</bdi>'; // signed % inside Hebrew HTML
 function setStatus(t){ $('status').textContent = t; }
 
 /* ---------- rate-limited queue: free tier = 8 credits per minute ---------- */
@@ -608,7 +610,7 @@ async function runQueue(){
     const job=queue[0];
     if(used+job.cost>7){ setStatus('ממתין למכסת הבקשות של הדקה… ('+queue.length+' בתור)'); await new Promise(r=>setTimeout(r,3000)); continue; }
     queue.shift(); sent.push({t:now,c:job.cost});
-    if(S.credits.day!==today()) S.credits={day:today(),used:0};
+    if(S.credits.day!==utcDay()) S.credits={day:utcDay(),used:0};
     S.credits.used+=job.cost; save();
     try{
       const sep = job.path.includes('?')?'&':'?';
@@ -622,18 +624,21 @@ async function runQueue(){
 }
 
 /* ---------- data ---------- */
+const histFail={}; // sym -> day it failed (in memory), so a broken symbol isn't retried every tick
+function needHist(sym){ const h=S.hist[sym]; return !(h && h.date===today()) && histFail[sym]!==today(); }
 async function loadHistory(sym){
   const h=S.hist[sym];
   if(h && h.v===2 && h.date===today() && h.values && h.values.length) return;
-  const j = await enqueue('/time_series?symbol='+encodeURIComponent(sym)+'&interval=1day&outputsize=1000', 1);
+  if(histFail[sym]===today()) throw new Error('נכשל היום');
+  let j; try{ j = await enqueue('/time_series?symbol='+encodeURIComponent(sym)+'&interval=1day&outputsize='+(sym.includes('/')?1500:1000), 1); }catch(e){ histFail[sym]=today(); throw e; }
   const vals=(j.values||[]).map(v=>[v.datetime.slice(0,10), parseFloat(v.close), parseFloat(v.high), parseFloat(v.low)]).reverse();
   S.hist[sym]={v:2, date:today(), values:vals}; save('hist');
 }
 async function loadIntra(sym){
   const f=S.intra[sym];
   if(f && Date.now()-f.t < S.interval*60000) return;
-  const j = await enqueue('/time_series?symbol='+encodeURIComponent(sym)+'&interval=5min&outputsize=300&timezone=Asia/Jerusalem', 1, true);
-  let vals=(j.values||[]).map(v=>[new Date(v.datetime.replace(' ','T')).getTime(), parseFloat(v.close)]).filter(v=>!isNaN(v[0])).reverse();
+  const j = await enqueue('/time_series?symbol='+encodeURIComponent(sym)+'&interval=5min&outputsize=300&timezone=UTC', 1, true);
+  let vals=(j.values||[]).map(v=>[new Date(v.datetime.replace(' ','T')+'Z').getTime(), parseFloat(v.close)]).filter(v=>!isNaN(v[0])).reverse();
   if(!sym.includes('/') && vals.length){
     const d=new Date(vals[vals.length-1][0]).toDateString();
     vals=vals.filter(v=>new Date(v[0]).toDateString()===d || vals[vals.length-1][0]-v[0] < 10*3600e3);
@@ -681,8 +686,8 @@ async function refreshQuotes(){
   try{ await refreshQuotesInner(); } finally { refreshing=false; }
 }
 async function refreshQuotesInner(){
-  const syms=S.symbols.map(s=>s.sym);
-  const chunks=[]; for(let i=0;i<syms.length;i+=5) chunks.push(syms.slice(i,i+5));
+  const syms=S.symbols.map(s=>s.sym).filter(sym=>{ const q=S.quotes[sym]; return sym.includes('/') || !q || !q.t || hoursInfo(sym).open || q.open_mkt!==false; });
+  const chunks=[]; for(let i=0;i<syms.length;i+=7) chunks.push(syms.slice(i,i+7));
   let errs=[];
   for(const ch of chunks){
     try{
@@ -693,7 +698,7 @@ async function refreshQuotesInner(){
         const price=parseFloat(q.close);
         S.quotes[s]={d:(q.datetime||'').slice(0,10)||today(), price, change:parseFloat(q.change), pct:parseFloat(q.percent_change), prev:parseFloat(q.previous_close), open:parseFloat(q.open), high:parseFloat(q.high), low:parseFloat(q.low), wk52:q.fifty_two_week||null, vol:q.volume!=null?parseFloat(q.volume):null, avgVol:q.average_volume!=null?parseFloat(q.average_volume):null, open_mkt:q.is_market_open, t:Date.now()};
         const arr=S.ticks[s]=S.ticks[s]||[];
-        arr.push([Date.now(), price]); if(arr.length>MAX_TICKS) arr.splice(0,arr.length-MAX_TICKS);
+        if(!arr.length || arr[arr.length-1][1]!==price) arr.push([Date.now(), price]); if(arr.length>MAX_TICKS) arr.splice(0,arr.length-MAX_TICKS);
       }
       save('quotes','ticks'); renderGrid(); try{ updateAnomBtn(); }catch(e){} if(cur && ch.includes(cur)) renderDetail();
       if(cur && ch.includes(cur) && range==='ticks') loadIntra(cur).then(()=>{ if(cur&&range==='ticks') renderDetail(); }).catch(()=>{});
@@ -702,27 +707,30 @@ async function refreshQuotesInner(){
   const t=new Date().toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'});
   setStatus((errs.length?'שגיאה ב: '+errs.join(' | ')+' · ':'')+'עודכן '+t+' · בקשות היום: '+S.credits.used+'/800');
 }
-async function loadAllHistory(){
-  for(const s of S.symbols){
+let histRun=null;
+function loadAllHistory(){ return histRun || (histRun=loadAllHistoryInner().finally(()=>{ histRun=null; })); }
+async function loadAllHistoryInner(){
+  for(const s of S.symbols){ if(!needHist(s.sym)) continue;
     try{ await loadHistory(s.sym); renderGrid(); if(cur===s.sym) renderDetail(); if(!$('trend').classList.contains('hidden')) renderTrend(); }
     catch(e){ console.warn(s.sym,e); }
   }
 }
 
 /* ---------- trading hours in Israel time ---------- */
-function tzParts(tz){
+function tzParts(tz,d){
   const f=new Intl.DateTimeFormat('en-US',{timeZone:tz,hour12:false,weekday:'short',hour:'2-digit',minute:'2-digit'});
-  const o={}; f.formatToParts(new Date()).forEach(p=>o[p.type]=p.value);
+  const o={}; f.formatToParts(d||new Date()).forEach(p=>o[p.type]=p.value);
   return {wd:o.weekday, mins:(parseInt(o.hour)%24)*60+parseInt(o.minute)};
 }
 function hhmm(m){ m=((m%1440)+1440)%1440; return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'); }
 function hoursInfo(sym){
   if(sym.includes('/')) return {text:'מסחר עשרים וארבע שעות, כל השבוע', open:true};
-  const ny=tzParts('America/New_York'), il=tzParts('Asia/Jerusalem');
+  const now=new Date(), ny=tzParts('America/New_York',now), il=tzParts('Asia/Jerusalem',now);
   let diff=il.mins-ny.mins; if(diff<-720) diff+=1440; if(diff>720) diff-=1440;
   const o=570+diff, c=960+diff;
   const wk=!['Sat','Sun'].includes(ny.wd);
-  const open=wk && ny.mins>=570 && ny.mins<960;
+  let open=wk && ny.mins>=570 && ny.mins<960;
+  const q=S.quotes[sym]; if(q && typeof q.open_mkt==='boolean' && q.t && Date.now()-q.t < Math.min(30,S.interval*2)*60000) open=q.open_mkt;
   return {text:'מסחר: '+hhmm(o)+'–'+hhmm(c)+' שעון ישראל, שני עד שישי', open};
 }
 function hoursHTML(sym){
@@ -745,7 +753,7 @@ function renderGrid(){
     const q=S.quotes[s.sym]||{}; const n=(S.notes[s.sym]||[]).length;
     const L=look(s.sym,idx);
     const c=document.createElement('div'); c.className='card'+(ALERT.hot[s.sym]?' gannhot':''); c.dataset.sym=s.sym; c.style.setProperty('--c',L.c);
-    const cls=q.pct>=0?'up':'down';
+    const cls=q.price==null||isNaN(q.pct)?'':q.pct>=0?'up':'down';
     c.innerHTML=`<div class="top"><span class="ttl"><span class="ic">${L.i}</span><span class="nm">${esc(s.name)}</span></span><span class="tk">${esc(s.sym)}</span></div>
       <div class="desc">${descOf(s.sym)}</div>
       <div class="px ${flash(s.sym,q.price)}">${fmt(q.price)}</div>
@@ -890,6 +898,8 @@ function fullFor(sym){
   fullConv[sym]={key,v,r}; return v;
 }
 function uP(sym,p){ const r=LONG[sym]?ratioOf(sym):null; return r?fmt(p*r)+(sym==='SPY'?' נקודות במדד':' $ לאונקיה')+' (בקרן: $'+fmt(p)+')':fmt(p); }
+// same, for HTML inside Hebrew text: only the numbers left-to-right
+function uPh(sym,p){ const r=LONG[sym]?ratioOf(sym):null; return r?'<bdi dir="ltr">'+fmt(p*r)+'</bdi>'+(sym==='SPY'?' נקודות במדד':' $ לאונקיה')+' (בקרן: <bdi dir="ltr">$'+fmt(p)+'</bdi>)':'<bdi dir="ltr">'+fmt(p)+'</bdi>'; }
 function ratioOf(sym){ fullFor(sym); return (fullConv[sym]&&fullConv[sym].r)||null;
 }
 function seriesFor(sym){
@@ -945,7 +955,7 @@ function renderLink(){
       <div class="r"><span>כשהביטקוין זז אחוז אחד, MSTR זזה בממוצע</span><b dir="ltr">${ls.beta.toFixed(1)}%</b></div>
       <div class="r"><span>שינוי בשנה – ביטקוין</span><b dir="ltr" class="${ls.chB>=0?'up':'down'}">${pct(ls.chB*100)}</b></div>
       <div class="r"><span>שינוי בשנה – MSTR</span><b dir="ltr" class="${ls.chA>=0?'up':'down'}">${pct(ls.chA*100)}</b></div>
-      <p class="hint">${ls.chA<ls.chB?'בשנה האחרונה MSTR עשתה פחות טוב מהביטקוין עצמו. זה קורה כשמשקיעים מוכנים לשלם פחות על החברה ביחס לביטקוין שהיא מחזיקה.':'בשנה האחרונה MSTR עשתה טוב יותר מהביטקוין עצמו. זה קורה כשמשקיעים מוכנים לשלם על החברה יותר מהביטקוין שהיא מחזיקה.'}</p>`:'<p class="hint">עוד אין מספיק נתונים משותפים כדי לחשב את הקשר.</p>';
+      <p class="hint">${ls.chA<ls.beta*ls.chB-0.1?'בשנה האחרונה MSTR עשתה פחות טוב ממה שהיה צפוי לפי הקשר הרגיל שלה לביטקוין. זה קורה כשמשקיעים מוכנים לשלם פחות על החברה ביחס לביטקוין שהיא מחזיקה.':ls.chA>ls.beta*ls.chB+0.1?'בשנה האחרונה MSTR עשתה טוב יותר ממה שהיה צפוי לפי הקשר הרגיל שלה לביטקוין. זה קורה כשמשקיעים מוכנים לשלם על החברה יותר מהביטקוין שהיא מחזיקה.':'בשנה האחרונה MSTR זזה בערך כמו שצפוי מהקשר הרגיל שלה לביטקוין – יותר חזק ממנו, לשני הכיוונים (מינוף, כמו שמוסבר למטה).'}</p>`:'<p class="hint">עוד אין מספיק נתונים משותפים כדי לחשב את הקשר.</p>';
   box.classList.remove('hidden');
   box.innerHTML=`<h3 style="margin-top:0">🔗 ${L.i} ${esc(so.name)} – ${cur==='MSTR'?'והביטקוין שמאחוריה':'החברה שמחזיקה ביטקוין'}</h3>
     <div class="r"><span>מחיר עכשיו</span><b dir="ltr">${q.price!=null?fmt(q.price):'—'} <span class="${(q.pct||0)>=0?'up':'down'}">${q.pct!=null?pct(q.pct):''}</span></b></div>
@@ -1022,7 +1032,7 @@ function btSignalsAt(v,t,ctx){
   try{ halfSignal(ctx.sym,v.slice(0,t+1),day).forEach(g=>out.push({kind:g.kind,dir:g.dir})); }catch(e){}
   // square of nine
   if(ctx.sonValid.length){ const P=conf(ctx.Pson,ctx.ks); if(P.length){ const last=P[P.length-1];
-    if(ctx.sonValid.some(d=>[1,-1].some(sg=>{ const L=sonLevel(last.p,d,sg,1); return L&&Math.abs(p-L)/L<=SON_TOL; }))) out.push({kind:'son',dir:last.t==='L'?'down':'up'}); } }
+    { let hL=null; ctx.sonValid.some(d=>[1,-1].some(sg=>{ const L=sonLevel(last.p,d,sg,1); if(L&&sonHit(p,L,1)){ hL=L; return true; } return false; })); if(hL) out.push({kind:'son',dir:p<hL?'down':'up'}); } } }
   // angles
   if(ctx.angOk){ const P=conf(ctx.Pang,ctx.ka); if(P.length>=4){
     if(ctx.angN!==P.length){ ctx.angN=P.length; ctx.angU=angBest(P,1,P.length).u; }
@@ -1084,12 +1094,12 @@ function comboTestHtml(R){
     if(!g.n) return `<div class="gbox" style="margin-bottom:8px"><b>${nm[k]}</b><div class="hint">לא קרה אף פעם בהיסטוריה.</div></div>`;
     const ok=g.n>=15&&g.pv<=0.01, few=g.n<15;
     return `<div class="gbox" style="margin-bottom:8px"><div class="r"><b>${nm[k]}</b><span class="wt ${ok?'wt0':few?'wt1':'wt3'}">${ok?'עבד יותר ממקרה':few?'מעט מדי מקרים':'לא יותר ממקרה'}</span></div>
-      <div class="hint">קרה ${g.n} פעמים. אחרי שלושה חודשים המחיר היה ${up?'גבוה':'נמוך'} יותר ב־${pc(g.real)} מהפעמים. השינוי הממוצע: ${pct(g.avg*100)}.</div>
+      <div class="hint">קרה ${g.n} פעמים. אחרי שלושה חודשים המחיר היה ${up?'גבוה':'נמוך'} יותר ב־${pc(g.real)} מהפעמים. השינוי הממוצע: ${pctH(g.avg*100)}.</div>
       <div class="cmp"><span style="width:70px">האות</span><div class="b"><i style="width:${Math.round(g.real*100)}%;background:${up?'#22c55e':'#ef4444'}"></i></div><b>${pc(g.real)}</b></div>
       <div class="cmp"><span style="width:70px">יום רגיל</span><div class="b"><i style="width:${Math.round(g.fake*100)}%;background:#8b96ad"></i></div><b>${pc(g.fake)}</b></div></div>`; };
   const U=R.groups.U, D=R.groups.D;
   const strongOk=k=>R.groups[k].n>=15&&R.groups[k].pv<=0.01;
-  const bottom=strongOk('U')||strongOk('D')?`השילוב עבד בעבר יותר ממקרה ${strongOk('U')&&strongOk('D')?'בשני הכיוונים':strongOk('U')?'כלפי מעלה':'כלפי מטה'}. זה סימן טוב, אבל לא הבטחה.`:(U.n||0)+(D.n||0)<15?'אותות חזקים היו נדירים מדי בעבר כדי לדעת אם הם עובדים. צריך להתייחס אליהם בזהירות.':'בעבר, כשכמה שיטות הסכימו, המחיר לא התנהג אחרת מיום רגיל. כלומר השילוב לא הוכיח את עצמו – וכדאי לא לסמוך עליו לבד.';
+  const bottom=strongOk('U')||strongOk('D')?`השילוב עבד בעבר יותר ממקרה ${strongOk('U')&&strongOk('D')?'בשני הכיוונים':strongOk('U')?'כלפי מעלה':'כלפי מטה'}. זה סימן טוב, אבל לא הבטחה.`:(U.n||0)<15&&(D.n||0)<15?'אותות חזקים היו נדירים מדי בעבר כדי לדעת אם הם עובדים. צריך להתייחס אליהם בזהירות.':'בעבר, כשכמה שיטות הסכימו, המחיר לא התנהג אחרת מיום רגיל. כלומר השילוב לא הוכיח את עצמו – וכדאי לא לסמוך עליו לבד.';
   return `<h4>🔬 מה יצא בבדיקה על העבר</h4>
     <p class="hint">עברתי שבוע אחרי שבוע על כל ההיסטוריה של כל הנכסים – ${R.n} שבועות בסך הכול. בכל שבוע חישבתי את האות המשולב רק לפי מה שהיה ידוע באותו יום, ובדקתי מה קרה למחיר שלושה חודשים אחר כך. אות שנמשך כמה שבועות ברצף נספר פעם אחת. ההשוואה היא לימים רגילים של אותם נכסים, כי מניות עולות ברוב הזמן גם בלי שום אות.</p>
     ${row('U')}${row('D')}${row('u')}${row('d')}
@@ -1133,8 +1143,8 @@ function diaHistHtml(R){
     if(!g.n) return `<div class="gbox" style="margin-bottom:8px"><b>${nm}</b><div class="hint">לא קרה אף פעם בהיסטוריה שלך.</div></div>`;
     const ok=g.n>=15&&g.pv<=0.01, few=g.n<15;
     return `<div class="gbox" style="margin-bottom:8px"><div class="r"><b>${nm}</b><span class="wt ${ok?'wt0':few?'wt1':'wt3'}">${ok?'עבד יותר ממקרה':few?'מעט מדי מקרים':'לא יותר ממקרה'}</span></div>
-      <div class="hint">קרה ${g.n} פעמים. שלושה חודשים אחר כך המחיר היה ${up?'גבוה':'נמוך'} יותר ב־${pc(g.real)} מהפעמים (ביום רגיל: ${pc(g.fake)}). השינוי הממוצע: ${pct(g.avg*100)}.</div>
-      ${g.ex&&g.ex.length?`<div class="hint">הפעמים האחרונות: ${g.ex.map(e=>`${esc((S.symbols.find(x=>x.sym===e.sym)||{name:e.sym}).name)} ב־${fd(e.d)} (${pct(e.r3*100)} אחרי שלושה חודשים)`).join(' · ')}</div>`:''}</div>`; };
+      <div class="hint">קרה ${g.n} פעמים. שלושה חודשים אחר כך המחיר היה ${up?'גבוה':'נמוך'} יותר ב־${pc(g.real)} מהפעמים (ביום רגיל: ${pc(g.fake)}). השינוי הממוצע: ${pctH(g.avg*100)}.</div>
+      ${g.ex&&g.ex.length?`<div class="hint">הפעמים האחרונות: ${g.ex.map(e=>`${esc((S.symbols.find(x=>x.sym===e.sym)||{name:e.sym}).name)} ב־${fd(e.d)} (${pctH(e.r3*100)} אחרי שלושה חודשים)`).join(' · ')}</div>`:''}</div>`; };
   return row('DU',true)+row('DD',false)+`<p class="hint">כשיש מעט מקרים, אי אפשר לדעת אם זה עובד – גם אם האחוזים נראים טובים. ההחלטה אילו שיטות נספרות נעשתה על כל ההיסטוריה, ולכן התוצאה קצת אופטימית מהמציאות.</p>`;
 }
 function comboHtml(c){ return `<div class="combo ${c.cls}"><div class="lv">🧭 האות המשולב של גאן: ${c.name}</div>${c.up.length?'<div>▲ בעד עלייה: '+c.up.join(', ')+'</div>':''}${c.down.length?'<div>▼ בעד ירידה: '+c.down.join(', ')+'</div>':''}</div>`; }
@@ -1160,11 +1170,11 @@ function renderRisk(){
       let chips='';
       if(x){
         const used=x.mdd<0?Math.max(0,x.cur/x.mdd):0;
-        chips+=`<span class="chip">מהשיא <b>${pct(x.cur*100)}</b> · השיא <b dir="ltr">${uP(s.sym,x.ath.p)}</b> · היום <b dir="ltr">${uP(s.sym,x.last)}</b></span>`;
-        chips+=`<span class="chip">הנפילה הגדולה <b>${pct(x.mdd*100)}</b>${x.mddTrough?` · מ־<b dir="ltr">${uP(s.sym,x.mddPeak[1])}</b> ל־<b dir="ltr">${uP(s.sym,x.mddTrough[1])}</b>`:''}</span>`;
+        chips+=`<span class="chip">מהשיא <b>${pct(x.cur*100)}</b> · השיא <strong>${uPh(s.sym,x.ath.p)}</strong> · היום <strong>${uPh(s.sym,x.last)}</strong></span>`;
+        chips+=`<span class="chip">הנפילה הגדולה <b>${pct(x.mdd*100)}</b>${x.mddTrough?` · מ־<strong>${uPh(s.sym,x.mddPeak[1])}</strong> ל־<strong>${uPh(s.sym,x.mddTrough[1])}</strong>`:''}</span>`;
         chips+=`<span class="chip">מתוך הנפילה הגדולה <b>${Math.round(used*100)}%</b></span>`;
         if(x.vol!=null) chips+=`<span class="chip">תנודתיות <b>${Math.round(x.vol*100)}%</b></span>`;
-        if(x.above!=null) chips+=`<span class="chip">חצי השנה: <span class="${x.above?'up':'down'}">${x.above?'מעל':'מתחת'}</span></span>`;
+        if(x.above!=null) chips+=`<span class="chip">אמצע השנה האחרונה: <span class="${x.above?'up':'down'}">${x.above?'מעל':'מתחת'}</span></span>`;
       } else chips+='<span class="chip">ממתין לנתונים</span>';
       if(st.fall) chips+=`<span class="wt ${WCLASS[st.fall.w]||'wt1'}">פסיכולוגיה: ${st.fall.w}</span>`;
       const legs=halfLegs(s.sym,parseFloat(S.halfMin)||0.2), hst=halfStats(legs), hs=halfNow(legs,s.sym);
@@ -1301,7 +1311,7 @@ function riskFor(sym,x,st,legs,hs){
     else if(hs.state==='below'){ score+=2; bad.push('בתיקון ונמצא מתחת לחצי ('+fmt(hs.mid)+')'); }
     else good.push('בתיקון אבל מחזיק מעל החצי ('+fmt(hs.mid)+')'); }
   if(st.n>=3){ if(st.pHeld<0.4){ score+=1; bad.push('בעבר שבר את החצי ברוב הפעמים ('+pc(1-st.pHeld)+')'); } else if(st.pHeld>=0.6){ score-=1; good.push('בעבר כיבד את החצי ב־'+pc(st.pHeld)+' מהמקרים'); } }
-  if(x&&x.mdd<0&&x.cur/x.mdd>0.6){ bad.push('כבר עמוק בירידה – היום '+uP(sym,x.last)+', כלומר '+pct(x.cur*100)+' מהשיא ('+uP(sym,x.ath.p)+'). הנפילה הגדולה בעבר הייתה '+pct(x.mdd*100)); }
+  if(x&&x.mdd<0&&x.cur/x.mdd>0.6){ bad.push('כבר עמוק בירידה – היום '+uPh(sym,x.last)+', כלומר '+pctH(x.cur*100)+' מהשיא ('+uPh(sym,x.ath.p)+'). הנפילה הגדולה בעבר הייתה '+pctH(x.mdd*100)); }
   const lv=score>=4?2:score>=2?1:0;
   return {lv, name:['נמוכה','בינונית','גבוהה'][lv], bad, good};
 }
@@ -1562,13 +1572,15 @@ $('gannTabs').onclick=e=>{ const t=e.target.dataset&&e.target.dataset.t; if(!t||
 /* ---------- Gann foundation 3: the square of nine ---------- */
 const SON_STEPS=[45,90,135,180,225,270,315,360,540,720];   // degrees; 180° = +1 on the square root
 const SON_TOL=0.01;
+// a hit = price within 1% of the level, but never more than a quarter of the smallest (45°) step – levels get dense at high prices
+function sonHit(p,L,mult){ return Math.abs(Math.sqrt(p)-Math.sqrt(L)) <= Math.min(SON_TOL/2*Math.sqrt(L), 0.0625*(mult||1)); }
 function sonLevel(P,deg,sign,mult){ const r=Math.sqrt(P)+sign*deg/180*mult; return r>0?r*r:null; }
 function sonCounts(piv,mult){
   let n=0,hits=0; const perD=SON_STEPS.map(()=>0);
   for(let k=1;k<piv.length;k++){
     const bases=[piv[k-1].p]; if(k>=2) bases.push(piv[k-2].p);
     n++; let any=false;
-    SON_STEPS.forEach((d,ix)=>{ let h=false; for(const P of bases) for(const sg of [1,-1]){ const L=sonLevel(P,d,sg,mult); if(L&&Math.abs(piv[k].p-L)/L<=SON_TOL){ h=true; } } if(h){ any=true; perD[ix]++; } });
+    SON_STEPS.forEach((d,ix)=>{ let h=false; for(const P of bases) for(const sg of [1,-1]){ const L=sonLevel(P,d,sg,mult); if(L&&sonHit(piv[k].p,L,mult)){ h=true; } } if(h){ any=true; perD[ix]++; } });
     if(any) hits++;
   }
   return {n,hits,perD};
@@ -1616,11 +1628,11 @@ function sonNearLevels(sym,R){
 function sonSignal(sym){
   const T=parseFloat(S.sonMin)||0.15, R=sonAnalysis(T); if(R.pool.n<20||!R.valid.length) return [];
   const nl=sonNearLevels(sym,R); if(!nl) return [];
-  const hitL=nl.lv.filter(x=>x.valid&&Math.abs(nl.p-x.L)/x.L<=SON_TOL).sort((a,b)=>Math.abs(nl.p-a.L)-Math.abs(nl.p-b.L))[0];
+  const hitL=nl.lv.filter(x=>x.valid&&sonHit(nl.p,x.L,1)).sort((a,b)=>Math.abs(nl.p-a.L)-Math.abs(nl.p-b.L))[0];
   if(!hitL) return [];
-  const rising=nl.last.t==='L';
-  return [{kind:'son',dir:rising?'down':'up',short:'ברמת ריבוע התשע',
-    txt:`המחיר (${fmt(nl.p)}) הגיע לרמה ${fmt(hitL.L)} – ${degName(hitL.d)} ${hitL.sg>0?'מעל ל':'מתחת ל'}${rising?'שפל':'שיא'} של ${fd(nl.last.d)} (${fmt(nl.last.p)}). מאז המחיר ${rising?'עולה, ולכן זו תקרה אפשרית':'יורד, ולכן זו רצפה אפשרית'}.`,
+  const rising=nl.last.t==='L', below=nl.p<hitL.L; // price under the level -> the level is a possible ceiling
+  return [{kind:'son',dir:below?'down':'up',short:'ברמת ריבוע התשע',
+    txt:`המחיר (${fmt(nl.p)}) הגיע לרמה ${fmt(hitL.L)} – ${degName(hitL.d)} ${hitL.sg>0?'מעל ל':'מתחת ל'}${rising?'שפל':'שיא'} של ${fd(nl.last.d)} (${fmt(nl.last.p)}). המחיר ${below?'מתחת לרמה, ולכן היא תקרה אפשרית':'מעל הרמה, ולכן היא רצפה אפשרית'}.`,
     mean:'💡 מה זה אומר: רמה של ריבוע התשע היא מחיר שבו גאן ציפה שהמניה תיעצר. אם המחיר נעצר כאן ומסתובב – הרמה עבדה; אם הוא עובר אותה בבירור וממשיך – הוא כנראה בדרך לרמה הבאה.'}];
 }
 function renderSon(){
@@ -1773,7 +1785,7 @@ function evalEvents(perSym){
   return res;
 }
 let dowCache={key:''};
-function dowKey(){ return S.symbols.map(s=>s.sym+':'+((S.hist[s.sym]||{}).date||'')+':'+(((S.full[s.sym]||{}).values||[]).length)).join(',')+'|'+(S.dowMin||'0.08'); }
+function dowKey(){ return S.symbols.map(s=>s.sym+':'+((S.hist[s.sym]||{}).date||'')+':'+(((S.full[s.sym]||{}).values||[]).length)+':'+((S.quotes[s.sym]||{}).price||'')+':'+((S.quotes[s.sym]||{}).d||'')).join(',')+'|'+(S.dowMin||'0.08'); }
 function dowAnalysis(){
   const key=dowKey(); if(dowCache.key===key) return dowCache;
   const T=parseFloat(S.dowMin)||0.08, dPer={}, mPer={};
@@ -1804,7 +1816,7 @@ function renderDow(){
   const row=(name,x,up)=>{ if(!x.n) return `<div class="gbox" style="margin-bottom:8px"><b>${name}</b><div class="hint">לא קרה בנתונים.</div></div>`;
     const few=x.n<20;
     return `<div class="gbox" style="margin-bottom:8px"><div class="r"><span>${x.pass?'⭐ ':''}<b>${name}</b></span><span class="wt ${x.pass?'wt0':few?'wt1':'wt3'}">${x.pass?'עבד יותר ממקרה':few?'מעט מדי מקרים':'לא יותר ממקרה'}</span></div>
-      <div class="hint">קרה ${x.n} פעמים. שלושה חודשים אחר כך המחיר היה ${up?'גבוה':'נמוך'} יותר ב־${pc(x.real)} מהפעמים (ביום רגיל: ${pc(x.fake)}). השינוי הממוצע אחרי הסימן: ${pct(x.avg*100)}, וביום רגיל: ${pct(x.fAvg*100)}.</div>
+      <div class="hint">קרה ${x.n} פעמים. שלושה חודשים אחר כך המחיר היה ${up?'גבוה':'נמוך'} יותר ב־${pc(x.real)} מהפעמים (ביום רגיל: ${pc(x.fake)}). השינוי הממוצע אחרי הסימן: ${pctH(x.avg*100)}, וביום רגיל: ${pctH(x.fAvg*100)}.</div>
       <div class="cmp"><span style="width:70px">הסימן</span><div class="b"><i style="width:${Math.round(x.real*100)}%;background:${up?'#22c55e':'#ef4444'}"></i></div><b>${pc(x.real)}</b></div>
       <div class="cmp"><span style="width:70px">יום רגיל</span><div class="b"><i style="width:${Math.round(x.fake*100)}%;background:#8b96ad"></i></div><b>${pc(x.fake)}</b></div></div>`; };
   const nm=dowTab==='dow'?['▼ שבירת עלייה (מתחת לשפל האחרון)','▲ שבירת ירידה (מעל השיא האחרון)']:['▼ ירידה מתחת לממוצע','▲ עלייה מעל הממוצע'];
@@ -1830,10 +1842,10 @@ $('dowLoadFull').onclick=()=>$('loadAllFull').onclick();
 $('sonMin').onchange=()=>{ S.sonMin=$('sonMin').value; save(); renderGann(); scheduleAlert(); };
 $('sonLoadFull').onclick=()=>$('loadAllFull').onclick();
 
-$('timeMin').onchange=()=>{ S.timeMin=$('timeMin').value; save(); renderGann(); };
+$('timeMin').onchange=()=>{ S.timeMin=$('timeMin').value; save(); renderGann(); scheduleAlert(); };
 $('timeLoadFull').onclick=()=>$('loadAllFull').onclick();
 
-$('halfMin').onchange=()=>{ S.halfMin=$('halfMin').value; save(); renderGann(); };
+$('halfMin').onchange=()=>{ S.halfMin=$('halfMin').value; save(); renderGann(); scheduleAlert(); };
 $('halfLoadFull').onclick=()=>$('loadAllFull').onclick();
 
 
@@ -1849,7 +1861,7 @@ function gannAlerts(){
       if(diff<-2||diff>3) return;
       items.push({s,idx,N,pv,d,diff,last,verdict:verdict(r.pv,r.n)}); })); });
   const m=new Map(); items.forEach(x=>{ const k=x.s.sym+'|'+x.d; if(!m.has(k)) m.set(k,{...x,why:[]}); m.get(k).why.push({N:x.N,pv:x.pv}); });
-  const merged=[...m.values()].sort((a,b)=>a.diff-b.diff||b.why.length-a.why.length);
+  const merged=[...m.values()].sort((a,b)=>Math.abs(a.diff)-Math.abs(b.diff)||b.why.length-a.why.length);
   return {ready:true, valid, items:merged};
 }
 let alertTimer=null;
@@ -1916,8 +1928,8 @@ function renderAlert(){
   if(S.alertHidden===today()){ box.classList.add('hidden'); }
   else {
     const names=Object.keys(hot).map(sym=>{ const x=S.symbols.find(z=>z.sym===sym); return x?x.name:sym; });
-    box.innerHTML=`<div class="row" style="justify-content:space-between"><b>⏰ נקודות גאן</b><button id="alertHide">הסתר להיום</button></div>
-      <div style="margin-top:6px">${n?`<b>${n} ${n===1?'מניה הגיעה':'מניות הגיעו'} לנקודת גאן:</b> ${names.map(esc).join(', ')}. <span class="hint">לחץ כאן לפרטים ולכיוון הצפוי.</span>`:`<span class="hint">${statusTxt()}</span>${ALERT.status==='wait'?' <button id="alertLoad" class="pri" style="margin-top:6px">טען עכשיו את ההיסטוריה המלאה</button>':''}`}</div>`;
+    box.innerHTML=`<div class="row" style="justify-content:space-between"><b>⏰ נקודות גאן וסימנים</b><button id="alertHide">הסתר להיום</button></div>
+      <div style="margin-top:6px">${n?`<b>${n} ${n===1?'מניה עם סימן פעיל':'מניות עם סימן פעיל'} (גאן, דאו או ממוצע 200):</b> ${names.map(esc).join(', ')}. <span class="hint">לחץ כאן לפרטים ולכיוון הצפוי.</span>`:`<span class="hint">${statusTxt()}</span>${ALERT.status==='wait'?' <button id="alertLoad" class="pri" style="margin-top:6px">טען עכשיו את ההיסטוריה המלאה</button>':''}`}</div>`;
     box.classList.remove('hidden'); box.classList.toggle('blink',n>0);
     box.onclick=e=>{ if(e.target.id==='alertLoad'){ e.target.textContent='טוען… בערך ארבע דקות, אפשר להמשיך להשתמש'; e.target.disabled=true; $('loadAllFull').onclick(); return; } if(e.target.id==='alertHide'){ S.alertHidden=today(); save(); box.classList.add('hidden'); return; } openView('alerts'); };
   }
@@ -1965,7 +1977,7 @@ function stockBrief(sym){
   try{ const legs=halfLegs(sym,parseFloat(S.halfMin)||0.2), hs=halfStats(legs), hn=halfNow(legs,sym);
     if(hs.n) L.push(`כלל החצי של גאן: בעבר התיקון נעצר מעל החצי ב־${pc(hs.pHeld)} מתוך ${hs.n} מקרים.`);
     if(hn) L.push(`עכשיו: ${hn.state==='above'?'בתיקון ומעל החצי':hn.state==='below'?'בתיקון ומתחת לחצי':'שבר את החצי'} (חצי: ${fmt(hn.mid)}).`); }catch(e){}
-  ((ALERT.sig||{})[sym]||[]).forEach(g=>L.push(`סימן גאן פעיל: ${g.short} – כיוון ${g.dir==='up'?'למעלה':'למטה'}.`));
+  ((ALERT.sig||{})[sym]||[]).forEach(g=>L.push(`סימן פעיל (${g.kind==='dow'?'דאו':g.kind==='ma'?'ממוצע 200':'גאן'}): ${g.short} – כיוון ${g.dir==='up'?'למעלה':'למטה'}.`));
   try{ const c=gannCombo(sym); if(c.n) L.push(`האות המשולב של גאן: ${c.name}.`); }catch(e){}
   if(st.fall) L.push(`הנפילה הגדולה בהיסטוריה: ${st.fall.when} – ${st.fall.phys}.`);
   if(st.rise) L.push(`העלייה הגדולה: ${st.rise.when} – ${st.rise.phys}.`);
@@ -2050,12 +2062,12 @@ function buildSeries(){
   if(range==='max'){ const hd=(S.hist[cur]&&S.hist[cur].values)||[]; const lastD=h.length?h[h.length-1][0]:''; const wk=addDays(lastD||'1900-01-01',7); hd.forEach(x=>{ if(x[0]>=wk&&(!h.length||x[0]>h[h.length-1][0])) h.push(x); }); }
   const q=S.quotes[cur];
   if(q&&q.price){ const qd=q.d||today(); const row=[qd,q.price,isNaN(q.high)?q.price:q.high,isNaN(q.low)?q.price:q.low]; if(h.length&&h[h.length-1][0]===qd) h[h.length-1]=row; else if(!h.length||h[h.length-1][0]<qd) h.push(row); }
-  if(range!=='all' && range!=='max') h=h.slice(-parseInt(range));
+  if(range!=='all' && range!=='max' && h.length){ const from=addDays(h[h.length-1][0],-parseInt(range)); h=h.filter(x=>x[0]>=from); }
   return h.map(v=>({label:v[0].split('-').reverse().join('/'), ts:new Date(v[0]+'T12:00:00').getTime(), day:v[0], v:v[1], hi:(v[2]==null||isNaN(v[2]))?v[1]:v[2], lo:(v[3]==null||isNaN(v[3]))?v[1]:v[3]}));
 }
 function renderDetail(){
   if(!cur) return;
-  const s=S.symbols.find(x=>x.sym===cur); const q=S.quotes[cur]||{};
+  const s=S.symbols.find(x=>x.sym===cur); const q=S.quotes[cur]||{}; if(!s){ cur=null; return; }
   const L=look(cur,S.symbols.indexOf(s)); $('detail').style.setProperty('--c',L.c); $('dName').innerHTML='<span class="dic">'+L.i+'</span> '+esc(s.name); $('dTk').textContent=s.sym; $('dDesc').textContent=descOf(cur);
   $('dPx').textContent=fmt(q.price); $('dHours').innerHTML=hoursHTML(cur);
   $('dChg').className='chg '+(q.pct>=0?'up':'down');
@@ -2066,7 +2078,7 @@ function renderDetail(){
   if(vals.length){
     const first=vals[0], last=vals[vals.length-1];
     const ch=(last-first)/first*100;
-    $('dStats').innerHTML=`<span>שינוי בטווח: <b class="${ch>=0?'up':'down'}">${pct(ch)}</b></span>
+    $('dStats').innerHTML=`<span>שינוי בטווח: <b dir="ltr" class="${ch>=0?'up':'down'}">${pct(ch)}</b></span>
       <span>שיא: <b>${fmt(Math.max(...vals))}</b></span><span>שפל: <b>${fmt(Math.min(...vals))}</b></span>
       <span>פתיחה היום: <b>${fmt(q.open)}</b></span><span>טווח יומי: <b>${fmt(q.low)} – ${fmt(q.high)}</b></span>
       <span>נקודות: <b>${vals.length}</b></span>`;
@@ -2175,7 +2187,7 @@ function anomFlags(sym){
     (st.extra||[]).forEach(x=>out.push({t:esc(x.t),d:esc(x.d)}));
   }
   if(q.vol>0&&q.avgVol>0&&q.vol/q.avgVol>=2) out.push({t:'מסחר ער מאוד היום',d:`נסחרו פי ${(q.vol/q.avgVol).toFixed(1)} יותר מניות מהרגיל. בדרך כלל זה קורה כשיש חדשות.`});
-  const w=q.wk52; if(w&&w.high&&q.price){ const hi=parseFloat(w.high), dn=(q.price-hi)/hi*100; if(dn<=-40) out.push({t:'רחוקה מאוד מהשיא',d:`המחיר ${fSgn(dn)} מתחת לשיא של השנה האחרונה (${fmt(hi)}).`}); }
+  const w=q.wk52; if(w&&w.high&&q.price){ const hi=parseFloat(w.high), dn=(q.price-hi)/hi*100; if(dn<=-40) out.push({t:'רחוקה מאוד מהשיא',d:`המחיר נמוך ב־${fPc(-dn,0)} מהשיא של השנה האחרונה (${fmt(hi)}).`}); }
   return out;
 }
 function anomAll(){ return S.symbols.map((s,i)=>({s,i,f:anomFlags(s.sym)})).filter(x=>x.f.length); }
@@ -2195,6 +2207,7 @@ function noteIndex(n){
     return bd<6*3600e3?best:-1;
   }
   const day=new Date(n.ts).toISOString().slice(0,10);
+  if(day<series[0].day) return -1;
   let idx=series.findIndex(p=>p.day>=day);
   if(idx<0) return -1;
   return idx;
@@ -2285,7 +2298,7 @@ $('saveSettings').onclick=async()=>{
   }
   if(!key){ $('setErr').textContent='בלי מפתח גישה האפליקציה לא יכולה לקבל מחירים.'; return; }
   S.apiKey=key; S.interval=parseInt($('intervalSel').value)||15; S.symbols=list;
-  save(); history.back(); startTimer(); renderGrid(); loadAllHistory(); refreshQuotes();
+  save(); history.back(); if(cur && !list.some(x=>x.sym===cur)){ cur=null; setTimeout(()=>applyState(null),50); } startTimer(); renderGrid(); loadAllHistory(); refreshQuotes();
 };
 $('exportBtn').onclick=()=>{ const b=new Blob([JSON.stringify({...S,apiKey:''})],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='stock-tracker-backup-'+today()+'.json'; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },2000); setStatus('קובץ הגיבוי נשמר בתיקיית ההורדות'); };
 $('importBtnFake').onclick=()=>$('importFile').click();
@@ -2298,9 +2311,9 @@ $('importFile').onchange=async e=>{ const f=e.target.files[0]; e.target.value=''
   }catch(err){ setStatus('הקובץ הזה לא נראה כמו גיבוי של האפליקציה'); } };
 
 $('saveKey').onclick=async ()=>{
-  const k=$('keyInput').value.trim(); if(!k) return; S.apiKey=k; save(); $('setupErr').textContent='בודק…';
-  try{ await enqueue('/price?symbol=MSFT',1); $('setup').classList.add('hidden'); $('setupErr').textContent=''; start(); }
-  catch(e){ $('setupErr').textContent='המפתח לא עבד: '+e.message; }
+  const k=$('keyInput').value.trim(); if(!k) return; S.apiKey=k; $('setupErr').textContent='בודק…';
+  try{ await enqueue('/price?symbol=MSFT',1); save(); $('setup').classList.add('hidden'); $('setupErr').textContent=''; start(); }
+  catch(e){ S.apiKey=''; $('setupErr').textContent='המפתח לא עבד: '+e.message; }
 };
 $('refreshBtn').onclick=()=>refreshQuotes();
 
@@ -2314,7 +2327,7 @@ async function loadNews(){
   try{ const r=await fetch('news.json?t='+Date.now(),{cache:'no-store'}); if(!r.ok) return; NEWS=await r.json(); }catch(e){ return; }
   updateNewsBtn(); updateMoodBtn();
   const seen=new Set(seenNews()), fresh=(NEWS.items||[]).filter(x=>x.level==='big'&&!seen.has(x.id));
-  if(fresh.length&&$('settings').classList.contains('hidden')&&$('setup').classList.contains('hidden')) openNewsModal(fresh);
+  if(fresh.length&&$('settings').classList.contains('hidden')&&$('setup').classList.contains('hidden')&&$('newsModal').classList.contains('hidden')) openNewsModal(fresh);
   if(!$('news').classList.contains('hidden')) renderNews();
   if(!$('insights').classList.contains('hidden')) renderInsights();
 }
@@ -2374,7 +2387,7 @@ function renderInsights(){
   const d=x=>{ const [y,m,dd]=(x.date||'').split('-'); return dd?`${dd}/${m}`:esc(x.date||''); };
   const items=(N.items||[]).slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
   const brief=items.length?`<div class="panel"><h3 style="margin:0 0 6px">📅 החדשות שהיו – בקצרה</h3>${items.map(x=>{ const h=hid.get(x.id), dir=h?h.dir:'';
-    return `<div class="hrow ${dir==='up'?'hup':dir==='down'?'hdown':''}"><div class="hd">${d(x)}${x.level==='big'?' · ⚠️ דרמטי':''}</div><b class="t">${esc(h?h.title:x.title)}</b>${h&&h.move?`<div>📊 ${insNums(h.move)}</div>`:''}${x.past?`<div>💡 ${insNums(x.past)}</div>`:''}</div>`; }).join('')}</div>`:'';
+    return `<div class="hrow ${dir==='up'?'hup':dir==='down'?'hdown':''}"><div class="hd">${d(x)}${x.level==='big'?' · ⚠️ דרמטי':''}</div><b class="t">${esc(h?h.title:x.title)}</b>${h&&h.move?`<div>📊 ${insNums(h.move)}</div>`:''}${x.past?`<div>💡 ${insNums(x.past)}</div>`:''}${x.impact?`<div>🔮 <b>איך זה יכול להשפיע:</b> ${insNums(x.impact)}</div>`:''}</div>`; }).join('')}</div>`:'';
   const ins=(N.insights||[]).length?`<div class="panel"><h3 style="margin:0 0 6px">🧠 תובנות מההיסטוריה ומהלחץ של אנשים</h3>${N.insights.map(x=>`<div class="hrow" style="border-right-color:#a78bfa"><b class="t">${esc(x.t)}</b><div>${insNums(x.d)}</div>${insSrc(x.src)}</div>`).join('')}</div>`:'';
   const gur=(N.gurus||[]).length?`<div class="panel"><h3 style="margin:0 0 6px">🎩 מה אמרו משקיעים גדולים</h3>${N.gurus.map(x=>`<div class="hrow" style="border-right-color:#f59e0b"><div class="hd">${esc(x.who)}${x.when?' · '+esc(x.when):''}</div><b class="t">"${esc(x.q)}"</b><div>${insNums(x.d)}</div>${insSrc(x.src)}</div>`).join('')}</div>`:'';
   $('insBody').innerHTML=brief+ins+gur+'<div id="newsHist"></div>';
@@ -2437,7 +2450,7 @@ function moodGeneral(){
   ];
   const M=NEWS&&NEWS.mood;
   if(M&&M.vix&&M.date&&M.date>=addDays(today(),-5)) parts.push({k:'vix',w:1.5,l:mLv(M.vix,[15,20,30]),t:'מדד הפחד (VIX)',val:String(M.vix),d:'מדד שמראה כמה המשקיעים משלמים על "ביטוח" נגד ירידות. מתחת ל־15 – רגוע. מעל 30 – פחד. השיא: 82.69 במרץ 2020. נכון ל־'+fmtDay(M.date)+'.'+(M.note?' '+M.note:'')});
-  return Object.assign({parts},moodScore(parts));
+  return Object.assign({parts,sym},moodScore(parts));
 }
 function moodChips(){
   // an equal-weight basket of the owner's chip / AI names, measured against its OWN normal (chips always move more than the S&P)
@@ -2478,14 +2491,14 @@ function renderMood(g,c){
     <div class="row" style="justify-content:space-between;font-size:11px;color:var(--mut)"><span>רגוע</span><span>פאניקה</span></div></div>`; };
   $('moodBox').innerHTML=`<div class="row" style="gap:14px;align-items:flex-start">${gauge(g,'🏛️ השוק הכללי')}${gauge(c,'🧠 שבבים ובינה מלאכותית')}</div>`;
   const rows=m=>m.parts.map(p=>{ const l=MOOD_LV[p.l]; return `<div class="hrow" style="border-right-color:${l.c}"><b class="t">${l.i} ${esc(p.t)}: <span ${/^[-+0-9.%]+$/.test(p.val)?'dir="ltr"':''} style="color:${l.c}">${esc(p.val)}</span></b><div>${esc(p.d)}</div></div>`; }).join('');
-  $('moodParts').innerHTML=(g?`<h3 style="margin:0 0 6px">🏛️ השוק הכללי – ממה זה מורכב</h3><p class="hint">לפי האס אנד פי 500 (SPY): 500 החברות הגדולות בארצות הברית.</p>${rows(g)}${g.parts.some(p=>p.k==='vix')?'':'<p class="hint">מדד הפחד (VIX) עוד לא עודכן. הוא יתווסף בעדכון החדשות של הלילה.</p>'}`:'')
+  $('moodParts').innerHTML=(g?`<h3 style="margin:0 0 6px">🏛️ השוק הכללי – ממה זה מורכב</h3><p class="hint">${g.sym==='QQQ'?'לפי הנאסדק (QQQ): 100 החברות הגדולות בנאסדק.':'לפי האס אנד פי 500 (SPY): 500 החברות הגדולות בארצות הברית.'}</p>${rows(g)}${g.parts.some(p=>p.k==='vix')?'':'<p class="hint">מדד הפחד (VIX) עוד לא עודכן. הוא יתווסף בעדכון החדשות של הלילה.</p>'}`:'')
     +(c?`<h3 style="margin:16px 0 6px">🧠 שבבים ובינה מלאכותית – ממה זה מורכב</h3><p class="hint">לפי ${c.syms.length} הנכסים שלך בתחום (${esc(c.syms.join(', '))}). הם תמיד זזים יותר מהשוק הכללי, ולכן כאן משווים אותם לרגיל שלהם עצמם, ולא לאחוזים קבועים.</p>${rows(c)}`:'');
 }
 /* ---------- loop ---------- */
 let timer=null;
-function startTimer(){ clearInterval(timer); timer=setInterval(()=>{ if(!document.hidden){ refreshQuotes(); if(S.symbols.some(x=>!S.hist[x.sym]||S.hist[x.sym].date!==today())) loadAllHistory(); } }, S.interval*60000); }
-document.addEventListener('visibilitychange',()=>{ if(!document.hidden) loadNews(); if(!document.hidden && S.apiKey){ const last=Math.max(0,...Object.values(S.quotes).map(q=>q.t||0)); if(Date.now()-last>S.interval*60000) refreshQuotes(); if(S.symbols.some(x=>!S.hist[x.sym]||S.hist[x.sym].date!==today())) loadAllHistory(); } });
-async function start(){ renderGrid(); startTimer(); loadNews(); await refreshQuotes(); loadAllHistory(); }
+function startTimer(){ clearInterval(timer); timer=setInterval(()=>{ if(!document.hidden){ refreshQuotes(); if(S.symbols.some(x=>needHist(x.sym))) loadAllHistory(); } }, S.interval*60000); }
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) loadNews(); if(!document.hidden && S.apiKey){ const last=Math.max(0,...Object.values(S.quotes).map(q=>q.t||0)); if(Date.now()-last>S.interval*60000){ refreshQuotes(); startTimer(); } if(S.symbols.some(x=>needHist(x.sym))) loadAllHistory(); } });
+async function start(){ renderGrid(); startTimer(); loadNews(); const last=Math.max(0,...Object.values(S.quotes).map(q=>q.t||0)); if(Date.now()-last>S.interval*60000) await refreshQuotes(); loadAllHistory(); }
 
 if(S.halfMin) $('halfMin').value=S.halfMin; else $('halfMin').value='0.2';
 $('timeMin').value=S.timeMin||'0.15'; $('sonMin').value=S.sonMin||'0.15'; $('angMin').value=S.angMin||'0.15'; $('dowMin').value=S.dowMin||'0.08'; gannTab=S.gannTab||'half';

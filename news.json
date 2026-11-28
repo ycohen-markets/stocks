@@ -406,7 +406,16 @@
    "move": "נאסדק +6.5%, אס אנד פי +4.7% (היום הטוב ביותר מאז אפריל 2025). אנבידיה +31% – השיא שלה מאז 2003. מיקרון +19%.",
    "cause": "הדירקטוריון החזיר את הואנג לתפקיד המנכ\"ל. לפי דיווחים, הנשיא טראמפ תיווך בהסכם. אחרי שבוע של נפילות, הרבה משקיעים מיהרו לקנות בחזרה.",
    "after": "למחרת נמחק חלק מהעלייה: אנבידיה -5.9%, נאסדק -1.45%. ב־25/11 עוד ירידה (אנבידיה -3.9%). ב־27/11 השוק עלה שוב (נאסדק +2.31%), והשבוע הסתיים בעלייה של כ־6.7% בנאסדק.",
-   "src": []
+   "src": [
+    {
+     "t": "Bloomberg – Stocks Jump Most Since April 2025 as Huang Is Ba",
+     "u": "https://www.bloomberg.com/news/articles/2026-11-22/asia-braces-for-more-volatility-after-us-selloff-markets-wrap"
+    },
+    {
+     "t": "Yahoo Finance – Markets Rebound From Correction on AI Relief",
+     "u": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-nov-23-221613542.html"
+    }
+   ]
   },
   {
    "id": "2026-11-20",
@@ -416,7 +425,16 @@
    "move": "אס אנד פי -3.7% ביום אחד ונכנס ל'תיקון' (יותר מ־10% מתחת לשיא). נאסדק -5.3%, אנבידיה -14%.",
    "cause": "דיווח על בדיקה של רשות ניירות הערך באנבידיה, הפרישה של הואנג, ספקות לגבי השקעות הבינה המלאכותית, וחשש מהעלאת ריבית.",
    "after": "ביום המסחר הבא (23/11) הגיע זינוק ענק כשהואנג חזר. השבוע כולו (עד 27/11) הסתיים בעלייה: אס אנד פי כ־+5.6%, נאסדק כ־+6.7%.",
-   "src": []
+   "src": [
+    {
+     "t": "CNBC – S&P 500 and Dow close in correction; Nasdaq erases 20",
+     "u": "https://www.cnbc.com/2026/11/19/stock-market-today-live-updates.html"
+    },
+    {
+     "t": "Yahoo Finance – Stocks Plunge as AI Trade Unwinds",
+     "u": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-nov-20-223513707.html"
+    }
+   ]
   },
   {
    "id": "2025-04-09",
