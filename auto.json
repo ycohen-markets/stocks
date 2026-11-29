@@ -1,0 +1,823 @@
+{
+ "market": {
+  "date": "2026-11-25",
+  "sp": {
+   "date": "2026-11-25",
+   "close": 7182.78,
+   "chg": -0.25
+  },
+  "nq": {
+   "date": "2026-11-27",
+   "close": 24129.5,
+   "chg": 2.31
+  },
+  "dw": {
+   "date": "2026-11-27",
+   "close": 50774.94,
+   "chg": 1.18
+  },
+  "vix": {
+   "date": "2026-11-26",
+   "close": 26.8,
+   "chg": -5.27
+  },
+  "oil": {
+   "date": "2026-11-24",
+   "close": 82.24,
+   "chg": 1.01
+  },
+  "btc": {
+   "date": "2026-11-28",
+   "close": 59203.32,
+   "chg": -1.22
+  },
+  "dramatic": [],
+  "past": null,
+  "history": [
+   {
+    "date": "2025-10-16",
+    "dir": "down",
+    "sp": -0.63,
+    "nq": -0.47,
+    "dw": -0.65,
+    "vix": 25.31,
+    "why": [
+     "vix"
+    ],
+    "after": {
+     "d1": 0.53,
+     "w1": 1.65,
+     "m1": 1.58,
+     "m3": 4.69
+    }
+   },
+   {
+    "date": "2025-11-04",
+    "dir": "down",
+    "sp": -1.17,
+    "nq": -2.04,
+    "dw": -0.53,
+    "vix": 19.0,
+    "why": [
+     "nq"
+    ],
+    "after": {
+     "d1": 0.37,
+     "w1": 1.11,
+     "m1": 1.26,
+     "m3": 0.4
+    }
+   },
+   {
+    "date": "2025-11-10",
+    "dir": "up",
+    "sp": 1.54,
+    "nq": 2.27,
+    "dw": 0.81,
+    "vix": 17.6,
+    "why": [
+     "sp",
+     "nq"
+    ],
+    "after": {
+     "d1": 0.21,
+     "w1": -2.34,
+     "m1": 0.79,
+     "m3": 1.6
+    }
+   },
+   {
+    "date": "2025-11-13",
+    "dir": "down",
+    "sp": -1.66,
+    "nq": -2.29,
+    "dw": -1.65,
+    "vix": 20.0,
+    "why": [
+     "sp",
+     "nq"
+    ],
+    "after": {
+     "d1": -0.05,
+     "w1": -2.95,
+     "m1": 1.17,
+     "m3": 1.57
+    }
+   },
+   {
+    "date": "2025-11-20",
+    "dir": "down",
+    "sp": -1.56,
+    "nq": -2.15,
+    "dw": -0.84,
+    "vix": 26.42,
+    "why": [
+     "sp",
+     "nq"
+    ],
+    "after": {
+     "d1": 0.98,
+     "w1": 4.75,
+     "m1": 5.2,
+     "m3": 5.37
+    }
+   },
+   {
+    "date": "2025-11-24",
+    "dir": "up",
+    "sp": 1.55,
+    "nq": 2.69,
+    "dw": 0.44,
+    "vix": 20.52,
+    "why": [
+     "sp",
+     "nq"
+    ],
+    "after": {
+     "d1": 0.91,
+     "w1": 1.85,
+     "m1": 3.38,
+     "m3": 3.04
+    }
+   },
+   {
+    "date": "2026-01-20",
+    "dir": "down",
+    "sp": -2.06,
+    "nq": -2.39,
+    "dw": -1.76,
+    "vix": 20.09,
+    "why": [
+     "sp",
+     "nq",
+     "vix"
+    ],
+    "after": {
+     "d1": 1.16,
+     "w1": 2.67,
+     "m1": 0.96,
+     "m3": 3.93
+    }
+   },
+   {
+    "date": "2026-02-06",
+    "dir": "up",
+    "sp": 1.97,
+    "nq": 2.18,
+    "dw": 2.47,
+    "vix": 17.76,
+    "why": [
+     "sp",
+     "nq"
+    ],
+    "after": {
+     "d1": 0.47,
+     "w1": -1.39,
+     "m1": -2.18,
+     "m3": 6.73
+    }
+   },
+   {
+    "date": "2026-02-12",
+    "dir": "down",
+    "sp": -1.57,
+    "nq": -2.03,
+    "dw": -1.34,
+    "vix": 20.82,
+    "why": [
+     "sp",
+     "nq"
+    ],
+    "after": {
+     "d1": 0.05,
+     "w1": 1.12,
+     "m1": -1.95,
+     "m3": 9.78
+    }
+   },
+   {
+    "date": "2026-03-06",
+    "dir": "down",
+    "sp": -1.33,
+    "nq": -1.59,
+    "dw": -0.95,
+    "vix": 29.49,
+    "why": [
+     "vix"
+    ],
+    "after": {
+     "d1": 0.83,
+     "w1": -1.6,
+     "m1": -1.83,
+     "m3": 9.55
+    }
+   },
+   {
+    "date": "2026-03-12",
+    "dir": "down",
+    "sp": -1.52,
+    "nq": -1.78,
+    "dw": -1.56,
+    "vix": 27.29,
+    "why": [
+     "sp"
+    ],
+    "after": {
+     "d1": -0.61,
+     "w1": -0.99,
+     "m1": 3.2,
+     "m3": 10.82
+    }
+   },
+   {
+    "date": "2026-03-20",
+    "dir": "down",
+    "sp": -1.51,
+    "nq": -2.01,
+    "dw": -0.96,
+    "vix": 26.78,
+    "why": [
+     "sp",
+     "nq"
+    ],
+    "after": {
+     "d1": 1.15,
+     "w1": -2.12,
+     "m1": 8.57,
+     "m3": 14.85
+    }
+   },
+   {
+    "date": "2026-03-26",
+    "dir": "down",
+    "sp": -1.74,
+    "nq": -2.38,
+    "dw": -1.01,
+    "vix": 27.44,
+    "why": [
+     "sp",
+     "nq"
+    ],
+    "after": {
+     "d1": -1.67,
+     "w1": 1.63,
+     "m1": 10.76,
+     "m3": 13.54
+    }
+   },
+   {
+    "date": "2026-03-27",
+    "dir": "down",
+    "sp": -1.67,
+    "nq": -2.15,
+    "dw": -1.73,
+    "vix": 31.05,
+    "why": [
+     "sp",
+     "nq",
+     "vix"
+    ],
+    "after": {
+     "d1": -0.39,
+     "w1": 3.82,
+     "m1": 12.09,
+     "m3": 16.83
+    }
+   },
+   {
+    "date": "2026-03-30",
+    "dir": "down",
+    "sp": -0.39,
+    "nq": -0.73,
+    "dw": 0.11,
+    "vix": 30.61,
+    "why": [
+     "vix"
+    ],
+    "after": {
+     "d1": 2.91,
+     "w1": 4.31,
+     "m1": 12.49,
+     "m3": 18.22
+    }
+   },
+   {
+    "date": "2026-03-31",
+    "dir": "up",
+    "sp": 2.91,
+    "nq": 3.83,
+    "dw": 2.49,
+    "vix": 25.25,
+    "why": [
+     "sp",
+     "nq"
+    ],
+    "after": {
+     "d1": 0.72,
+     "w1": 3.9,
+     "m1": 10.42,
+     "m3": 14.62
+    }
+   },
+   {
+    "date": "2026-04-08",
+    "dir": "up",
+    "sp": 2.51,
+    "nq": 2.8,
+    "dw": 2.85,
+    "vix": 21.04,
+    "why": [
+     "sp",
+     "nq"
+    ],
+    "after": {
+     "d1": 0.62,
+     "w1": 3.54,
+     "m1": 8.17,
+     "m3": 11.22
+    }
+   },
+   {
+    "date": "2026-05-06",
+    "dir": "up",
+    "sp": 1.46,
+    "nq": 2.02,
+    "dw": 1.24,
+    "vix": 17.39,
+    "why": [
+     "nq"
+    ],
+    "after": {
+     "d1": -0.38,
+     "w1": 1.07,
+     "m1": 0.25,
+     "m3": 4.68
+    }
+   },
+   {
+    "date": "2026-06-05",
+    "dir": "down",
+    "sp": -2.64,
+    "nq": -4.18,
+    "dw": -1.35,
+    "vix": 21.51,
+    "why": [
+     "sp",
+     "nq",
+     "vix"
+    ],
+    "after": {
+     "d1": 0.3,
+     "w1": 0.65,
+     "m1": 1.34,
+     "m3": 4.54
+    }
+   },
+   {
+    "date": "2026-06-10",
+    "dir": "down",
+    "sp": -1.62,
+    "nq": -1.98,
+    "dw": -1.87,
+    "vix": 22.22,
+    "why": [
+     "sp"
+    ],
+    "after": {
+     "d1": 1.75,
+     "w1": 2.11,
+     "m1": 3.42,
+     "m3": 4.47
+    }
+   },
+   {
+    "date": "2026-06-11",
+    "dir": "up",
+    "sp": 1.75,
+    "nq": 2.54,
+    "dw": 1.86,
+    "vix": 19.44,
+    "why": [
+     "sp",
+     "nq"
+    ],
+    "after": {
+     "d1": 0.5,
+     "w1": 1.44,
+     "m1": 2.02,
+     "m3": 3.55
+    }
+   },
+   {
+    "date": "2026-06-15",
+    "dir": "up",
+    "sp": 1.65,
+    "nq": 3.07,
+    "dw": 0.92,
+    "vix": 16.2,
+    "why": [
+     "sp",
+     "nq"
+    ],
+    "after": {
+     "d1": -0.57,
+     "w1": -2.5,
+     "m1": -0.27,
+     "m3": 0.42
+    }
+   },
+   {
+    "date": "2026-06-23",
+    "dir": "down",
+    "sp": -1.44,
+    "nq": -2.21,
+    "dw": -0.09,
+    "vix": 19.49,
+    "why": [
+     "nq"
+    ],
+    "after": {
+     "d1": -0.1,
+     "w1": 1.82,
+     "m1": 0.58,
+     "m3": 5.42
+    }
+   },
+   {
+    "date": "2026-06-29",
+    "dir": "up",
+    "sp": 1.18,
+    "nq": 2.07,
+    "dw": 0.59,
+    "vix": 17.65,
+    "why": [
+     "nq"
+    ],
+    "after": {
+     "d1": 0.79,
+     "w1": 0.85,
+     "m1": -1.67,
+     "m3": 3.27
+    }
+   },
+   {
+    "date": "2026-07-23",
+    "dir": "down",
+    "sp": -1.21,
+    "nq": -2.15,
+    "dw": -0.97,
+    "vix": 18.7,
+    "why": [
+     "nq"
+    ],
+    "after": {
+     "d1": 0.05,
+     "w1": 0.4,
+     "m1": 3.59,
+     "m3": 4.71
+    }
+   },
+   {
+    "date": "2026-07-29",
+    "dir": "down",
+    "sp": -1.52,
+    "nq": -1.74,
+    "dw": -2.19,
+    "vix": 20.66,
+    "why": [
+     "sp"
+    ],
+    "after": {
+     "d1": 1.66,
+     "w1": 5.57,
+     "m1": 5.67,
+     "m3": 5.56
+    }
+   },
+   {
+    "date": "2026-07-30",
+    "dir": "up",
+    "sp": 1.66,
+    "nq": 2.78,
+    "dw": 1.19,
+    "vix": 17.09,
+    "why": [
+     "sp",
+     "nq"
+    ],
+    "after": {
+     "d1": 0.7,
+     "w1": 3.66,
+     "m1": 3.69,
+     "m3": 4.12
+    }
+   },
+   {
+    "date": "2026-08-03",
+    "dir": "up",
+    "sp": 1.48,
+    "nq": 2.13,
+    "dw": 1.32,
+    "vix": 15.86,
+    "why": [
+     "nq"
+    ],
+    "after": {
+     "d1": 1.79,
+     "w1": 2.01,
+     "m1": 0.41,
+     "m3": -0.27
+    }
+   },
+   {
+    "date": "2026-08-04",
+    "dir": "up",
+    "sp": 1.79,
+    "nq": 2.59,
+    "dw": 1.71,
+    "vix": 16.5,
+    "why": [
+     "sp",
+     "nq"
+    ],
+    "after": {
+     "d1": -0.17,
+     "w1": -0.11,
+     "m1": -0.9,
+     "m3": -2.52
+    }
+   },
+   {
+    "date": "2026-09-21",
+    "dir": "up",
+    "sp": 1.49,
+    "nq": 2.26,
+    "dw": 0.71,
+    "vix": 14.87,
+    "why": [
+     "nq"
+    ],
+    "after": {
+     "d1": -0.0,
+     "w1": -1.04,
+     "m1": -0.67
+    }
+   },
+   {
+    "date": "2026-10-16",
+    "dir": "down",
+    "sp": -1.09,
+    "nq": -2.15,
+    "dw": -0.34,
+    "vix": 19.99,
+    "why": [
+     "nq",
+     "vix"
+    ],
+    "after": {
+     "d1": 0.41,
+     "w1": -0.47,
+     "m1": -3.17
+    }
+   },
+   {
+    "date": "2026-10-22",
+    "dir": "down",
+    "sp": -1.21,
+    "nq": -2.6,
+    "dw": 0.02,
+    "vix": 19.03,
+    "why": [
+     "nq"
+    ],
+    "after": {
+     "d1": -0.52,
+     "w1": 0.74,
+     "m1": -9.83
+    }
+   },
+   {
+    "date": "2026-10-30",
+    "dir": "down",
+    "sp": -1.82,
+    "nq": -2.86,
+    "dw": -1.09,
+    "vix": 19.42,
+    "why": [
+     "sp",
+     "nq"
+    ],
+    "after": {
+     "d1": -0.51,
+     "w1": -2.68
+    }
+   },
+   {
+    "date": "2026-11-04",
+    "dir": "up",
+    "sp": 1.58,
+    "nq": 1.44,
+    "dw": 3.03,
+    "vix": 16.61,
+    "why": [
+     "sp"
+    ],
+    "after": {
+     "d1": -4.36,
+     "w1": -0.9
+    }
+   },
+   {
+    "date": "2026-11-05",
+    "dir": "down",
+    "sp": -4.36,
+    "nq": -5.52,
+    "dw": -3.44,
+    "vix": 28.18,
+    "why": [
+     "sp",
+     "nq",
+     "vix"
+    ],
+    "after": {
+     "d1": 0.31,
+     "w1": 3.25
+    }
+   },
+   {
+    "date": "2026-11-09",
+    "dir": "up",
+    "sp": 2.35,
+    "nq": 2.74,
+    "dw": 2.15,
+    "vix": 19.92,
+    "why": [
+     "sp",
+     "nq"
+    ],
+    "after": {
+     "d1": -0.38,
+     "w1": -1.77
+    }
+   },
+   {
+    "date": "2026-11-16",
+    "dir": "down",
+    "sp": -1.92,
+    "nq": -2.49,
+    "dw": -1.41,
+    "vix": 22.91,
+    "why": [
+     "sp",
+     "nq"
+    ],
+    "after": {
+     "d1": -1.03,
+     "w1": -2.42
+    }
+   },
+   {
+    "date": "2026-11-19",
+    "dir": "down",
+    "sp": -2.02,
+    "nq": -2.25,
+    "dw": -2.19,
+    "vix": 28.44,
+    "why": [
+     "sp",
+     "nq"
+    ],
+    "after": {
+     "d1": -3.7
+    }
+   },
+   {
+    "date": "2026-11-20",
+    "dir": "down",
+    "sp": -3.7,
+    "nq": -5.28,
+    "dw": -1.93,
+    "vix": 35.89,
+    "why": [
+     "sp",
+     "nq",
+     "vix"
+    ],
+    "after": {
+     "d1": 4.73
+    }
+   },
+   {
+    "date": "2026-11-23",
+    "dir": "up",
+    "sp": 4.73,
+    "nq": 6.51,
+    "dw": 3.01,
+    "vix": 26.62,
+    "why": [
+     "sp",
+     "nq"
+    ],
+    "after": {
+     "d1": -0.5
+    }
+   }
+  ]
+ },
+ "headlines": [
+  {
+   "t": "\"Big Short\" Investor Steve Eisman Recommends These 4 Types of Investments to Navigate the S&P 500 Correction",
+   "u": "https://www.fool.com/investing/2026/11/29/big-short-investor-steve-eisman-recommends-these-4-types-of-investments-to-navigate-the-s-and-p-500-correction/?.tsrc=rss",
+   "src": "Yahoo Finance",
+   "d": "Sun, 29 Nov 2026 22:05:02 +0000"
+  },
+  {
+   "t": "Elon Musk Just Delivered a 5-Word Verdict on Jensen Huang's Return. Tesla and SpaceX Investors Should Pay Attention.",
+   "u": "https://www.fool.com/investing/2026/11/29/elon-musk-just-delivered-a-5-word-verdict-on-jensen-huangs-return-tesla-and-spacex-investors-should-pay-attention/?.tsrc=rss",
+   "src": "Yahoo Finance",
+   "d": "Sun, 29 Nov 2026 21:35:02 +0000"
+  },
+  {
+   "t": "Jim Cramer reveals a $6,000 problem for a $600,000 retirement fund",
+   "u": "https://www.thestreet.com/retirement/jim-cramer-retirement-advisory-fees?.tsrc=rss",
+   "src": "Yahoo Finance",
+   "d": "Sun, 29 Nov 2026 21:23:00 +0000"
+  },
+  {
+   "t": "Which strategies performed best and worst in Q3 2026?",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/strategies-performed-best-worst-q3-191141931.html?.tsrc=rss",
+   "src": "Yahoo Finance",
+   "d": "Sun, 29 Nov 2026 21:20:33 +0000"
+  },
+  {
+   "t": "3 US Software Stocks Built for Rising Compliance Demand",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/3-us-software-stocks-built-210941626.html?.tsrc=rss",
+   "src": "Yahoo Finance",
+   "d": "Sun, 29 Nov 2026 21:09:41 +0000"
+  },
+  {
+   "t": "Bitcoin vs Nvidia: $1,000 Invested 3 Years Ago, Which Is Worth More Now?",
+   "u": "https://247wallst.com/investing/cryptocurrency/2026/11/29/bitcoin-vs-nvidia-1000-invested-3-years-ago-which-is-worth-more-now/?.tsrc=rss",
+   "src": "Yahoo Finance",
+   "d": "Sun, 29 Nov 2026 21:07:11 +0000"
+  },
+  {
+   "t": "The Fed Is All but Guaranteed to Hike Rates in December. Here's the Good News for Investors.",
+   "u": "https://www.fool.com/investing/2026/11/29/federal-reserve-guarantee-hike-rates-december-good-news-for-investors/?.tsrc=rss",
+   "src": "Yahoo Finance",
+   "d": "Sun, 29 Nov 2026 21:05:02 +0000"
+  },
+  {
+   "t": "Dow Jones Futures: Does Market Rally Have Legs? Nvidia CEO Jensen Huang Heads To Congress.",
+   "u": "https://finance.yahoo.com/m/5b917298-e5b5-3d87-b1fa-f7cad345af64/dow-jones-futures%3A-does.html?.tsrc=rss",
+   "src": "Yahoo Finance",
+   "d": "Sun, 29 Nov 2026 20:28:16 +0000"
+  },
+  {
+   "t": "What Jensen Huang's Return Means for Nvidia Investors",
+   "u": "https://www.fool.com/investing/2026/11/29/what-jensen-huang-s-return-means-for-nvidia-investors/?.tsrc=rss",
+   "src": "Yahoo Finance",
+   "d": "Sun, 29 Nov 2026 20:25:02 +0000"
+  },
+  {
+   "t": "The Stock Market Just Did Something For Only the Second Time This Century, and History Is Clear on What Happens Next",
+   "u": "https://www.fool.com/investing/2026/11/29/stock-market-did-something-second-time-century-history-what-happens-next/?.tsrc=rss",
+   "src": "Yahoo Finance",
+   "d": "Sun, 29 Nov 2026 19:35:02 +0000"
+  },
+  {
+   "t": "What Amazon Is Really Buying in Its Decart Deal",
+   "u": "https://www.fool.com/investing/2026/11/29/what-amazon-is-really-buying-in-its-decart-deal/?.tsrc=rss",
+   "src": "Yahoo Finance",
+   "d": "Sun, 29 Nov 2026 21:50:02 +0000"
+  },
+  {
+   "t": "3 Reasons to Buy and Hold Alphabet Stock Right Now",
+   "u": "https://www.fool.com/investing/2026/11/29/3-reasons-to-buy-and-hold-alphabet-stock-right-now/?.tsrc=rss",
+   "src": "Yahoo Finance",
+   "d": "Sun, 29 Nov 2026 21:20:02 +0000"
+  },
+  {
+   "t": "Starbucks (SBUX) Reported Earnings on Oct. 29. Here's What a $10,000 Investment Could Be Worth by the End of 2027.",
+   "u": "https://www.fool.com/investing/2026/11/29/starbucks-sbux-reported-earnings-on-oct-29-heres-w/?.tsrc=rss",
+   "src": "Yahoo Finance",
+   "d": "Sun, 29 Nov 2026 20:50:00 +0000"
+  },
+  {
+   "t": "Sandisk Just Did Its 8-for-1 Stock Split. Now Is the Time to Buy.",
+   "u": "https://www.fool.com/investing/2026/11/29/sandisk-just-did-its-8-for-1-stock-split-now-is-the-time-to-buy/?.tsrc=rss",
+   "src": "Yahoo Finance",
+   "d": "Sun, 29 Nov 2026 20:39:02 +0000"
+  },
+  {
+   "t": "EchoStar's Return on Capital Looks Incredible. Look Closer.",
+   "u": "https://www.fool.com/investing/2026/11/29/echostar-s-return-on-capital-looks-incredible-look-closer/?.tsrc=rss",
+   "src": "Yahoo Finance",
+   "d": "Sun, 29 Nov 2026 20:31:01 +0000"
+  }
+ ],
+ "run": "2026-11-29T22:21Z",
+ "errors": [
+  "sec: HTTP Error 403: Forbidden"
+ ]
+}
