@@ -744,6 +744,12 @@
    "d": "Sun, 29 Nov 2026 21:35:02 +0000"
   },
   {
+   "t": "Stock Futures Poised to Trade Ahead of Jobs Report, Huang’s Capitol Hill Trip",
+   "u": "https://finance.yahoo.com/m/591d3bdd-7825-3224-8a39-d0d3410b1391/stock-futures-poised-to-trade.html?.tsrc=rss",
+   "src": "Yahoo Finance",
+   "d": "Sun, 29 Nov 2026 21:24:00 +0000"
+  },
+  {
    "t": "Jim Cramer reveals a $6,000 problem for a $600,000 retirement fund",
    "u": "https://www.thestreet.com/retirement/jim-cramer-retirement-advisory-fees?.tsrc=rss",
    "src": "Yahoo Finance",
@@ -786,12 +792,6 @@
    "d": "Sun, 29 Nov 2026 20:25:02 +0000"
   },
   {
-   "t": "The Stock Market Just Did Something For Only the Second Time This Century, and History Is Clear on What Happens Next",
-   "u": "https://www.fool.com/investing/2026/11/29/stock-market-did-something-second-time-century-history-what-happens-next/?.tsrc=rss",
-   "src": "Yahoo Finance",
-   "d": "Sun, 29 Nov 2026 19:35:02 +0000"
-  },
-  {
    "t": "What Amazon Is Really Buying in Its Decart Deal",
    "u": "https://www.fool.com/investing/2026/11/29/what-amazon-is-really-buying-in-its-decart-deal/?.tsrc=rss",
    "src": "Yahoo Finance",
@@ -816,7 +816,7 @@
    "d": "Sun, 29 Nov 2026 20:39:02 +0000"
   }
  ],
- "run": "2026-11-29T22:32Z",
+ "run": "2026-11-29T22:36Z",
  "errors": [
   "sec tickers: HTTP Error 403: Forbidden (https://www.sec.gov/files/company_tickers.json)",
   "sec AMAT: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0000006951.json)",
