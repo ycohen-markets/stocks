@@ -726,6 +726,12 @@
  },
  "headlines": [
   {
+   "t": "Ed Yardeni: S&P 500 Could Rise 8.5% by End of 2026 and Even More in 2027",
+   "u": "https://www.fool.com/investing/2026/11/29/ed-yardeni-s-and-p-500-could-rise-8-by-end-of-2026-and-even-more-in-2027/?.tsrc=rss",
+   "src": "Yahoo Finance",
+   "d": "Sun, 29 Nov 2026 22:09:19 +0000"
+  },
+  {
    "t": "\"Big Short\" Investor Steve Eisman Recommends These 4 Types of Investments to Navigate the S&P 500 Correction",
    "u": "https://www.fool.com/investing/2026/11/29/big-short-investor-steve-eisman-recommends-these-4-types-of-investments-to-navigate-the-s-and-p-500-correction/?.tsrc=rss",
    "src": "Yahoo Finance",
@@ -808,37 +814,31 @@
    "u": "https://www.fool.com/investing/2026/11/29/sandisk-just-did-its-8-for-1-stock-split-now-is-the-time-to-buy/?.tsrc=rss",
    "src": "Yahoo Finance",
    "d": "Sun, 29 Nov 2026 20:39:02 +0000"
-  },
-  {
-   "t": "EchoStar's Return on Capital Looks Incredible. Look Closer.",
-   "u": "https://www.fool.com/investing/2026/11/29/echostar-s-return-on-capital-looks-incredible-look-closer/?.tsrc=rss",
-   "src": "Yahoo Finance",
-   "d": "Sun, 29 Nov 2026 20:31:01 +0000"
   }
  ],
- "run": "2026-11-29T22:22Z",
+ "run": "2026-11-29T22:32Z",
  "errors": [
   "sec tickers: HTTP Error 403: Forbidden (https://www.sec.gov/files/company_tickers.json)",
   "sec AMAT: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0000006951.json)",
   "sec AMD: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0000002488.json)",
-  "sec ANET: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0001596532.json)",
-  "sec AVGO: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0001730168.json)",
-  "sec CEG: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0001868275.json)",
-  "sec CIEN: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0000936395.json)",
-  "sec DLR: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0001297996.json)",
-  "sec EQIX: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0001101239.json)",
-  "sec ETN: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0001551182.json)",
-  "sec GOOGL: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json)",
-  "sec INTC: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0000050863.json)",
-  "sec LITE: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0001633978.json)",
-  "sec LRCX: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0000707549.json)",
-  "sec MSFT: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json)",
-  "sec MSTR: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0001050446.json)",
-  "sec MU: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0000723125.json)",
-  "sec NVDA: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0001045810.json)",
-  "sec NVT: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0001720635.json)",
-  "sec QCOM: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0000804328.json)",
-  "sec VRT: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0001674101.json)"
+  "sec ANET: skipped (SEC refused the last requests)",
+  "sec AVGO: skipped (SEC refused the last requests)",
+  "sec CEG: skipped (SEC refused the last requests)",
+  "sec CIEN: skipped (SEC refused the last requests)",
+  "sec DLR: skipped (SEC refused the last requests)",
+  "sec EQIX: skipped (SEC refused the last requests)",
+  "sec ETN: skipped (SEC refused the last requests)",
+  "sec GOOGL: skipped (SEC refused the last requests)",
+  "sec INTC: skipped (SEC refused the last requests)",
+  "sec LITE: skipped (SEC refused the last requests)",
+  "sec LRCX: skipped (SEC refused the last requests)",
+  "sec MSFT: skipped (SEC refused the last requests)",
+  "sec MSTR: skipped (SEC refused the last requests)",
+  "sec MU: skipped (SEC refused the last requests)",
+  "sec NVDA: skipped (SEC refused the last requests)",
+  "sec NVT: skipped (SEC refused the last requests)",
+  "sec QCOM: skipped (SEC refused the last requests)",
+  "sec VRT: skipped (SEC refused the last requests)"
  ],
  "sec": {}
 }
