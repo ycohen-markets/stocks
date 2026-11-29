@@ -7,19 +7,19 @@
    "chg": -0.25
   },
   "nq": {
-   "date": "2026-11-27",
-   "close": 24129.5,
-   "chg": 2.31
+   "date": "2026-11-25",
+   "close": 23585.8,
+   "chg": -0.62
   },
   "dw": {
-   "date": "2026-11-27",
-   "close": 50774.94,
-   "chg": 1.18
+   "date": "2026-11-25",
+   "close": 50182.95,
+   "chg": 0.33
   },
   "vix": {
-   "date": "2026-11-26",
-   "close": 26.8,
-   "chg": -5.27
+   "date": "2026-11-25",
+   "close": 28.29,
+   "chg": 7.32
   },
   "oil": {
    "date": "2026-11-24",
@@ -816,8 +816,29 @@
    "d": "Sun, 29 Nov 2026 20:31:01 +0000"
   }
  ],
- "run": "2026-11-29T22:21Z",
+ "run": "2026-11-29T22:22Z",
  "errors": [
-  "sec: HTTP Error 403: Forbidden"
- ]
+  "sec tickers: HTTP Error 403: Forbidden (https://www.sec.gov/files/company_tickers.json)",
+  "sec AMAT: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0000006951.json)",
+  "sec AMD: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0000002488.json)",
+  "sec ANET: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0001596532.json)",
+  "sec AVGO: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0001730168.json)",
+  "sec CEG: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0001868275.json)",
+  "sec CIEN: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0000936395.json)",
+  "sec DLR: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0001297996.json)",
+  "sec EQIX: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0001101239.json)",
+  "sec ETN: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0001551182.json)",
+  "sec GOOGL: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json)",
+  "sec INTC: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0000050863.json)",
+  "sec LITE: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0001633978.json)",
+  "sec LRCX: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0000707549.json)",
+  "sec MSFT: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json)",
+  "sec MSTR: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0001050446.json)",
+  "sec MU: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0000723125.json)",
+  "sec NVDA: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0001045810.json)",
+  "sec NVT: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0001720635.json)",
+  "sec QCOM: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0000804328.json)",
+  "sec VRT: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0001674101.json)"
+ ],
+ "sec": {}
 }
