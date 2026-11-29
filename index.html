@@ -2431,7 +2431,7 @@ function renderNews(){
   $('newsMoves').innerHTML=`<h4>⚡ תנועות חריגות שהאפליקציה רואה עכשיו</h4>`+(mv.length?mv.map(({s,i,q,r})=>{ const L=look(s.sym,i); return `<div class="leg" data-sym="${esc(s.sym)}">${L.i} <b>${esc(s.name)}</b> <b dir="ltr" class="${q.pct>=0?'up':'down'}">${pct(q.pct)}</b> · עכשיו <b dir="ltr">${fmt(q.price)}</b>${r?` · <span style="color:${r>=3?'#ef4444':'#f59e0b'}">פי ${r.toFixed(1)} מהרגיל</span>`:''}</div>`; }).join(''):'<p class="hint">אין כרגע תנועות חריגות במחירים.</p>');
   $('newsMoves').querySelectorAll('[data-sym]').forEach(el=>el.onclick=()=>openDetail(el.dataset.sym));
   const items=((NEWS&&NEWS.items)||[]).slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
-  $('newsList').innerHTML=items.length?`<div class="panel">${NEWS.updated?`<p class="hint">עודכן: ${esc(NEWS.updated)}</p>`:''}${items.map(x=>newsItemHtml(x,true)).join('')}</div>`:'<div class="panel"><p class="hint">עוד אין חדשות. העדכון הראשון יגיע אחרי סגירת המסחר הבאה.</p></div>';
+  $('newsList').innerHTML=items.length?`<div class="panel">${NEWS.updated?`<p class="hint">עודכן: ${esc(NEWS.updated)}${AUTO&&AUTO.run?` · 🤖 בדיקה אוטומטית אחרונה: ${esc(new Date(AUTO.run.replace('Z',':00Z')).toLocaleString('he-IL',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}))}`:''}</p>`:''}${items.map(x=>newsItemHtml(x,true)).join('')}</div>`:'<div class="panel"><p class="hint">עוד אין חדשות. העדכון הראשון יגיע אחרי סגירת המסחר הבאה.</p></div>';
   markSeen(items.map(x=>x.id)); updateNewsBtn();
 }
 const insNums=t=>esc(t).replace(/([+-])(\d[\d.,]*%)/g,(m,sg,n)=>`<b dir="ltr" class="${sg==='+'?'up':'down'}">${sg}${n}</b>`);
