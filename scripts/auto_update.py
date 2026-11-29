@@ -10,21 +10,29 @@ fundamentals.json (written by Claude) are older. Any part that fails is skipped
 and reported in auto.json["errors"]; the old values of that part are kept.
 Standard library only.
 """
-import csv, io, json, os, re, sys, time, datetime as dt, urllib.request, xml.etree.ElementTree as ET
+import csv, gzip, io, json, os, re, sys, time, datetime as dt, urllib.request, xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'auto.json')
 UA = 'stock-tracker-app ycohen-markets@users.noreply.github.com'
 
+SEC_UA = 'Yitzchak Cohen ycohen-markets@users.noreply.github.com'  # SEC asks for "name email"
+
 def get(url, timeout=40):
     last = None
+    sec = 'sec.gov' in url
     for i in range(3):
         try:
-            req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept-Encoding': 'identity'})
+            h = {'User-Agent': SEC_UA if sec else UA, 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*'}
+            req = urllib.request.Request(url, headers=h)
             with urllib.request.urlopen(req, timeout=timeout) as r:
-                return r.read()
+                b = r.read()
+                return gzip.decompress(b) if r.headers.get('Content-Encoding') == 'gzip' else b
         except Exception as e:
-            last = e; time.sleep(2 + 3 * i)
+            last = e
+            code = getattr(e, 'code', None)
+            if code and 400 <= code < 500 and code != 429: break  # refused – retrying won't help
+            time.sleep(2 + 3 * i)
     raise RuntimeError(f'{last} ({url[:90]})')
 
 # ---------------- FRED daily series ----------------
@@ -246,13 +254,16 @@ def sec_part(old):
         cik.update({v['ticker'].upper(): int(v['cik_str']) for v in tick.values()})
     except Exception as e:
         errs.append(f'sec tickers: {e}')
+    blocked = 0
     for s in symbols():
         if s not in cik: continue
+        if blocked >= 2: errs.append(f'sec {s}: skipped (SEC refused the last requests)'); continue
         try:
             r = sec_one(cik[s]); time.sleep(0.3)  # SEC asks for <10 requests a second
             if r: out[s] = r
         except Exception as e:
             errs.append(f'sec {s}: {e}')
+            if '403' in str(e): blocked += 1
     return out, errs
 
 # ---------------- main ----------------

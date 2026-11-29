@@ -2085,9 +2085,62 @@ function renderDetail(){
   } else $('dStats').innerHTML='<span>עדיין אין נתונים לטווח הזה</span>';
   computeGann(); drawChart(); renderNotes(); renderGannUI(); renderStory(); renderData(); try{ renderLink(); }catch(e){ $('linkPanel').classList.add('hidden'); }
 }
+/* ---------- auto.json: written every day by a GitHub Action, without Claude (FRED closes, SEC reports, RSS headlines).
+   Claude's news.json / fundamentals.json win when they are newer; auto.json fills the gaps when they are not. ---------- */
+let AUTO=null, autoP=null;
+function getAuto(){ return autoP || (autoP=fetch('auto.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{ if(j) AUTO=j; return AUTO; })); }
+const aP=n=>n==null||isNaN(n)?'—':(n>=0?'+':'')+Number(n).toFixed(2)+'%';
+const HE_WD=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+function heWhen(d){ const [y,m,dd]=d.split('-'); return 'יום '+HE_WD[new Date(d+'T12:00:00Z').getUTCDay()]+', '+dd+'/'+m+'/'+y; }
+function afterTxt(a){ if(!a) return ''; const p=[]; if(a.d1!=null) p.push('למחרת '+aP(a.d1)); if(a.w1!=null) p.push('אחרי שבוע '+aP(a.w1)); if(a.m1!=null) p.push('אחרי חודש '+aP(a.m1)); if(a.m3!=null) p.push('אחרי שלושה חודשים '+aP(a.m3)); return p.length?'האס אנד פי 500: '+p.join(', ')+'.':''; }
+function pastTxt(P){ if(!P) return ''; const up=P.dir==='up', y=(P.since||'').slice(0,4);
+  const st=(k,lbl)=>P[k]?`${lbl}: עלה ב־${P[k].pos}% מהפעמים (באמצע: ${aP(P[k].med)})`:'';
+  const parts=[st('d1','למחרת'),st('w1','אחרי שבוע'),st('m1','אחרי חודש'),st('m3','אחרי שלושה חודשים')].filter(Boolean);
+  const n=(P.d1||{}).n||0; if(!n) return '';
+  return `מאז ${y} היו ${n} ימים שבהם האס אנד פי 500 ${up?'עלה':'ירד'} ${Number(P.thr).toFixed(1)}% או יותר ביום אחד. ${parts.join('. ')}. זו היסטוריה, לא תחזית.`; }
+function mergeAutoNews(){
+  const A=AUTO&&AUTO.market; if(!NEWS) NEWS={}; NEWS.items=NEWS.items||[]; NEWS.history=NEWS.history||[];
+  if(!A) return;
+  // mood (VIX): auto when it is newer
+  if(A.vix&&(!NEWS.mood||(NEWS.mood.date||'')<A.vix.date)) NEWS.mood={date:A.vix.date,vix:A.vix.close,note:`${A.vix.chg>=0?'עלה':'ירד'} ב־${Math.abs(A.vix.chg).toFixed(1)}% מיום המסחר הקודם (עדכון אוטומטי)`,auto:true};
+  // today's item, when Claude has not written one for this trading day
+  const lastN=NEWS.items.reduce((m,x)=>x.date>m?x.date:m,'');
+  if(A.date>lastN && !NEWS.items.some(x=>x.id===A.date)){
+    const big=(A.dramatic||[]).length>0, up=A.sp.chg>=0;
+    const heads=(AUTO.headlines||[]).slice(0,6);
+    NEWS.items.push({id:A.date,date:A.date,when:heWhen(A.date),level:big?'big':'normal',auto:true,
+      title:big?`${up?'עלייה חריגה':'נפילה חריגה'} בשוק: האס אנד פי 500 ${aP(A.sp.chg)}`:`יום מסחר ${Math.abs(A.sp.chg)<0.5?'שקט':up?'של עליות':'של ירידות'}: האס אנד פי 500 ${aP(A.sp.chg)}`,
+      what:`בסגירה: האס אנד פי 500 ${aP(A.sp.chg)}, הנאסדק ${aP(A.nq.chg)}, הדאו ג'ונס ${aP(A.dw.chg)}. מדד הפחד VIX: ${Number(A.vix.close).toFixed(2)} (${aP(A.vix.chg)}).`+(A.oil?` נפט: ${aP(A.oil.chg)}.`:'')+(A.btc?` ביטקוין: ${aP(A.btc.chg)}.`:''),
+      why:[],past:big?pastTxt(A.past):'',
+      unsure:'זה עדכון אוטומטי: המספרים נלקחו ממקור רשמי (הבנק הפדרלי של סנט לואיס), אבל הסיבות לא נבדקו. הכותרות למטה (באנגלית) מראות על מה דיברו בעולם.',
+      srcLabel:'כותרות מהעולם (באנגלית)',sources:heads.map(h=>({t:h.src+': '+h.t,u:h.u}))});
+  }
+  // history: fill "what happened after" that Claude left open, and add unusual days newer than Claude's last one
+  const autoH=new Map((A.history||[]).map(h=>[h.date,h]));
+  NEWS.history.forEach(h=>{ const a=autoH.get(h.date); if(a&&(!h.after||/עוד לא ידוע/.test(h.after))&&afterTxt(a.after)) h.after=afterTxt(a.after)+' (עדכון אוטומטי)'; });
+  const lastH=NEWS.history.filter(h=>!h.record).reduce((m,x)=>x.date>m?x.date:m,'');
+  (A.history||[]).filter(h=>h.date>lastH&&!NEWS.history.some(x=>x.id===h.date)).forEach(h=>NEWS.history.push({id:h.date,date:h.date,dir:h.dir,auto:true,
+    title:(h.dir==='up'?'עלייה חריגה':'נפילה חריגה')+' (נמצא אוטומטית)',move:`אס אנד פי ${aP(h.sp)}`+(h.nq!=null?`, נאסדק ${aP(h.nq)}`:'')+(h.vix!=null?`, VIX ${Number(h.vix).toFixed(1)}`:''),
+    cause:'הסיבה לא נבדקה – היום נמצא אוטומטית לפי גודל התנועה.',after:afterTxt(h.after)||'עוד לא ידוע – יתעדכן בימים הקרובים.',src:[]}));
+}
+function mergeAutoFund(){
+  const SEC=AUTO&&AUTO.sec; if(!SEC||!FUND) return; FUND.stocks=FUND.stocks||{};
+  Object.entries(SEC).forEach(([sym,x])=>{
+    if(!x||!x.q_end) return; const st=FUND.stocks[sym];
+    if(st && !st.autoSec && (st.q_date||'')>=x.q_end) return; // Claude's data is for this quarter or newer
+    const n=Object.assign({},st||{});
+    ['rev_ttm','ni_ttm','gm','om','rev_growth','q_rev','q_growth','q_ni','cash','debt','shares','eps'].forEach(k=>{ if(x[k]!=null) n[k]=x[k]; else if(k!=='shares') n[k]=null; });
+    n.q_date=x.filed; n.mcap=null; n.pe=null; n.fpe=null; n.cur=null; delete n.why; delete n.extra; delete n.backlog;
+    if(n.next_earn && n.next_earn<=x.filed) n.next_earn=null;
+    if(n.seg) n.seg=n.seg+' (מהדוח הקודם)';
+    n.note=`עודכן אוטומטית מהדוח הרבעוני שהחברה הגישה לרשות ניירות הערך האמריקאית (SEC) ב־${fDd(x.filed)}, לרבעון שהסתיים ב־${fDd(x.q_end)}. המספרים חושבו אוטומטית ועלולים להיות קצת שונים מהדוח לעיתונות.`;
+    n.src=[`https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${x.cik}&type=10-&dateb=&owner=include&count=10`];
+    n.autoSec=true; FUND.stocks[sym]=n;
+  });
+}
 /* ---------- "נתונים": company data (fundamentals.json, written by Claude) + today's trading volume (from the live quote) ---------- */
 let FUND=null;
-async function loadFund(){ try{ const r=await fetch('fundamentals.json?t='+Date.now(),{cache:'no-store'}); if(r.ok){ FUND=await r.json(); updateAnomBtn(); if(cur) renderData(); if(!$('anom').classList.contains('hidden')) renderAnom(); } }catch(e){} }
+async function loadFund(){ try{ const r=await fetch('fundamentals.json?t='+Date.now(),{cache:'no-store'}); if(r.ok){ FUND=await r.json(); await getAuto(); mergeAutoFund(); updateAnomBtn(); if(cur) renderData(); if(!$('anom').classList.contains('hidden')) renderAnom(); } }catch(e){} }
 const fBig=(n,cur='$')=>{ if(n==null||isNaN(n)) return '—'; const a=Math.abs(n), sg=n<0?'-':''; let t;
   if(a>=1e12) t=(a/1e12).toFixed(2)+'</bdi> טריליון'; else if(a>=1e9) t=(a/1e9).toFixed(a>=1e11?0:1)+'</bdi> מיליארד'; else if(a>=1e6) t=(a/1e6).toFixed(a>=1e8?0:1)+'</bdi> מיליון'; else t=Math.round(a).toLocaleString('en-US')+'</bdi>';
   return '<bdi dir="ltr">'+sg+t+(cur?' '+cur:''); };
@@ -2323,8 +2376,9 @@ let NEWS=null;
 function seenNews(){ try{ return JSON.parse(localStorage.getItem('st_news_seen')||'[]'); }catch(e){ return []; } }
 function markSeen(ids){ try{ const s=new Set(seenNews()); ids.forEach(i=>s.add(i)); localStorage.setItem('st_news_seen',JSON.stringify([...s].slice(-200))); }catch(e){} }
 async function loadNews(){
-  loadFund();
-  try{ const r=await fetch('news.json?t='+Date.now(),{cache:'no-store'}); if(!r.ok) return; NEWS=await r.json(); }catch(e){ return; }
+  autoP=null; loadFund();
+  try{ const r=await fetch('news.json?t='+Date.now(),{cache:'no-store'}); NEWS=r.ok?await r.json():{}; }catch(e){ NEWS={}; }
+  await getAuto(); mergeAutoNews();
   updateNewsBtn(); updateMoodBtn();
   const seen=new Set(seenNews()), fresh=(NEWS.items||[]).filter(x=>x.level==='big'&&!seen.has(x.id));
   if(fresh.length&&$('settings').classList.contains('hidden')&&$('setup').classList.contains('hidden')&&$('newsModal').classList.contains('hidden')) openNewsModal(fresh);
@@ -2341,14 +2395,14 @@ function newsItemHtml(x,open){
   // +4.7% / -1.45% shown left-to-right and colored, so the sign stays in front of the number inside Hebrew text
   const nn=t=>esc(t).replace(/([+-])(\d[\d.,]*%)/g,(m,sg,n)=>`<b dir="ltr" class="${sg==='+'?'up':'down'}">${sg}${n}</b>`);
   return `<div class="nitem ${x.level==='big'?'big':''}">
-    <div class="nd">${esc(x.when||x.date||'')}${x.level==='big'?' · ⚠️ דרמטי':''}</div>
+    <div class="nd">${esc(x.when||x.date||'')}${x.level==='big'?' · ⚠️ דרמטי':''}${x.auto?' · 🤖 עדכון אוטומטי':''}</div>
     <h4>${esc(x.title)}</h4>
     <p>${nn(x.what||'')}</p>
     ${open?`${(x.why||[]).length?`<div class="lab">למה זה קרה</div><ul>${x.why.map(w=>`<li>${nn(w)}</li>`).join('')}</ul>`:''}
     ${x.past||x.impact?`<p class="hint">💡 מה קרה בעבר אחרי יום כזה, ואיך זה יכול להשפיע – בחלונית התובנות.</p>`:''}
     ${mine.length?`<div class="lab">המניות שלך</div><ul>${mine.map(a=>`<li><b>${esc(nm(a.sym))}</b> – ${nn(a.note)}</li>`).join('')}</ul>`:''}
     ${x.unsure?`<p class="hint">❓ ${nn(x.unsure)}</p>`:''}
-    ${(x.sources||[]).length?`<div class="lab">מקורות</div><div class="src">${x.sources.map(c=>`<div><a dir="auto" href="${esc(c.u)}" target="_blank" rel="noopener">${esc(c.t)}</a></div>`).join('')}</div>`:''}`
+    ${(x.sources||[]).length?`<div class="lab">${x.srcLabel||'מקורות'}</div><div class="src">${x.sources.map(c=>`<div><a dir="auto" href="${esc(c.u)}" target="_blank" rel="noopener">${esc(c.t)}</a></div>`).join('')}</div>`:''}`
     :`<button class="nopen" data-id="${esc(x.id)}">להסבר המלא</button>`}
   </div>`;
 }
