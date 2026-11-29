@@ -25,7 +25,7 @@ def get(url, timeout=40):
                 return r.read()
         except Exception as e:
             last = e; time.sleep(2 + 3 * i)
-    raise last
+    raise RuntimeError(f'{last} ({url[:90]})')
 
 # ---------------- FRED daily series ----------------
 FRED = {'SP500': 'SP500', 'NASDAQ': 'NASDAQCOM', 'DOW': 'DJIA', 'VIX': 'VIXCLS', 'OIL': 'DCOILWTICO', 'BTC': 'CBBTCUSD'}
@@ -90,11 +90,14 @@ def market_part(old):
             v.sort(); med = v[len(v) // 2]
             return {'n': len(v), 'pos': round(sum(1 for x in v if x > 0) / len(v) * 100), 'med': round(med, 2)}
         past = {'dir': 'up' if up else 'down', 'thr': round(thr, 2), 'since': days[0], 'd1': stat('d1'), 'w1': stat('w1'), 'm1': stat('m1'), 'm3': stat('m3')}
-    def lastof(rows):
+    def lastof(rows, on=None):
+        if on:  # value on the S&P's date, change vs the previous value before it
+            rows = [r for r in rows if r[0] <= on]
+            if not rows or rows[-1][0] != on: return None
         return {'date': rows[-1][0], 'close': rows[-1][1], 'chg': round(pct(rows[-2][1], rows[-1][1]), 2)}
     return {
         'date': last,
-        'sp': lastof(sp), 'nq': lastof(S['NASDAQ']), 'dw': lastof(S['DOW']), 'vix': lastof(S['VIX']),
+        'sp': lastof(sp), 'nq': lastof(S['NASDAQ'], last), 'dw': lastof(S['DOW'], last), 'vix': lastof(S['VIX'], last),
         'oil': lastof(S['OIL']), 'btc': lastof(S['BTC']),
         'dramatic': dramatic(lm), 'past': past, 'history': hist[-40:],
     }
@@ -211,7 +214,7 @@ def sec_one(cik):
     sh = latest_instant(facts, 'EntityCommonStockSharesOutstanding', ns='dei', unit='shares', sum_same_date=True)
     def r0(x): return None if x is None else round(x)
     out = {
-        'q_end': L[1], 'filed': L[3], 'rev_concept': rc,
+        'cik': cik, 'q_end': L[1], 'filed': L[3], 'rev_concept': rc,
         'q_rev': r0(L[2]), 'q_growth': round(pct(ya[2], L[2]), 1) if ya and ya[2] else None,
         'q_ni': r0(at(ni, L[1])) if ni else None,
         'rev_ttm': r0(rev_ttm), 'ni_ttm': r0(ni_ttm),
@@ -231,10 +234,18 @@ def symbols():
     except Exception: pass
     return sorted(s for s in syms if s not in ('SPY', 'QQQ', 'DIA', 'GLD', 'USO', 'EIS'))
 
+CIK = {'NVDA': 1045810, 'MSFT': 789019, 'GOOGL': 1652044, 'AMD': 2488, 'AVGO': 1730168, 'QCOM': 804328, 'INTC': 50863,
+       'MU': 723125, 'AMAT': 6951, 'LRCX': 707549, 'VRT': 1674101, 'ETN': 1551182, 'NVT': 1720635, 'ANET': 1596532,
+       'CIEN': 936395, 'LITE': 1633978, 'CEG': 1868275, 'DLR': 1297996, 'EQIX': 1101239, 'MSTR': 1050446}
+
 def sec_part(old):
-    tick = json.loads(get('https://www.sec.gov/files/company_tickers.json'))
-    cik = {v['ticker'].upper(): int(v['cik_str']) for v in tick.values()}
     out, errs = dict(old or {}), []
+    cik = dict(CIK)
+    try:
+        tick = json.loads(get('https://www.sec.gov/files/company_tickers.json'))
+        cik.update({v['ticker'].upper(): int(v['cik_str']) for v in tick.values()})
+    except Exception as e:
+        errs.append(f'sec tickers: {e}')
     for s in symbols():
         if s not in cik: continue
         try:
