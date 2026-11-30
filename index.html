@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://api.twelvedata.com https://raw.githubusercontent.com; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon2-192.png">
 <link rel="apple-touch-icon" href="icon2-180.png">
@@ -591,6 +593,7 @@ function save(...keys){ keys.forEach(k=>dirty.add(k)); clearTimeout(saveTimer); 
 },300); }
 
 const $ = id => document.getElementById(id);
+const safeU = u => /^https?:\/\//i.test(String(u||'')) ? String(u) : '#'; // never javascript: links from data files
 const today = () => { try{ return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jerusalem'}).format(new Date()); }catch(e){ return new Date().toISOString().slice(0,10); } };
 const utcDay = () => new Date().toISOString().slice(0,10);
 const fmt = (n,d=2) => n==null||isNaN(n) ? '—' : Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -2186,7 +2189,7 @@ function renderData(){
     if(st.q_growth!=null) h+=fRow('צמיחה לעומת אותו רבעון אשתקד',fSgn(st.q_growth));
     if(st.q_ni!=null) h+=fRow(st.q_ni<0?'הפסד נקי ברבעון':'רווח נקי ברבעון',`<span class="${st.q_ni<0?'down':''}">${fBig(st.q_ni,C.q_ni||'$')}</span>`);
     if(st.next_earn) h+=fRow('הדוח הבא',fDd(st.next_earn),'סביב דוחות המניה זזה בדרך כלל חזק');
-    if(st.rev_fy) h+=fRow(`הכנסות בשנת הכספים האחרונה`,fBig(st.rev_fy,C.rev_fy||'$'),st.fy);
+    if(st.rev_fy) h+=fRow(`הכנסות בשנת הכספים האחרונה`,fBig(st.rev_fy,C.rev_fy||'$'),esc(st.fy||''));
     h+=`<div class="dsec">⚖️ כמה המניה "יקרה"</div>`;
     h+=fRow('מכפיל רווח',pe?`<bdi dir="ltr">${pe.toFixed(1)}</bdi>`:'— (אין רווח)','כמה שנים של הרווח הנוכחי משלמים על המניה. גבוה = המשקיעים מצפים לצמיחה');
     if(st.fpe) h+=fRow('מכפיל רווח עתידי',`<bdi dir="ltr">${st.fpe.toFixed(1)}</bdi>`,'לפי הרווח שהאנליסטים מצפים לו בשנה הבאה');
@@ -2201,7 +2204,7 @@ function renderData(){
     if(st.seg) h+=`<div class="dsec">🧩 מאיפה הכסף מגיע</div><p class="dtxt">${insNums(st.seg)}</p>`;
     if(st.note) h+=`<p class="hint">ℹ️ ${esc(st.note)}</p>`;
     h+=`<p class="hint">הנתונים מהדוחות הכספיים, נכון ל־${fDd(F.updated)}. שווי השוק, מכפיל הרווח וההיקף היומי מתעדכנים לפי המחיר עכשיו.</p>`;
-    h+=`<div class="dsrc">${(st.src||[]).map(u=>`<div><a dir="ltr" href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\/(www\.)?/,'').slice(0,60))}</a></div>`).join('')}</div>`;
+    h+=`<div class="dsrc">${(st.src||[]).map(u=>`<div><a dir="ltr" href="${esc(safeU(u))}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\/(www\.)?/,'').slice(0,60))}</a></div>`).join('')}</div>`;
   } else if(fd){
     h+=`<div class="dsec">🧺 על הקרן</div>`;
     h+=`<p class="dtxt">זו קרן סל (תעודת סל) – קונים יחידה אחת ומקבלים חלק קטן מהרבה נכסים יחד. היא עוקבת אחרי: <b>${esc(fd.tracks)}</b>.</p>`;
@@ -2211,13 +2214,13 @@ function renderData(){
     if(fd.top) h+=fRow('הגדולים בקרן',`<span style="white-space:normal">${esc(fd.top)}</span>`);
     h+=fRow('דיבידנד',fd.div_yield?fPc(fd.div_yield,2)+' בשנה':'אין');
     h+=fRow('מנהלת הקרן',esc(fd.issuer)+(fd.inception?' · מאז '+fd.inception:''));
-    h+=`<div class="dsrc">${(fd.src||[]).map(u=>`<div><a dir="ltr" href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\/(www\.)?/,'').slice(0,60))}</a></div>`).join('')}</div>`;
+    h+=`<div class="dsrc">${(fd.src||[]).map(u=>`<div><a dir="ltr" href="${esc(safeU(u))}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\/(www\.)?/,'').slice(0,60))}</a></div>`).join('')}</div>`;
   } else if(cr){
     h+=`<div class="dsec">₿ על הביטקוין</div>`;
     h+=fRow('שווי שוק',fBig(cr.supply&&px?cr.supply*px:cr.mcap),'מחיר × כמות הביטקוין שקיימת');
     h+=fRow('כמה ביטקוין קיימים',fCnt(cr.supply)+' ₿');
     h+=fRow('המקסימום שאי פעם יהיה',fCnt(cr.max_supply)+' ₿','הכמות מוגבלת בתוכנה של הביטקוין');
-    h+=fRow('השיא של כל הזמנים',`<bdi dir="ltr">${fmt(cr.ath,0)} $</bdi>`,fDd(cr.ath_date));
+    h+=fRow('השיא של כל הזמנים',`<bdi dir="ltr">${fmt(cr.ath,0)} $</bdi>`,esc(fDd(cr.ath_date)));
     if(px) h+=fRow('מרחק מהשיא',fSgn((px-cr.ath)/cr.ath*100));
     if(cr.vol24) h+=fRow('מחזור מסחר ב־24 שעות',fBig(cr.vol24),'בכל הבורסות, נכון ל־'+fDd(cr.mcap_date));
   } else h+=`<p class="hint">עוד אין נתוני חברה לנכס הזה. היקף המסחר היומי מופיע למעלה.</p>`;
@@ -2227,7 +2230,7 @@ function renderData(){
 /* ---------- "חריג": unusual things in each stock – rules over fundamentals.json + today's live quote ---------- */
 function anomFlags(sym){
   const out=[], F=FUND||{}, st=(F.stocks||{})[sym], q=S.quotes[sym]||{}, W=(st&&st.why)||{};
-  const add=(k,t,d)=>out.push({t,d:d+(W[k]?` (${W[k]})`:'')});
+  const add=(k,t,d)=>out.push({t,d:d+(W[k]?` (${esc(W[k])})`:'')});
   if(st){
     if(st.om!=null&&st.om<0) add('opl','ההוצאות גבוהות מההכנסות',`הרווח התפעולי שלילי: ${fPc(st.om,0)} מההכנסות. כלומר הפעילות עצמה מפסידה.`);
     if(st.ni_ttm!=null&&st.ni_ttm<0) add('loss','הפסד נקי',`הפסד של ${fBig(Math.abs(st.ni_ttm))} ב־12 החודשים האחרונים, מול הכנסות של ${fBig(st.rev_ttm)}.`+(st.om>0?' זה למרות שהפעילות עצמה מרוויחה – ההפסד מגיע ממקום אחר.':''));
@@ -2402,7 +2405,7 @@ function newsItemHtml(x,open){
     ${x.past||x.impact?`<p class="hint">💡 מה קרה בעבר אחרי יום כזה, ואיך זה יכול להשפיע – בחלונית התובנות.</p>`:''}
     ${mine.length?`<div class="lab">המניות שלך</div><ul>${mine.map(a=>`<li><b>${esc(nm(a.sym))}</b> – ${nn(a.note)}</li>`).join('')}</ul>`:''}
     ${x.unsure?`<p class="hint">❓ ${nn(x.unsure)}</p>`:''}
-    ${(x.sources||[]).length?`<div class="lab">${x.srcLabel||'מקורות'}</div><div class="src">${x.sources.map(c=>`<div><a dir="auto" href="${esc(c.u)}" target="_blank" rel="noopener">${esc(c.t)}</a></div>`).join('')}</div>`:''}`
+    ${(x.sources||[]).length?`<div class="lab">${x.srcLabel||'מקורות'}</div><div class="src">${x.sources.map(c=>`<div><a dir="auto" href="${esc(safeU(c.u))}" target="_blank" rel="noopener">${esc(c.t)}</a></div>`).join('')}</div>`:''}`
     :`<button class="nopen" data-id="${esc(x.id)}">להסבר המלא</button>`}
   </div>`;
 }
@@ -2435,7 +2438,7 @@ function renderNews(){
   markSeen(items.map(x=>x.id)); updateNewsBtn();
 }
 const insNums=t=>esc(t).replace(/([+-])(\d[\d.,]*%)/g,(m,sg,n)=>`<b dir="ltr" class="${sg==='+'?'up':'down'}">${sg}${n}</b>`);
-const insSrc=a=>(a||[]).length?`<div class="src">${a.map(c=>`<a dir="auto" href="${esc(c.u)}" target="_blank" rel="noopener">${esc(c.t)}</a>`).join(' · ')}</div>`:'';
+const insSrc=a=>(a||[]).length?`<div class="src">${a.map(c=>`<a dir="auto" href="${esc(safeU(c.u))}" target="_blank" rel="noopener">${esc(c.t)}</a>`).join(' · ')}</div>`:'';
 function renderInsights(){
   const N=NEWS||{}, H=N.history||[], hid=new Map(H.map(h=>[h.id,h]));
   const d=x=>{ const [y,m,dd]=(x.date||'').split('-'); return dd?`${dd}/${m}`:esc(x.date||''); };
@@ -2457,7 +2460,7 @@ function renderHistory(){
   const d=x=>{ const [y,m,dd]=(x.date||'').split('-'); return dd?`${dd}/${m}/${y}`:esc(x.date||''); };
   const row=x=>`<div class="hrow ${x.dir==='up'?'hup':'hdown'}"><div class="hd">${d(x)} · <span class="${x.dir==='up'?'up':'down'}">${x.dir==='up'?'▲ עלייה חדה':'▼ נפילה חדה'}</span></div><b class="t">${esc(x.title)}</b>
     ${x.move?`<div>📊 ${nums(x.move)}</div>`:''}${x.cause?`<div>❔ <b>למה:</b> ${esc(x.cause)}</div>`:''}${x.after?`<div>⏩ <b>מה קרה אחר כך:</b> ${nums(x.after)}</div>`:''}
-    ${(x.src||[]).length?`<div class="src">${x.src.map(c=>`<a dir="auto" href="${esc(c.u)}" target="_blank" rel="noopener">${esc(c.t)}</a>`).join(' · ')}</div>`:''}</div>`;
+    ${(x.src||[]).length?`<div class="src">${x.src.map(c=>`<a dir="auto" href="${esc(safeU(c.u))}" target="_blank" rel="noopener">${esc(c.t)}</a>`).join(' · ')}</div>`:''}</div>`;
   const recent=H.filter(x=>!x.record), rec=H.filter(x=>x.record);
   $('newsHist').innerHTML=`<div class="panel"><h3 style="margin:0 0 6px">📜 היסטוריה שהשפיעה</h3>
     <p class="hint">תקציר של ימים עם עליות או נפילות חדות – ומה קרה אחריהם. הימים האלה נשמרים, וכל עדכון חדשות חדש משווה אליהם.</p>
