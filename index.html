@@ -2127,7 +2127,9 @@ function mergeAutoNews(){
     cause:'הסיבה לא נבדקה – היום נמצא אוטומטית לפי גודל התנועה.',after:afterTxt(h.after)||'עוד לא ידוע – יתעדכן בימים הקרובים.',src:[]}));
 }
 function mergeAutoFund(){
-  const SEC=AUTO&&AUTO.sec; if(!SEC||!FUND) return; FUND.stocks=FUND.stocks||{};
+  if(!AUTO||!FUND) return; FUND.stocks=FUND.stocks||{};
+  // newest automatic report per stock, from SEC or Financial Modeling Prep (whichever got through)
+  const SEC={}; [AUTO.sec||{},AUTO.fmp||{}].forEach(src=>Object.entries(src).forEach(([sym,x])=>{ if(x&&x.q_end&&(!SEC[sym]||x.q_end>SEC[sym].q_end)) SEC[sym]=x; }));
   Object.entries(SEC).forEach(([sym,x])=>{
     if(!x||!x.q_end) return; const st=FUND.stocks[sym];
     if(st && !st.autoSec && (st.q_date||'')>=x.q_end) return; // Claude's data is for this quarter or newer
@@ -2136,8 +2138,8 @@ function mergeAutoFund(){
     n.q_date=x.filed; n.mcap=null; n.pe=null; n.fpe=null; n.cur=null; delete n.why; delete n.extra; delete n.backlog;
     if(n.next_earn && n.next_earn<=x.filed) n.next_earn=null;
     if(n.seg) n.seg=n.seg+' (מהדוח הקודם)';
-    n.note=`עודכן אוטומטית מהדוח הרבעוני שהחברה הגישה לרשות ניירות הערך האמריקאית (SEC) ב־${fDd(x.filed)}, לרבעון שהסתיים ב־${fDd(x.q_end)}. המספרים חושבו אוטומטית ועלולים להיות קצת שונים מהדוח לעיתונות.`;
-    n.src=[`https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${x.cik}&type=10-&dateb=&owner=include&count=10`];
+    n.note=`עודכן אוטומטית מהדוח הרבעוני שהחברה הגישה ב־${fDd(x.filed)}, לרבעון שהסתיים ב־${fDd(x.q_end)}${x.src==='fmp'?' (מקור: Financial Modeling Prep)':' (מקור: רשות ניירות הערך האמריקאית, SEC)'}. המספרים חושבו אוטומטית ועלולים להיות קצת שונים מהדוח לעיתונות.`;
+    n.src=x.src==='fmp'?[`https://financialmodelingprep.com/financial-statements/${encodeURIComponent(sym)}`]:[`https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${x.cik}&type=10-&dateb=&owner=include&count=10`];
     n.autoSec=true; FUND.stocks[sym]=n;
   });
 }

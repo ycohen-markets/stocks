@@ -18,6 +18,8 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - name: Update auto.json
+        env:
+          FMP_KEY: ${{ secrets.FMP_KEY }}   # optional free key from financialmodelingprep.com (repo Settings → Secrets → Actions)
         run: python3 scripts/auto_update.py
       - name: Commit if changed
         run: |

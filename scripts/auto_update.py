@@ -266,6 +266,61 @@ def sec_part(old):
             if '403' in str(e): blocked += 1
     return out, errs
 
+# ---------------- Financial Modeling Prep (optional; needs a free key in the repo secret FMP_KEY) ----------------
+FMP = 'https://financialmodelingprep.com/stable'
+
+def fmp_one(sym, key):
+    inc = json.loads(get(f'{FMP}/income-statement?symbol={sym}&period=quarter&limit=8&apikey={key}'))
+    if isinstance(inc, dict): raise RuntimeError(str(inc.get('Error Message') or inc)[:160])
+    inc = [x for x in inc if x.get('revenue') is not None]
+    if not inc: return None
+    if (inc[0].get('reportedCurrency') or 'USD') != 'USD': return None  # e.g. ASML (EUR), TSMC (TWD): keep Claude's converted figures
+    inc.sort(key=lambda x: x['date'], reverse=True)
+    L = inc[0]
+    def ttm(k):
+        v = [x.get(k) for x in inc[:4]]
+        return sum(v) if len(v) == 4 and all(isinstance(a, (int, float)) for a in v) else None
+    def prev_ttm(k):
+        v = [x.get(k) for x in inc[4:8]]
+        return sum(v) if len(v) == 4 and all(isinstance(a, (int, float)) for a in v) else None
+    ya = next((x for x in inc[1:] if abs(days_between(x['date'], L['date']) - 365) <= 20), None)  # same quarter a year earlier
+    rev, ni, op, gp = ttm('revenue'), ttm('netIncome'), ttm('operatingIncome'), ttm('grossProfit')
+    prev = prev_ttm('revenue')
+    bal = []
+    try:
+        bal = json.loads(get(f'{FMP}/balance-sheet-statement?symbol={sym}&period=quarter&limit=1&apikey={key}'))
+        if isinstance(bal, dict): bal = []
+    except Exception: bal = []
+    B = bal[0] if bal else {}
+    sh = L.get('weightedAverageShsOutDil') or L.get('weightedAverageShsOut')
+    filed = (L.get('filingDate') or L.get('fillingDate') or L.get('acceptedDate') or L['date'])[:10]
+    out = {
+        'src': 'fmp', 'q_end': L['date'], 'filed': filed,
+        'q_rev': L['revenue'], 'q_growth': round(pct(ya['revenue'], L['revenue']), 1) if ya and ya.get('revenue') else None,
+        'q_ni': L.get('netIncome'), 'rev_ttm': rev, 'ni_ttm': ni,
+        'rev_growth': round(pct(prev, rev), 1) if rev and prev else None,
+        'gm': round(gp / rev * 100, 2) if gp is not None and rev else None,
+        'om': round(op / rev * 100, 2) if op is not None and rev else None,
+        'cash': B.get('cashAndShortTermInvestments'), 'debt': B.get('totalDebt'), 'shares': sh,
+    }
+    if ni is not None and sh: out['eps'] = round(ni / sh, 2)
+    return out
+
+def fmp_part(old):
+    key = os.environ.get('FMP_KEY', '').strip()
+    if not key: return old, []  # no key yet – nothing to do
+    if old and old.get('_t') and time.time() - old['_t'] < 20 * 3600: return old, []  # once a day (free plan: 250 calls/day)
+    out, errs = dict(old or {}), []
+    for s in symbols():
+        try:
+            r = fmp_one(s, key); time.sleep(0.5)
+            if r: out[s] = r
+        except Exception as e:
+            errs.append(f'fmp {s}: {str(e).replace(key, "***")}')
+            if '401' in str(e) or '403' in str(e) or 'Invalid API' in str(e): break
+    out['_t'] = time.time()
+    return out, errs
+
 # ---------------- main ----------------
 def main():
     try: old = json.load(open(OUT, encoding='utf-8'))
@@ -280,10 +335,13 @@ def main():
     try:
         s, e3 = sec_part(old.get('sec')); res['sec'] = s; errors += e3
     except Exception as e: errors.append(f'sec: {e}')
+    try:
+        s, e4 = fmp_part(old.get('fmp')); res['fmp'] = s; errors += e4
+    except Exception as e: errors.append(f'fmp: {e}')
     res['run'] = now.strftime('%Y-%m-%dT%H:%MZ'); res['errors'] = errors
     with open(OUT, 'w', encoding='utf-8') as f: json.dump(res, f, ensure_ascii=False, indent=1)
     print('ok' if not errors else 'done with errors:\n' + '\n'.join(errors))
-    print('market date:', (res.get('market') or {}).get('date'), '| headlines:', len(res.get('headlines') or []), '| sec:', len(res.get('sec') or {}))
+    print('market date:', (res.get('market') or {}).get('date'), '| headlines:', len(res.get('headlines') or []), '| sec:', len(res.get('sec') or {}), '| fmp:', len([k for k in (res.get('fmp') or {}) if k != '_t']))
 
 if __name__ == '__main__':
     main()
