@@ -1,25 +1,25 @@
 {
  "market": {
-  "date": "2026-11-25",
+  "date": "2026-11-27",
   "sp": {
-   "date": "2026-11-25",
-   "close": 7182.78,
-   "chg": -0.25
+   "date": "2026-11-27",
+   "close": 7297.49,
+   "chg": 1.6
   },
   "nq": {
-   "date": "2026-11-25",
-   "close": 23585.8,
-   "chg": -0.62
+   "date": "2026-11-27",
+   "close": 24129.5,
+   "chg": 2.31
   },
   "dw": {
-   "date": "2026-11-25",
-   "close": 50182.95,
-   "chg": 0.33
+   "date": "2026-11-27",
+   "close": 50774.94,
+   "chg": 1.18
   },
   "vix": {
-   "date": "2026-11-25",
-   "close": 28.29,
-   "chg": 7.32
+   "date": "2026-11-27",
+   "close": 23.81,
+   "chg": -11.16
   },
   "oil": {
    "date": "2026-11-24",
@@ -27,30 +27,40 @@
    "chg": 1.01
   },
   "btc": {
-   "date": "2026-11-28",
-   "close": 59203.32,
-   "chg": -1.22
+   "date": "2026-11-29",
+   "close": 60034.78,
+   "chg": 1.4
   },
-  "dramatic": [],
-  "past": null,
-  "history": [
-   {
-    "date": "2025-10-16",
-    "dir": "down",
-    "sp": -0.63,
-    "nq": -0.47,
-    "dw": -0.65,
-    "vix": 25.31,
-    "why": [
-     "vix"
-    ],
-    "after": {
-     "d1": 0.53,
-     "w1": 1.65,
-     "m1": 1.58,
-     "m3": 4.69
-    }
+  "dramatic": [
+   "sp",
+   "nq"
+  ],
+  "past": {
+   "dir": "up",
+   "thr": 1.5,
+   "since": "2016-12-01",
+   "d1": {
+    "n": 138,
+    "pos": 44,
+    "med": -0.08
    },
+   "w1": {
+    "n": 137,
+    "pos": 52,
+    "med": 0.49
+   },
+   "m1": {
+    "n": 135,
+    "pos": 69,
+    "med": 2.66
+   },
+   "m3": {
+    "n": 135,
+    "pos": 72,
+    "med": 5.16
+   }
+  },
+  "history": [
    {
     "date": "2025-11-04",
     "dir": "down",
@@ -688,7 +698,8 @@
      "nq"
     ],
     "after": {
-     "d1": -3.7
+     "d1": -3.7,
+     "w1": 1.7
     }
    },
    {
@@ -721,102 +732,115 @@
     "after": {
      "d1": -0.5
     }
+   },
+   {
+    "date": "2026-11-27",
+    "dir": "up",
+    "sp": 1.6,
+    "nq": 2.31,
+    "dw": 1.18,
+    "vix": 23.81,
+    "why": [
+     "sp",
+     "nq"
+    ],
+    "after": {}
    }
   ]
  },
  "headlines": [
   {
-   "t": "Ed Yardeni: S&P 500 Could Rise 8.5% by End of 2026 and Even More in 2027",
-   "u": "https://www.fool.com/investing/2026/11/29/ed-yardeni-s-and-p-500-could-rise-8-by-end-of-2026-and-even-more-in-2027/?.tsrc=rss",
+   "t": "Nvidia-Backed CoreWeave To Exit Nasdaq 100; Nebius Makes The Cut",
+   "u": "https://finance.yahoo.com/m/43ef927e-4aea-3539-8018-bdf5c43fc34a/nvidia-backed-coreweave-to.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Sun, 29 Nov 2026 22:09:19 +0000"
+   "d": "Mon, 30 Nov 2026 22:49:05 +0000"
   },
   {
-   "t": "\"Big Short\" Investor Steve Eisman Recommends These 4 Types of Investments to Navigate the S&P 500 Correction",
-   "u": "https://www.fool.com/investing/2026/11/29/big-short-investor-steve-eisman-recommends-these-4-types-of-investments-to-navigate-the-s-and-p-500-correction/?.tsrc=rss",
+   "t": "The Real Nvidia GTC Is Happening on Capitol Hill This Week",
+   "u": "https://finance.yahoo.com/m/f1edce31-b379-388e-81d5-68de4ced9588/the-real-nvidia-gtc-is.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Sun, 29 Nov 2026 22:05:02 +0000"
+   "d": "Mon, 30 Nov 2026 22:15:00 +0000"
   },
   {
-   "t": "Elon Musk Just Delivered a 5-Word Verdict on Jensen Huang's Return. Tesla and SpaceX Investors Should Pay Attention.",
-   "u": "https://www.fool.com/investing/2026/11/29/elon-musk-just-delivered-a-5-word-verdict-on-jensen-huangs-return-tesla-and-spacex-investors-should-pay-attention/?.tsrc=rss",
+   "t": "Stock Market Today: Dow Rallies As Alphabet Surges; Bill Ackman Makes This Bullish Call (Live Coverage)",
+   "u": "https://finance.yahoo.com/m/76e6c9b2-21da-3a1b-933c-baa2fbf981f5/stock-market-today%3A-dow.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Sun, 29 Nov 2026 21:35:02 +0000"
+   "d": "Mon, 30 Nov 2026 21:52:38 +0000"
   },
   {
-   "t": "Stock Futures Poised to Trade Ahead of Jobs Report, Huang’s Capitol Hill Trip",
-   "u": "https://finance.yahoo.com/m/591d3bdd-7825-3224-8a39-d0d3410b1391/stock-futures-poised-to-trade.html?.tsrc=rss",
+   "t": "Nvidia Strengthens Export Controls Before Congressional Grilling",
+   "u": "https://finance.yahoo.com/m/f77f8177-77d3-3b94-a55a-d9f2695e3282/nvidia-strengthens-export.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Sun, 29 Nov 2026 21:24:00 +0000"
+   "d": "Mon, 30 Nov 2026 21:37:59 +0000"
   },
   {
-   "t": "Jim Cramer reveals a $6,000 problem for a $600,000 retirement fund",
-   "u": "https://www.thestreet.com/retirement/jim-cramer-retirement-advisory-fees?.tsrc=rss",
+   "t": "US stocks climb as tech firms extend recovery",
+   "u": "https://finance.yahoo.com/markets/world-indices/articles/asian-markets-extend-gains-tech-024123882.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Sun, 29 Nov 2026 21:23:00 +0000"
+   "d": "Mon, 30 Nov 2026 21:16:49 +0000"
   },
   {
-   "t": "Which strategies performed best and worst in Q3 2026?",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/strategies-performed-best-worst-q3-191141931.html?.tsrc=rss",
+   "t": "US Warns Firms of Deterioration in China's Investment Climate",
+   "u": "https://finance.yahoo.com/video/us-warns-firms-deterioration-chinas-205940348.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Sun, 29 Nov 2026 21:20:33 +0000"
+   "d": "Mon, 30 Nov 2026 20:59:40 +0000"
   },
   {
-   "t": "3 US Software Stocks Built for Rising Compliance Demand",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/3-us-software-stocks-built-210941626.html?.tsrc=rss",
+   "t": "Sector Update: Tech Stocks Gain Late Afternoon",
+   "u": "https://finance.yahoo.com/technology/articles/sector-tech-stocks-gain-afternoon-205455354.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Sun, 29 Nov 2026 21:09:41 +0000"
+   "d": "Mon, 30 Nov 2026 20:54:55 +0000"
   },
   {
-   "t": "Bitcoin vs Nvidia: $1,000 Invested 3 Years Ago, Which Is Worth More Now?",
-   "u": "https://247wallst.com/investing/cryptocurrency/2026/11/29/bitcoin-vs-nvidia-1000-invested-3-years-ago-which-is-worth-more-now/?.tsrc=rss",
+   "t": "Update: US Equity Indexes Advance Following Standout Gains in Communication Services",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/us-equity-indexes-advance-following-205445813.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Sun, 29 Nov 2026 21:07:11 +0000"
+   "d": "Mon, 30 Nov 2026 20:54:45 +0000"
   },
   {
-   "t": "The Fed Is All but Guaranteed to Hike Rates in December. Here's the Good News for Investors.",
-   "u": "https://www.fool.com/investing/2026/11/29/federal-reserve-guarantee-hike-rates-december-good-news-for-investors/?.tsrc=rss",
+   "t": "OpenAI and Anthropic hit the brakes: Is AI moving too fast?",
+   "u": "https://finance.yahoo.com/video/openai-and-anthropic-hit-the-brakes-is-ai-moving-too-fast-222458812.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Sun, 29 Nov 2026 21:05:02 +0000"
+   "d": "Mon, 30 Nov 2026 22:24:58 +0000"
   },
   {
-   "t": "Dow Jones Futures: Does Market Rally Have Legs? Nvidia CEO Jensen Huang Heads To Congress.",
-   "u": "https://finance.yahoo.com/m/5b917298-e5b5-3d87-b1fa-f7cad345af64/dow-jones-futures%3A-does.html?.tsrc=rss",
+   "t": "TSX closes higher as AI optimism offsets rate concerns after strong GDP data",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/tsx-closes-higher-ai-optimism-221409654.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Sun, 29 Nov 2026 20:28:16 +0000"
+   "d": "Mon, 30 Nov 2026 22:14:09 +0000"
   },
   {
-   "t": "What Jensen Huang's Return Means for Nvidia Investors",
-   "u": "https://www.fool.com/investing/2026/11/29/what-jensen-huang-s-return-means-for-nvidia-investors/?.tsrc=rss",
+   "t": "Dow Jones Futures: Anthropic, Elon Musk-Led SpaceX, Tesla Rally; Nvidia's Jensen Huang Set To Testify",
+   "u": "https://finance.yahoo.com/m/931aa0a7-7c36-3fb3-8c5b-44795d9c2189/dow-jones-futures%3A-anthropic%2C.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Sun, 29 Nov 2026 20:25:02 +0000"
+   "d": "Mon, 30 Nov 2026 22:00:18 +0000"
   },
   {
-   "t": "What Amazon Is Really Buying in Its Decart Deal",
-   "u": "https://www.fool.com/investing/2026/11/29/what-amazon-is-really-buying-in-its-decart-deal/?.tsrc=rss",
+   "t": "NVIDIA (NVDA) Is Expanding Its Buyback Program as AI Spending Drives Revenue Growth",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/nvidia-nvda-expanding-buyback-program-215026906.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Sun, 29 Nov 2026 21:50:02 +0000"
+   "d": "Mon, 30 Nov 2026 21:50:26 +0000"
   },
   {
-   "t": "3 Reasons to Buy and Hold Alphabet Stock Right Now",
-   "u": "https://www.fool.com/investing/2026/11/29/3-reasons-to-buy-and-hold-alphabet-stock-right-now/?.tsrc=rss",
+   "t": "Point72 Makes a Big Bet as NVIDIA (NVDA) Continues to Benefit from Strong AI Demand",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/point72-makes-big-bet-nvidia-214729156.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Sun, 29 Nov 2026 21:20:02 +0000"
+   "d": "Mon, 30 Nov 2026 21:47:29 +0000"
   },
   {
-   "t": "Starbucks (SBUX) Reported Earnings on Oct. 29. Here's What a $10,000 Investment Could Be Worth by the End of 2027.",
-   "u": "https://www.fool.com/investing/2026/11/29/starbucks-sbux-reported-earnings-on-oct-29-heres-w/?.tsrc=rss",
+   "t": "Broadcom Replaces Nvidia as Morgan Stanley’s Top Chip Pick, Sees 61.7% Upside",
+   "u": "https://finance.yahoo.com/technology/articles/broadcom-replaces-nvidia-morgan-stanley-213200980.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Sun, 29 Nov 2026 20:50:00 +0000"
+   "d": "Mon, 30 Nov 2026 21:32:00 +0000"
   },
   {
-   "t": "Sandisk Just Did Its 8-for-1 Stock Split. Now Is the Time to Buy.",
-   "u": "https://www.fool.com/investing/2026/11/29/sandisk-just-did-its-8-for-1-stock-split-now-is-the-time-to-buy/?.tsrc=rss",
+   "t": "The Nasdaq Had a Terrible November. How This Tech Stock Bucked the Trend.",
+   "u": "https://finance.yahoo.com/m/c783eda1-773f-334b-962b-0b14b882781f/the-nasdaq-had-a-terrible.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Sun, 29 Nov 2026 20:39:02 +0000"
+   "d": "Mon, 30 Nov 2026 21:25:00 +0000"
   }
  ],
- "run": "2026-11-29T22:36Z",
+ "run": "2026-11-30T23:40Z",
  "errors": [
   "sec tickers: HTTP Error 403: Forbidden (https://www.sec.gov/files/company_tickers.json)",
   "sec AMAT: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0000006951.json)",
@@ -840,5 +864,6 @@
   "sec QCOM: skipped (SEC refused the last requests)",
   "sec VRT: skipped (SEC refused the last requests)"
  ],
- "sec": {}
+ "sec": {},
+ "fmp": null
 }
