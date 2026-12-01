@@ -1,65 +1,34 @@
 {
  "market": {
-  "date": "2026-11-27",
+  "date": "2026-11-30",
   "sp": {
-   "date": "2026-11-27",
-   "close": 7297.49,
-   "chg": 1.6
+   "date": "2026-11-30",
+   "close": 7344.73,
+   "chg": 0.65
   },
   "nq": {
-   "date": "2026-11-27",
-   "close": 24129.5,
-   "chg": 2.31
+   "date": "2026-11-30",
+   "close": 24479.21,
+   "chg": 1.45
   },
   "dw": {
-   "date": "2026-11-27",
-   "close": 50774.94,
-   "chg": 1.18
+   "date": "2026-11-30",
+   "close": 50823.73,
+   "chg": 0.1
   },
-  "vix": {
-   "date": "2026-11-27",
-   "close": 23.81,
-   "chg": -11.16
-  },
+  "vix": null,
   "oil": {
    "date": "2026-11-24",
    "close": 82.24,
    "chg": 1.01
   },
   "btc": {
-   "date": "2026-11-29",
-   "close": 60034.78,
-   "chg": 1.4
+   "date": "2026-11-30",
+   "close": 59340.39,
+   "chg": -1.16
   },
-  "dramatic": [
-   "sp",
-   "nq"
-  ],
-  "past": {
-   "dir": "up",
-   "thr": 1.5,
-   "since": "2016-12-01",
-   "d1": {
-    "n": 138,
-    "pos": 44,
-    "med": -0.08
-   },
-   "w1": {
-    "n": 137,
-    "pos": 52,
-    "med": 0.49
-   },
-   "m1": {
-    "n": 135,
-    "pos": 69,
-    "med": 2.66
-   },
-   "m3": {
-    "n": 135,
-    "pos": 72,
-    "med": 5.16
-   }
-  },
+  "dramatic": [],
+  "past": null,
   "history": [
    {
     "date": "2025-11-04",
@@ -715,7 +684,8 @@
      "vix"
     ],
     "after": {
-     "d1": 4.73
+     "d1": 4.73,
+     "w1": 6.29
     }
    },
    {
@@ -744,103 +714,105 @@
      "sp",
      "nq"
     ],
-    "after": {}
+    "after": {
+     "d1": 0.65
+    }
    }
   ]
  },
  "headlines": [
   {
-   "t": "Nvidia-Backed CoreWeave To Exit Nasdaq 100; Nebius Makes The Cut",
-   "u": "https://finance.yahoo.com/m/43ef927e-4aea-3539-8018-bdf5c43fc34a/nvidia-backed-coreweave-to.html?.tsrc=rss",
+   "t": "Most Asian stocks rise as traders build on tech rebound",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/most-asian-stocks-rise-traders-021234556.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Mon, 30 Nov 2026 22:49:05 +0000"
+   "d": "Tue, 01 Dec 2026 08:30:57 +0000"
   },
   {
-   "t": "The Real Nvidia GTC Is Happening on Capitol Hill This Week",
-   "u": "https://finance.yahoo.com/m/f1edce31-b379-388e-81d5-68de4ced9588/the-real-nvidia-gtc-is.html?.tsrc=rss",
+   "t": "The S&P 500 Correction Is No Surprise to Me. Here's Why I'm Not Worried About What Happens Next.",
+   "u": "https://www.fool.com/investing/2026/12/01/the-s-and-p-500-correction-is-no-surprise-to-me-here-s-why-i-m-not-worried-about-what-happens-next/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Mon, 30 Nov 2026 22:15:00 +0000"
+   "d": "Tue, 01 Dec 2026 08:20:02 +0000"
   },
   {
-   "t": "Stock Market Today: Dow Rallies As Alphabet Surges; Bill Ackman Makes This Bullish Call (Live Coverage)",
-   "u": "https://finance.yahoo.com/m/76e6c9b2-21da-3a1b-933c-baa2fbf981f5/stock-market-today%3A-dow.html?.tsrc=rss",
+   "t": "Europe outpaces the U.S. as AI-exposed markets bear the brunt",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/europe-outpaces-u-ai-exposed-080013493.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Mon, 30 Nov 2026 21:52:38 +0000"
+   "d": "Tue, 01 Dec 2026 08:00:13 +0000"
   },
   {
-   "t": "Nvidia Strengthens Export Controls Before Congressional Grilling",
-   "u": "https://finance.yahoo.com/m/f77f8177-77d3-3b94-a55a-d9f2695e3282/nvidia-strengthens-export.html?.tsrc=rss",
+   "t": "This Wall Street Bank Just Declared an End to the Stock Market Correction, and It Expects a New Record Before the End of the Year. Time To Buy?",
+   "u": "https://www.fool.com/investing/2026/12/01/this-wall-street-bank-just-declared-an-end-to-the-stock-market-correction-and-it-expects-a-new-record-before-the-end-of-the-year/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Mon, 30 Nov 2026 21:37:59 +0000"
+   "d": "Tue, 01 Dec 2026 07:50:02 +0000"
   },
   {
-   "t": "US stocks climb as tech firms extend recovery",
-   "u": "https://finance.yahoo.com/markets/world-indices/articles/asian-markets-extend-gains-tech-024123882.html?.tsrc=rss",
+   "t": "AI Stocks Flash 3 Red Flags, Deutsche Bank Warns — ‘Dean Of Valuation’ Sees ‘Relief’ In S&P 500’s November Slide",
+   "u": "https://stocktwits.com/news-articles/markets/equity/ai-stocks-3-red-flags-deutsche-bank-dean-of-valuation-elief-sp500-november-slide/cNP624zR9oP?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Mon, 30 Nov 2026 21:16:49 +0000"
+   "d": "Tue, 01 Dec 2026 07:31:05 +0000"
   },
   {
-   "t": "US Warns Firms of Deterioration in China's Investment Climate",
-   "u": "https://finance.yahoo.com/video/us-warns-firms-deterioration-chinas-205940348.html?.tsrc=rss",
+   "t": "Huang to Answer Questions on Ties to Alleged Spy, Trump",
+   "u": "https://finance.yahoo.com/video/huang-answer-questions-ties-alleged-071429625.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Mon, 30 Nov 2026 20:59:40 +0000"
+   "d": "Tue, 01 Dec 2026 07:14:29 +0000"
   },
   {
-   "t": "Sector Update: Tech Stocks Gain Late Afternoon",
-   "u": "https://finance.yahoo.com/technology/articles/sector-tech-stocks-gain-afternoon-205455354.html?.tsrc=rss",
+   "t": "Zacks.com featured highlights include Micron, NVIDIA and Microsoft",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/zacks-com-featured-highlights-micron-065600496.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Mon, 30 Nov 2026 20:54:55 +0000"
+   "d": "Tue, 01 Dec 2026 06:56:00 +0000"
   },
   {
-   "t": "Update: US Equity Indexes Advance Following Standout Gains in Communication Services",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/us-equity-indexes-advance-following-205445813.html?.tsrc=rss",
+   "t": "Zacks Investment Ideas feature highlights: Nvidia",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/zacks-investment-ideas-feature-highlights-063700121.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Mon, 30 Nov 2026 20:54:45 +0000"
+   "d": "Tue, 01 Dec 2026 06:37:00 +0000"
   },
   {
-   "t": "OpenAI and Anthropic hit the brakes: Is AI moving too fast?",
-   "u": "https://finance.yahoo.com/video/openai-and-anthropic-hit-the-brakes-is-ai-moving-too-fast-222458812.html?.tsrc=rss",
+   "t": "Prediction: These 2 Consumer Stocks Will Beat the S&P 500 in 2027. Here's Why I'd Buy Them Now.",
+   "u": "https://www.fool.com/investing/2026/12/01/prediction-these-2-consumer-stocks-will-beat-the-s-and-p-500-in-2027-here-s-why-i-d-buy-them-now/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Mon, 30 Nov 2026 22:24:58 +0000"
+   "d": "Tue, 01 Dec 2026 06:20:02 +0000"
   },
   {
-   "t": "TSX closes higher as AI optimism offsets rate concerns after strong GDP data",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/tsx-closes-higher-ai-optimism-221409654.html?.tsrc=rss",
+   "t": "Asian stocks rise as chip demand lifts Korea, Taiwan; China shares lag",
+   "u": "https://finance.yahoo.com/markets/world-indices/articles/asian-stocks-rise-chip-demand-035044793.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Mon, 30 Nov 2026 22:14:09 +0000"
+   "d": "Tue, 01 Dec 2026 03:50:44 +0000"
   },
   {
    "t": "Dow Jones Futures: Anthropic, Elon Musk-Led SpaceX, Tesla Rally; Nvidia's Jensen Huang Set To Testify",
    "u": "https://finance.yahoo.com/m/931aa0a7-7c36-3fb3-8c5b-44795d9c2189/dow-jones-futures%3A-anthropic%2C.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Mon, 30 Nov 2026 22:00:18 +0000"
+   "d": "Tue, 01 Dec 2026 03:34:22 +0000"
   },
   {
-   "t": "NVIDIA (NVDA) Is Expanding Its Buyback Program as AI Spending Drives Revenue Growth",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/nvidia-nvda-expanding-buyback-program-215026906.html?.tsrc=rss",
+   "t": "Bloom Energy Stock Has Dropped at Least 10% in 4 of the Last 5 Decembers. History Says What Came Next.",
+   "u": "https://www.fool.com/investing/2026/12/01/bloom-energy-stock-has-dropped-at-least-10-in-4-of-the-last-5-decembers-history-says-what-came-next/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Mon, 30 Nov 2026 21:50:26 +0000"
+   "d": "Tue, 01 Dec 2026 08:34:02 +0000"
   },
   {
-   "t": "Point72 Makes a Big Bet as NVIDIA (NVDA) Continues to Benefit from Strong AI Demand",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/point72-makes-big-bet-nvidia-214729156.html?.tsrc=rss",
+   "t": "Warren Buffett’s Successor, Greg Abel, Has 37% of Berkshire Hathaway’s $304 Billion Portfolio Invested in These 2 Artificial Intelligence (AI) Stocks",
+   "u": "https://www.fool.com/investing/2026/12/01/warren-buffett-s-successor-greg-abel-has-37-of-berkshire-hathaway-s-usd304-billion-portfolio-invested-in-these-2-artificial-intelligence-ai-stocks/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Mon, 30 Nov 2026 21:47:29 +0000"
+   "d": "Tue, 01 Dec 2026 07:38:02 +0000"
   },
   {
-   "t": "Broadcom Replaces Nvidia as Morgan Stanley’s Top Chip Pick, Sees 61.7% Upside",
-   "u": "https://finance.yahoo.com/technology/articles/broadcom-replaces-nvidia-morgan-stanley-213200980.html?.tsrc=rss",
+   "t": "NLST Stock Rises Overnight: Netlist’s Nasdaq Return Sparks Bullish Turn Among Retail Traders — ‘They Made The Nearly Impossible, Possible’",
+   "u": "https://stocktwits.com/news-articles/markets/equity/nlst-stock-netlist-nasdaq-return-sparks-bullish-turn-among-retail-traders/cNP62XLR9od?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Mon, 30 Nov 2026 21:32:00 +0000"
+   "d": "Tue, 01 Dec 2026 07:37:54 +0000"
   },
   {
-   "t": "The Nasdaq Had a Terrible November. How This Tech Stock Bucked the Trend.",
-   "u": "https://finance.yahoo.com/m/c783eda1-773f-334b-962b-0b14b882781f/the-nasdaq-had-a-terrible.html?.tsrc=rss",
+   "t": "Here's What Would Make Me Sour on IBM Stock",
+   "u": "https://www.fool.com/investing/2026/11/30/here-s-what-would-make-me-sour-on-ibm-stock/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Mon, 30 Nov 2026 21:25:00 +0000"
+   "d": "Tue, 01 Dec 2026 05:08:01 +0000"
   }
  ],
- "run": "2026-11-30T23:40Z",
+ "run": "2026-12-01T08:50Z",
  "errors": [
   "sec tickers: HTTP Error 403: Forbidden (https://www.sec.gov/files/company_tickers.json)",
   "sec AMAT: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0000006951.json)",
