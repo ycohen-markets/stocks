@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://api.twelvedata.com https://raw.githubusercontent.com; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon2-192.png">
 <link rel="apple-touch-icon" href="icon2-180.png">
@@ -61,6 +62,12 @@ main{padding:18px 20px;max-width:1300px;margin:0 auto}
 .sym-row .del{padding:6px 0}
 .err{color:var(--down);font-size:13px}
 a{color:var(--acc)}
+.lockscr{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:16px}
+.lockbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;width:min(360px,100%);text-align:center;display:flex;flex-direction:column;gap:10px}
+.lockbox input{font-size:22px;text-align:center;letter-spacing:6px;direction:ltr}
+.lockico{font-size:40px}
+.lklink{background:none;border:0;color:var(--mut);text-decoration:underline;font-size:13px}
+html.locked,html.locked body{overflow:hidden}
 .modal{position:fixed;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;z-index:20}
 .modal .box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;width:min(440px,92vw)}
 .colors span{display:inline-block;width:22px;height:22px;border-radius:50%;margin-left:6px;cursor:pointer;border:2px solid transparent}
@@ -172,6 +179,7 @@ button.pri{background:linear-gradient(90deg,#60a5fa,#a855f7);border:none;color:#
 </style>
 </head>
 <body>
+<script src="lock.js"></script>
 <header>
   <h1>מעקב המניות שלי</h1>
   <div class="status" id="status">טוען…</div>
@@ -218,6 +226,9 @@ button.pri{background:linear-gradient(90deg,#60a5fa,#a855f7);border:none;color:#
       <button id="closeSettings">סגור</button>
     </div>
     <p class="hint">הנתונים שהאפליקציה אוספת וההערות שלך נשמרים בדפדפן הזה בלבד. כדאי לגבות מדי פעם.</p>
+    <h3>🔒 נעילה בקוד</h3>
+    <p class="hint" id="lockState"></p>
+    <div class="row"><button id="lockSet" type="button">הפעלת נעילה בקוד</button><button id="lockOff" type="button" class="hidden">ביטול הנעילה</button><button id="lockNow" type="button" class="hidden">נעל עכשיו</button></div>
   </section>
 
   <section id="home">
@@ -563,6 +574,7 @@ function load(){
   try{ d = JSON.parse(localStorage.getItem(LS_KEY)); }catch(e){}
   d = d || {};
   d.apiKey = d.apiKey || '';
+  try{ if(localStorage.getItem('st_lock_wipe')){ d.apiKey=''; localStorage.removeItem('st_lock_wipe'); } }catch(e){} // "forgot the lock code" wipes the key
   d.interval = d.interval || 5;
   if(!d.addedInfra){ const have=new Set((d.symbols||DEFAULT_SYMS).map(x=>x.sym)); d.symbols=(d.symbols||DEFAULT_SYMS).concat(INFRA.filter(x=>!have.has(x[0])).map(x=>({sym:x[0],name:x[1]}))); if(d.interval<15) d.interval=15; d.addedInfra=true; }
   d.symbols = d.symbols || DEFAULT_SYMS;
@@ -594,6 +606,8 @@ function save(...keys){ keys.forEach(k=>dirty.add(k)); clearTimeout(saveTimer); 
 
 const $ = id => document.getElementById(id);
 const safeU = u => /^https?:\/\//i.test(String(u||'')) ? String(u) : '#'; // never javascript: links from data files
+// Data files (news / fundamentals / auto.json from outside sources / imported backups) never carry HTML: drop < and > from every text in them.
+function noTags(v){ if(typeof v==='string') return v.replace(/[<>]/g,''); if(Array.isArray(v)) return v.map(noTags); if(v&&typeof v==='object'){ const o={}; for(const k of Object.keys(v)){ if(k==='__proto__'||k==='constructor'||k==='prototype') continue; o[k]=noTags(v[k]); } return o; } return v; }
 const today = () => { try{ return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jerusalem'}).format(new Date()); }catch(e){ return new Date().toISOString().slice(0,10); } };
 const utcDay = () => new Date().toISOString().slice(0,10);
 const fmt = (n,d=2) => n==null||isNaN(n) ? '—' : Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -2091,7 +2105,7 @@ function renderDetail(){
 /* ---------- auto.json: written every day by a GitHub Action, without Claude (FRED closes, SEC reports, RSS headlines).
    Claude's news.json / fundamentals.json win when they are newer; auto.json fills the gaps when they are not. ---------- */
 let AUTO=null, autoP=null;
-function getAuto(){ return autoP || (autoP=fetch('auto.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{ if(j) AUTO=j; return AUTO; })); }
+function getAuto(){ return autoP || (autoP=fetch('auto.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{ if(j) AUTO=noTags(j); return AUTO; })); }
 const aP=n=>n==null||isNaN(n)?'—':(n>=0?'+':'')+Number(n).toFixed(2)+'%';
 const HE_WD=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
 function heWhen(d){ const [y,m,dd]=d.split('-'); return 'יום '+HE_WD[new Date(d+'T12:00:00Z').getUTCDay()]+', '+dd+'/'+m+'/'+y; }
@@ -2145,14 +2159,14 @@ function mergeAutoFund(){
 }
 /* ---------- "נתונים": company data (fundamentals.json, written by Claude) + today's trading volume (from the live quote) ---------- */
 let FUND=null;
-async function loadFund(){ try{ const r=await fetch('fundamentals.json?t='+Date.now(),{cache:'no-store'}); if(r.ok){ FUND=await r.json(); await getAuto(); mergeAutoFund(); updateAnomBtn(); if(cur) renderData(); if(!$('anom').classList.contains('hidden')) renderAnom(); } }catch(e){} }
+async function loadFund(){ try{ const r=await fetch('fundamentals.json?t='+Date.now(),{cache:'no-store'}); if(r.ok){ FUND=noTags(await r.json()); await getAuto(); mergeAutoFund(); updateAnomBtn(); if(cur) renderData(); if(!$('anom').classList.contains('hidden')) renderAnom(); } }catch(e){} }
 const fBig=(n,cur='$')=>{ if(n==null||isNaN(n)) return '—'; const a=Math.abs(n), sg=n<0?'-':''; let t;
   if(a>=1e12) t=(a/1e12).toFixed(2)+'</bdi> טריליון'; else if(a>=1e9) t=(a/1e9).toFixed(a>=1e11?0:1)+'</bdi> מיליארד'; else if(a>=1e6) t=(a/1e6).toFixed(a>=1e8?0:1)+'</bdi> מיליון'; else t=Math.round(a).toLocaleString('en-US')+'</bdi>';
   return '<bdi dir="ltr">'+sg+t+(cur?' '+cur:''); };
 const fCnt=n=>fBig(n,'');
 const fSgn=n=>n==null||isNaN(n)?'—':`<b dir="ltr" class="${n>=0?'up':'down'}">${n>=0?'+':''}${Number(n).toFixed(Math.abs(n)>=100?0:1)}%</b>`;
 const fPc=(n,d=1)=>n==null||isNaN(n)?'—':`<bdi dir="ltr">${Number(n).toFixed(d)}%</bdi>`;
-const fDd=x=>{ if(!x) return ''; const [y,m,d]=x.split('-'); return `${d}/${m}/${y}`; };
+const fDd=x=>{ if(!x) return ''; const [y,m,d]=String(x).split('-'); return esc(d?`${d}/${m}/${y}`:x); };
 const fRow=(k,v,h)=>`<div class="drow"><span>${k}${h?`<span class="dh">${h}</span>`:''}</span><span class="v">${v}</span></div>`;
 function renderData(){
   const el=$('dataPanel'); if(!el||!cur) return;
@@ -2202,7 +2216,7 @@ function renderData(){
     h+=fRow('חוב',fBig(st.debt),st.cash!=null&&st.debt!=null?(st.cash>=st.debt?'יש יותר מזומן מחוב':'יש יותר חוב ממזומן'):'');
     if(st.backlog) h+=fRow('צבר הזמנות',fBig(st.backlog),'הזמנות שנחתמו ועוד לא סופקו');
     if(st.btc_held){ h+=fRow('ביטקוין שהחברה מחזיקה',fCnt(st.btc_held)+' ₿'); const b=(S.quotes['BTC/USD']||{}).price; if(b) h+=fRow('שווי הביטקוין שלה עכשיו',fBig(st.btc_held*b)); }
-    if(st.ipo_date) h+=fRow('הנפקה בבורסה',`${fDd(st.ipo_date)} · <bdi dir="ltr">${st.ipo_price} $</bdi>`);
+    if(st.ipo_date) h+=fRow('הנפקה בבורסה',`${fDd(st.ipo_date)} · <bdi dir="ltr">${esc(st.ipo_price)} $</bdi>`);
     if(st.seg) h+=`<div class="dsec">🧩 מאיפה הכסף מגיע</div><p class="dtxt">${insNums(st.seg)}</p>`;
     if(st.note) h+=`<p class="hint">ℹ️ ${esc(st.note)}</p>`;
     h+=`<p class="hint">הנתונים מהדוחות הכספיים, נכון ל־${fDd(F.updated)}. שווי השוק, מכפיל הרווח וההיקף היומי מתעדכנים לפי המחיר עכשיו.</p>`;
@@ -2215,7 +2229,7 @@ function renderData(){
     if(fd.holdings) h+=fRow('מספר הנכסים בקרן',fCnt(fd.holdings));
     if(fd.top) h+=fRow('הגדולים בקרן',`<span style="white-space:normal">${esc(fd.top)}</span>`);
     h+=fRow('דיבידנד',fd.div_yield?fPc(fd.div_yield,2)+' בשנה':'אין');
-    h+=fRow('מנהלת הקרן',esc(fd.issuer)+(fd.inception?' · מאז '+fd.inception:''));
+    h+=fRow('מנהלת הקרן',esc(fd.issuer)+(fd.inception?' · מאז '+esc(fd.inception):''));
     h+=`<div class="dsrc">${(fd.src||[]).map(u=>`<div><a dir="ltr" href="${esc(safeU(u))}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\/(www\.)?/,'').slice(0,60))}</a></div>`).join('')}</div>`;
   } else if(cr){
     h+=`<div class="dsec">₿ על הביטקוין</div>`;
@@ -2305,9 +2319,9 @@ function renderNotes(){
   ns.forEach(n=>{
     const since = q&&q.price ? (q.price-n.price)/n.price*100 : null;
     const d=document.createElement('div'); d.className='note';
-    d.innerHTML=`<span class="dot" style="background:${esc(n.color)}"></span>
+    d.innerHTML=`<span class="dot" style="background:${COLORS.includes(n.color)?n.color:COLORS[0]}"></span>
       <div class="tx"><div>${esc(n.text)}</div><div class="when">${esc(n.label)} · במחיר ${fmt(n.price)}${since!=null?` · מאז: <span class="${since>=0?'up':'down'}" style="direction:ltr;unicode-bidi:isolate">${pct(since)}</span>`:''}</div></div>
-      <button data-id="${n.id}">מחק</button>`;
+      <button data-id="${esc(n.id)}">מחק</button>`;
     d.querySelector('button').onclick=()=>{ if(d.dataset.c){ S.notes[cur]=S.notes[cur].filter(x=>x.id!==n.id); save(); renderDetail(); } else { d.dataset.c=1; d.querySelector('button').textContent='בטוח?'; } };
     $('notes').appendChild(d);
   });
@@ -2361,7 +2375,10 @@ $('saveSettings').onclick=async()=>{
 $('exportBtn').onclick=()=>{ const b=new Blob([JSON.stringify({...S,apiKey:''})],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='stock-tracker-backup-'+today()+'.json'; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },2000); setStatus('קובץ הגיבוי נשמר בתיקיית ההורדות'); };
 $('importBtnFake').onclick=()=>$('importFile').click();
 $('importFile').onchange=async e=>{ const f=e.target.files[0]; e.target.value=''; if(!f) return;
-  try{ const d=JSON.parse(await f.text()); if(!d||typeof d!=='object'||!Array.isArray(d.symbols)) throw new Error('bad');
+  try{ const d=noTags(JSON.parse(await f.text())); if(!d||typeof d!=='object'||!Array.isArray(d.symbols)) throw new Error('bad');
+    d.symbols=d.symbols.filter(x=>x&&typeof x.sym==='string'&&/^[A-Z0-9.\/^:-]{1,15}$/i.test(x.sym)).map(x=>({...x,name:String(x.name||x.sym)})); if(!d.symbols.length) throw new Error('bad');
+    d.interval=[5,10,15,30].includes(Number(d.interval))?Number(d.interval):S.interval;
+    Object.values(d.notes||{}).forEach(a=>Array.isArray(a)&&a.forEach(n=>{ if(n&&!COLORS.includes(n.color)) n.color=COLORS[0]; }));
     const k=S.apiKey, myNotes=S.notes||{};
     const notes={}; new Set([...Object.keys(myNotes),...Object.keys(d.notes||{})]).forEach(sym=>{ const m=new Map(); [...(d.notes||{})[sym]||[],...(myNotes[sym]||[])].forEach(n=>m.set(n.id,n)); notes[sym]=[...m.values()]; });
     S={...S,...d,notes}; S.apiKey=k||d.apiKey||''; CACHE_KEYS.forEach(c=>S[c]=S[c]||{});
@@ -2382,7 +2399,7 @@ function seenNews(){ try{ return JSON.parse(localStorage.getItem('st_news_seen')
 function markSeen(ids){ try{ const s=new Set(seenNews()); ids.forEach(i=>s.add(i)); localStorage.setItem('st_news_seen',JSON.stringify([...s].slice(-200))); }catch(e){} }
 async function loadNews(){
   autoP=null; loadFund();
-  try{ const r=await fetch('news.json?t='+Date.now(),{cache:'no-store'}); NEWS=r.ok?await r.json():{}; }catch(e){ NEWS={}; }
+  try{ const r=await fetch('news.json?t='+Date.now(),{cache:'no-store'}); NEWS=r.ok?noTags(await r.json()):{}; }catch(e){ NEWS={}; }
   await getAuto(); mergeAutoNews();
   updateNewsBtn(); updateMoodBtn();
   const seen=new Set(seenNews()), fresh=(NEWS.items||[]).filter(x=>x.level==='big'&&!seen.has(x.id));
@@ -2407,7 +2424,7 @@ function newsItemHtml(x,open){
     ${x.past||x.impact?`<p class="hint">💡 מה קרה בעבר אחרי יום כזה, ואיך זה יכול להשפיע – בחלונית התובנות.</p>`:''}
     ${mine.length?`<div class="lab">המניות שלך</div><ul>${mine.map(a=>`<li><b>${esc(nm(a.sym))}</b> – ${nn(a.note)}</li>`).join('')}</ul>`:''}
     ${x.unsure?`<p class="hint">❓ ${nn(x.unsure)}</p>`:''}
-    ${(x.sources||[]).length?`<div class="lab">${x.srcLabel||'מקורות'}</div><div class="src">${x.sources.map(c=>`<div><a dir="auto" href="${esc(safeU(c.u))}" target="_blank" rel="noopener">${esc(c.t)}</a></div>`).join('')}</div>`:''}`
+    ${(x.sources||[]).length?`<div class="lab">${esc(x.srcLabel||'מקורות')}</div><div class="src">${x.sources.map(c=>`<div><a dir="auto" href="${esc(safeU(c.u))}" target="_blank" rel="noopener">${esc(c.t)}</a></div>`).join('')}</div>`:''}`
     :`<button class="nopen" data-id="${esc(x.id)}">להסבר המלא</button>`}
   </div>`;
 }
@@ -2443,7 +2460,7 @@ const insNums=t=>esc(t).replace(/([+-])(\d[\d.,]*%)/g,(m,sg,n)=>`<b dir="ltr" cl
 const insSrc=a=>(a||[]).length?`<div class="src">${a.map(c=>`<a dir="auto" href="${esc(safeU(c.u))}" target="_blank" rel="noopener">${esc(c.t)}</a>`).join(' · ')}</div>`:'';
 function renderInsights(){
   const N=NEWS||{}, H=N.history||[], hid=new Map(H.map(h=>[h.id,h]));
-  const d=x=>{ const [y,m,dd]=(x.date||'').split('-'); return dd?`${dd}/${m}`:esc(x.date||''); };
+  const d=x=>{ const [y,m,dd]=String(x.date||'').split('-'); return esc(dd?`${dd}/${m}`:(x.date||'')); };
   const items=(N.items||[]).slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
   const brief=items.length?`<div class="panel"><h3 style="margin:0 0 6px">📅 החדשות שהיו – בקצרה</h3>${items.map(x=>{ const h=hid.get(x.id), dir=h?h.dir:'';
     return `<div class="hrow ${dir==='up'?'hup':dir==='down'?'hdown':''}"><div class="hd">${d(x)}${x.level==='big'?' · ⚠️ דרמטי':''}</div><b class="t">${esc(h?h.title:x.title)}</b>${h&&h.move?`<div>📊 ${insNums(h.move)}</div>`:''}${x.past?`<div>💡 ${insNums(x.past)}</div>`:''}${x.impact?`<div>🔮 <b>איך זה יכול להשפיע:</b> ${insNums(x.impact)}</div>`:''}</div>`; }).join('')}</div>`:'';
@@ -2459,7 +2476,7 @@ function renderHistory(){
   if(!H.length){ $('newsHist').innerHTML=''; return; }
   // show +5% / -5% left-to-right and colored, so the sign stays in front of the number in Hebrew text
   const nums=t=>esc(t).replace(/([+-])(\d[\d.,]*%)/g,(m,sg,n)=>`<b dir="ltr" class="${sg==='+'?'up':'down'}">${sg}${n}</b>`);
-  const d=x=>{ const [y,m,dd]=(x.date||'').split('-'); return dd?`${dd}/${m}/${y}`:esc(x.date||''); };
+  const d=x=>{ const [y,m,dd]=String(x.date||'').split('-'); return esc(dd?`${dd}/${m}/${y}`:(x.date||'')); };
   const row=x=>`<div class="hrow ${x.dir==='up'?'hup':'hdown'}"><div class="hd">${d(x)} · <span class="${x.dir==='up'?'up':'down'}">${x.dir==='up'?'▲ עלייה חדה':'▼ נפילה חדה'}</span></div><b class="t">${esc(x.title)}</b>
     ${x.move?`<div>📊 ${nums(x.move)}</div>`:''}${x.cause?`<div>❔ <b>למה:</b> ${esc(x.cause)}</div>`:''}${x.after?`<div>⏩ <b>מה קרה אחר כך:</b> ${nums(x.after)}</div>`:''}
     ${(x.src||[]).length?`<div class="src">${x.src.map(c=>`<a dir="auto" href="${esc(safeU(c.u))}" target="_blank" rel="noopener">${esc(c.t)}</a>`).join(' · ')}</div>`:''}</div>`;
