@@ -2707,7 +2707,8 @@ if(S.halfMin) $('halfMin').value=S.halfMin; else $('halfMin').value='0.2';
 $('timeMin').value=S.timeMin||'0.15'; $('sonMin').value=S.sonMin||'0.15'; $('angMin').value=S.angMin||'0.15'; $('dowMin').value=S.dowMin||'0.08'; gannTab=S.gannTab||'half';
 /* ---------- 💼 My stocks drawer ---------- */
 const SYM_RE=/^[A-Z0-9.\/^:-]{1,15}$/;
-function holdPrice(sym){ const q=S.quotes[sym]; if(q&&q.price>0) return {p:q.price,pct:isNaN(q.pct)?null:q.pct,chg:isNaN(q.change)?null:q.change,live:true}; const v=seriesFor(sym); return v.length?{p:v[v.length-1][1],pct:null,chg:null,live:false}:null; }
+function holdPrice(sym){ const q=S.quotes[sym]; if(q&&q.price>0) return {p:q.price,pct:isNaN(q.pct)?null:q.pct,chg:isNaN(q.change)?null:q.change,live:true}; const v=seriesFor(sym); if(v.length) return {p:v[v.length-1][1],pct:null,chg:null,live:false};
+  const h=(S.holdings||[]).find(x=>x.sym===sym); return h&&h.px>0?{p:h.px,pct:null,chg:null,live:false,old:h.pxd||''}:null; } // last resort: the price from the import, until a live one arrives
 const usd=(n,d=2)=>n==null||isNaN(n)?'—':(n<0?'-':'')+'$'+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
 const sUsd=n=>n==null||isNaN(n)?'—':(n>=0?'+':'-')+'$'+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const qtyTxt=q=>Number(q).toLocaleString('en-US',{maximumFractionDigits:q<1?5:q<100?3:0});
@@ -2735,7 +2736,7 @@ function renderHold(){
       ${P&&P.pct!=null?`<div class="hr"><span>היום</span><b class="ltr ${P.pct>=0?'up':'down'}">${pct(P.pct)}</b></div>`:''}
       <div class="hr"><span>כמות</span><b class="ltr">${qtyTxt(h.qty)}</b></div>
       <div class="hr"><span>מחיר קנייה</span><b class="ltr">${h.buy>0?usd(h.buy):'—'}</b></div>
-      ${P?`<div class="hr"><span>מחיר עכשיו</span><b class="ltr">${usd(P.p)}</b></div>`:''}
+      ${P?`<div class="hr"><span>${P.old!=null?'מחיר אחרון ידוע':'מחיר עכשיו'}</span><b class="ltr">${usd(P.p)}</b></div>${P.old?`<div class="hint">מ־${fd(P.old)}, עד שיגיע מחיר עדכני</div>`:''}`:''}
       ${pl!=null?`<div class="hr"><span>רווח/הפסד</span><b class="ltr ${pl>=0?'up':'down'}">${sUsd(pl)} (${pct(plp)})</b></div>`:''}</div>`; }).join('');
   $('holdGrid').querySelectorAll('.htile').forEach(t=>t.onclick=()=>editHold(t.dataset.sym));
 }
@@ -2753,7 +2754,7 @@ $('heSave').onclick=()=>{
   if(!(qty>0)&&val>0){ const P=holdPrice(sym); if(!P){ $('heErr').textContent='אין עדיין מחיר למניה הזו, אז אי אפשר לחשב כמות מהשווי. כתוב את הכמות.'; return; } qty=+(val/P.p).toFixed(6); }
   if(!(qty>0)){ $('heErr').textContent='צריך כמות (או שווי בדולרים).'; return; }
   const added=ensureSym(sym);
-  const list=(S.holdings||[]).filter(x=>x.sym!==sym); list.push({sym,qty,buy:buy>0?buy:null}); S.holdings=list; save();
+  const list=(S.holdings||[]).filter(x=>x.sym!==sym); const prev=(S.holdings||[]).find(x=>x.sym===sym)||{}; list.push({sym,qty,buy:buy>0?buy:null,px:prev.px||null,pxd:prev.pxd||null}); S.holdings=list; save();
   $('holdEdit').classList.add('hidden'); heSym=null; renderHold();
   if(added){ renderGrid(); try{ refreshQuotes(); loadAllHistory(); }catch(e){} } };
 function openHold(){ renderHold(); $('hold').classList.remove('hidden'); requestAnimationFrame(()=>$('hold').classList.add('open')); history.pushState({...(history.state||{}),hold:1},''); }
@@ -2773,7 +2774,8 @@ function holdLink(){
     if(!confirm(`לעדכן את "המניות שלי" עם ${rows.length} מניות?\n\n${rows.map(r=>r[0]+': '+qtyTxt(r[1])).join('\n')}\n\nהכמויות יתעדכנו. מחירי קנייה שכבר הזנת יישארו.`)) return;
     const list=(S.holdings||[]).slice(); let added=false;
     rows.forEach(r=>{ const sym=r[0], old=list.find(x=>x.sym===sym), buy=r[2]>0?+r[2]:null; if(ensureSym(sym,r[3])) added=true;
-      if(old){ old.qty=+r[1]; if(buy) old.buy=buy; } else list.push({sym,qty:+r[1],buy}); });
+      const px=r[4]>0&&r[4]<1e7?+r[4]:null, pxd=typeof r[5]==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(r[5])?r[5]:null;
+      if(old){ old.qty=+r[1]; if(buy) old.buy=buy; if(px){ old.px=px; old.pxd=pxd; } } else list.push({sym,qty:+r[1],buy,px,pxd}); });
     S.holdings=list; save(); if(added){ renderGrid(); try{ refreshQuotes(); loadAllHistory(); }catch(e){} } openHold(); setStatus('הרשימה "המניות שלי" עודכנה'); };
   go();
 }
