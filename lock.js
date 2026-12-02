@@ -85,7 +85,7 @@ function inert(on){ Array.prototype.forEach.call(document.body.children,function
 function show(m,opts){
   mode=m; first=''; after=(opts&&opts.after)||null;
   var t={unlock:'האפליקציה נעולה',set1:'בחירת קוד נעילה',set2:'בחירת קוד נעילה',verify:'הקוד הנוכחי',forgot:'שכחת את הקוד?'}[m];
-  var msg={unlock:'הקלד את הקוד כדי להיכנס.',set1:'בחר קוד של 4 ספרות לפחות (אפשר גם אותיות).',set2:'הקלד את אותו קוד שוב, לאישור.',verify:'הקלד את הקוד הנוכחי.',
+  var msg={unlock:'הקלד את הקוד כדי להיכנס.',set1:(opts&&opts.wantBio?'לפני טביעת האצבע בוחרים קוד גיבוי, למקרה שהאצבע לא נקלטת. ':'')+'בחר קוד של 4 ספרות לפחות (אפשר גם אותיות).',set2:'הקלד את אותו קוד שוב, לאישור.',verify:'הקלד את הקוד הנוכחי.',
     forgot:'אפשר לבטל את הנעילה. כדי שאף אחד אחר לא יוכל לעקוף אותה, זה ימחק מהמכשיר את מפתח הגישה של טוולב דאטה (תצטרך להדביק אותו שוב). ההערות, הסימונים והנתונים נשארים.'}[m];
   q('lockTtl').textContent=t; q('lockMsg').textContent=msg; q('lockErr').textContent='';
   q('lockIn').value=''; q('lockIn').classList.toggle('hidden',m==='forgot');
@@ -114,7 +114,7 @@ function go(){
   if(mode==='set1'){ if(v.length<4){ err.textContent='הקוד צריך להיות באורך 4 לפחות.'; return; } first=v; var f=first; show('set2',{after:after}); first=f; return; }
   if(mode==='set2'){ if(v!==first){ err.textContent='הקודים לא זהים. מתחילים מחדש.'; var a=after; setTimeout(function(){ show('set1',{after:a}); },900); return; }
     busy=true; q('lockGo').disabled=true; err.textContent='שומר…';
-    setPin(v).then(function(saved){ busy=false; q('lockGo').disabled=false; if(!saved){ err.textContent='לא הצלחתי לשמור בדפדפן הזה.'; return; } hide(); note('הנעילה הופעלה. מעכשיו האפליקציה תבקש את הקוד בכל פתיחה, ואחרי דקה ברקע.'); })
+    setPin(v).then(function(saved){ busy=false; q('lockGo').disabled=false; if(!saved){ err.textContent='לא הצלחתי לשמור בדפדפן הזה.'; return; } hide(); note('הנעילה הופעלה. מעכשיו האפליקציה תבקש את הקוד בכל פתיחה, ואחרי דקה ברקע.'+(bioOk&&!(get()||{}).bio?' עכשיו לחץ על "👆 כניסה בטביעת אצבע" כדי להוסיף גם אותה.':'')); })
       .catch(function(){ busy=false; q('lockGo').disabled=false; err.textContent='לא הצלחתי לשמור את הקוד.'; });
     return; }
   // unlock / verify
@@ -160,7 +160,7 @@ function refreshSettings(){
   if(!keepNote) st.textContent=(on?'הנעילה פעילה: האפליקציה מבקשת קוד בכל פתיחה, ואחרי דקה ברקע.':'הנעילה כבויה. אם תפעיל אותה, האפליקציה תבקש קוד בכל פתיחה בטלפון הזה.')+(on&&hasBio()?' אפשר להיכנס גם בטביעת אצבע.':'');
   q('lockSet').textContent=on?'שינוי הקוד':'הפעלת נעילה בקוד';
   q('lockOff').classList.toggle('hidden',!on); q('lockNow').classList.toggle('hidden',!on);
-  var bb=q('lockBio'); if(bb){ var L=get(); bb.classList.toggle('hidden',!(on&&bioOk)); bb.textContent=L&&L.bio?'הסרת טביעת האצבע':'👆 הוספת טביעת אצבע / זיהוי פנים'; }
+  var bb=q('lockBio'); if(bb){ var L=get(); bb.classList.remove('hidden'); bb.textContent=L&&L.bio?'הסרת טביעת האצבע':'👆 כניסה בטביעת אצבע / זיהוי פנים'; }
 }
 function bind(){
   if(mode) inert(true); // the rest of the page exists only now
@@ -170,7 +170,9 @@ function bind(){
   q('lockNow').addEventListener('click',function(){ if(get()) show('unlock',{noAuto:true}); });
   var bb=document.createElement('button'); bb.id='lockBio'; bb.type='button'; bb.className='hidden'; q('lockSet').parentNode.insertBefore(bb,q('lockSet').nextSibling);
   bb.addEventListener('click',function(){
-    var L=get(); if(!L) return;
+    var L=get();
+    if(!bioOk){ note('הטלפון או הדפדפן הזה לא מאפשר לאתרים להשתמש בטביעת אצבע או בזיהוי פנים (אולי לא הוגדרה טביעת אצבע בטלפון עצמו). אפשר להשתמש בקוד.'); refreshSettings(); return; }
+    if(!L){ show('set1',{wantBio:true}); return; }
     if(L.bio){ delete L.bio; put(L); refreshSettings(); note('טביעת האצבע הוסרה. הכניסה תהיה רק בקוד.'); return; }
     bb.disabled=true;
     bioAdd().then(function(){ bb.disabled=false; note('טביעת האצבע נוספה. מעכשיו אפשר להיכנס בה, והקוד נשאר כגיבוי.'); refreshSettings(); })
