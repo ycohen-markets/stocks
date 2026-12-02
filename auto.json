@@ -16,7 +16,11 @@
    "close": 50823.73,
    "chg": 0.1
   },
-  "vix": null,
+  "vix": {
+   "date": "2026-11-30",
+   "close": 21.96,
+   "chg": -7.77
+  },
   "oil": {
    "date": "2026-11-24",
    "close": 82.24,
@@ -722,97 +726,97 @@
  },
  "headlines": [
   {
-   "t": "Most Asian stocks rise as traders build on tech rebound",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/most-asian-stocks-rise-traders-021234556.html?.tsrc=rss",
+   "t": "Nvidia wants to shake up its board. Replacing Jensen Huang's inner circle won't be easy.",
+   "u": "https://finance.yahoo.com/markets/article/nvidia-wants-to-shake-up-its-board-replacing-jensen-huangs-inner-circle-wont-be-easy-230000375.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 01 Dec 2026 08:30:57 +0000"
+   "d": "Tue, 01 Dec 2026 23:00:00 +0000"
   },
   {
-   "t": "The S&P 500 Correction Is No Surprise to Me. Here's Why I'm Not Worried About What Happens Next.",
-   "u": "https://www.fool.com/investing/2026/12/01/the-s-and-p-500-correction-is-no-surprise-to-me-here-s-why-i-m-not-worried-about-what-happens-next/?.tsrc=rss",
+   "t": "Dow Jones Futures: Market Clears Key Level As Nvidia, Bloom Energy Lead AI Rebound; Warren Buffett Dies",
+   "u": "https://finance.yahoo.com/m/df13f027-81bb-32fa-b436-f6b13b69925c/dow-jones-futures%3A-market.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 01 Dec 2026 08:20:02 +0000"
+   "d": "Tue, 01 Dec 2026 23:50:28 +0000"
   },
   {
-   "t": "Europe outpaces the U.S. as AI-exposed markets bear the brunt",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/europe-outpaces-u-ai-exposed-080013493.html?.tsrc=rss",
+   "t": "The unfolding Jensen Huang scandal: a timeline",
+   "u": "https://finance.yahoo.com/technology/ai/articles/nvidia-ceo-jensen-huang-affair-170419585.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 01 Dec 2026 08:00:13 +0000"
+   "d": "Tue, 01 Dec 2026 23:45:58 +0000"
   },
   {
-   "t": "This Wall Street Bank Just Declared an End to the Stock Market Correction, and It Expects a New Record Before the End of the Year. Time To Buy?",
-   "u": "https://www.fool.com/investing/2026/12/01/this-wall-street-bank-just-declared-an-end-to-the-stock-market-correction-and-it-expects-a-new-record-before-the-end-of-the-year/?.tsrc=rss",
+   "t": "Morgan Stanley’s Mike Wilson: “The Next Leg of the Bull Market Is Beginning.” Broadcom, Not Nvidia, Leads It",
+   "u": "https://www.tikr.com/blog/morgan-stanleys-mike-wilson-the-next-leg-of-the-bull-market-is-beginning-broadcom-not-nvidia-leads-it?ref=yahoofinance&tlnk=yf-261201-32358888&.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 01 Dec 2026 07:50:02 +0000"
+   "d": "Tue, 01 Dec 2026 23:45:46 +0000"
   },
   {
-   "t": "AI Stocks Flash 3 Red Flags, Deutsche Bank Warns — ‘Dean Of Valuation’ Sees ‘Relief’ In S&P 500’s November Slide",
-   "u": "https://stocktwits.com/news-articles/markets/equity/ai-stocks-3-red-flags-deutsche-bank-dean-of-valuation-elief-sp500-november-slide/cNP624zR9oP?.tsrc=rss",
+   "t": "What to know about Jensen Huang’s ‘very carefully worded’ statement",
+   "u": "https://www.cnn.com/2026/12/01/business/video/huangs-statements-bid-vod-hrzn?cid=external-feeds_iluminar_yahoo&.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 01 Dec 2026 07:31:05 +0000"
+   "d": "Tue, 01 Dec 2026 23:00:20 +0000"
   },
   {
-   "t": "Huang to Answer Questions on Ties to Alleged Spy, Trump",
-   "u": "https://finance.yahoo.com/video/huang-answer-questions-ties-alleged-071429625.html?.tsrc=rss",
+   "t": "S&P 500, Nasdaq Gain On Support From Revival In AI Trade — AMD, NVDA, TSLA, CBRS In Focus",
+   "u": "https://stocktwits.com/news-articles/markets/equity/s-and-p-500-nasdaq-gain-on-support-from-revival-in-ai-trade-amd-nvda-tsla-cbrs-in-focus/cNP6pu2R9Y7?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 01 Dec 2026 07:14:29 +0000"
+   "d": "Tue, 01 Dec 2026 22:54:47 +0000"
   },
   {
-   "t": "Zacks.com featured highlights include Micron, NVIDIA and Microsoft",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/zacks-com-featured-highlights-micron-065600496.html?.tsrc=rss",
+   "t": "How Jensen Huang’s ties to Trump may have saved his job at Nvidia",
+   "u": "https://www.cnn.com/2026/12/01/business/video/president-hot-mic-bid-vod-hrzn?cid=external-feeds_iluminar_yahoo&.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 01 Dec 2026 06:56:00 +0000"
+   "d": "Tue, 01 Dec 2026 22:52:25 +0000"
   },
   {
-   "t": "Zacks Investment Ideas feature highlights: Nvidia",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/zacks-investment-ideas-feature-highlights-063700121.html?.tsrc=rss",
+   "t": "Nvidia VP Said to Have Affair With CEO Jensen Huang Is on Leave",
+   "u": "https://finance.yahoo.com/video/nvidia-vp-said-affair-ceo-225043738.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 01 Dec 2026 06:37:00 +0000"
+   "d": "Tue, 01 Dec 2026 22:50:43 +0000"
   },
   {
-   "t": "Prediction: These 2 Consumer Stocks Will Beat the S&P 500 in 2027. Here's Why I'd Buy Them Now.",
-   "u": "https://www.fool.com/investing/2026/12/01/prediction-these-2-consumer-stocks-will-beat-the-s-and-p-500-in-2027-here-s-why-i-d-buy-them-now/?.tsrc=rss",
+   "t": "Dec 9 Could Be A Huge Day For The Stock Market",
+   "u": "https://www.fool.com/investing/2026/12/01/dec-9-could-be-a-huge-day-for-the-stock-market/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 01 Dec 2026 06:20:02 +0000"
+   "d": "Tue, 01 Dec 2026 22:50:02 +0000"
   },
   {
-   "t": "Asian stocks rise as chip demand lifts Korea, Taiwan; China shares lag",
-   "u": "https://finance.yahoo.com/markets/world-indices/articles/asian-stocks-rise-chip-demand-035044793.html?.tsrc=rss",
+   "t": "Rocket Companies Set to Join S&P 500",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/rocket-companies-set-join-p-224700941.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 01 Dec 2026 03:50:44 +0000"
+   "d": "Tue, 01 Dec 2026 22:47:00 +0000"
   },
   {
-   "t": "Dow Jones Futures: Anthropic, Elon Musk-Led SpaceX, Tesla Rally; Nvidia's Jensen Huang Set To Testify",
-   "u": "https://finance.yahoo.com/m/931aa0a7-7c36-3fb3-8c5b-44795d9c2189/dow-jones-futures%3A-anthropic%2C.html?.tsrc=rss",
+   "t": "BC-Select Stock Indices",
+   "u": "https://finance.yahoo.com/markets/world-indices/articles/bc-select-stock-indices-223013476.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 01 Dec 2026 03:34:22 +0000"
+   "d": "Tue, 01 Dec 2026 22:30:13 +0000"
   },
   {
-   "t": "Bloom Energy Stock Has Dropped at Least 10% in 4 of the Last 5 Decembers. History Says What Came Next.",
-   "u": "https://www.fool.com/investing/2026/12/01/bloom-energy-stock-has-dropped-at-least-10-in-4-of-the-last-5-decembers-history-says-what-came-next/?.tsrc=rss",
+   "t": "Stock Market Today, Dec. 1: IREN Rallies as Investors Return to AI Infrastructure Names",
+   "u": "https://www.fool.com/coverage/stock-market-today/2026/12/01/stock-market-today-dec-1-iren-rallies-as-investors-return-to-ai-infrastructure-names/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 01 Dec 2026 08:34:02 +0000"
+   "d": "Tue, 01 Dec 2026 23:27:15 +0000"
   },
   {
-   "t": "Warren Buffett’s Successor, Greg Abel, Has 37% of Berkshire Hathaway’s $304 Billion Portfolio Invested in These 2 Artificial Intelligence (AI) Stocks",
-   "u": "https://www.fool.com/investing/2026/12/01/warren-buffett-s-successor-greg-abel-has-37-of-berkshire-hathaway-s-usd304-billion-portfolio-invested-in-these-2-artificial-intelligence-ai-stocks/?.tsrc=rss",
+   "t": "Warren Buffett Dies at 96. $10,000 in Berkshire in 1964 Grew to About $697 Million",
+   "u": "https://247wallst.com/investing/2026/12/01/warren-buffett-dies-at-96-10000-in-berkshire-in-1964-grew-to-about-697-million/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 01 Dec 2026 07:38:02 +0000"
+   "d": "Tue, 01 Dec 2026 23:19:08 +0000"
   },
   {
-   "t": "NLST Stock Rises Overnight: Netlist’s Nasdaq Return Sparks Bullish Turn Among Retail Traders — ‘They Made The Nearly Impossible, Possible’",
-   "u": "https://stocktwits.com/news-articles/markets/equity/nlst-stock-netlist-nasdaq-return-sparks-bullish-turn-among-retail-traders/cNP62XLR9od?.tsrc=rss",
+   "t": "3 AI Stocks Trading At Least 41% Below Fair Value",
+   "u": "https://finance.yahoo.com/technology/ai/articles/3-ai-stocks-trading-least-231647149.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 01 Dec 2026 07:37:54 +0000"
+   "d": "Tue, 01 Dec 2026 23:16:47 +0000"
   },
   {
-   "t": "Here's What Would Make Me Sour on IBM Stock",
-   "u": "https://www.fool.com/investing/2026/11/30/here-s-what-would-make-me-sour-on-ibm-stock/?.tsrc=rss",
+   "t": "Why Marvell Stock Is Falling After a Record Quarter, and Is the Stock a Buy?",
+   "u": "https://www.fool.com/investing/2026/12/01/why-marvell-stock-is-falling-after-a-record-quarter-and-is-the-stock-a-buy/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 01 Dec 2026 05:08:01 +0000"
+   "d": "Tue, 01 Dec 2026 23:08:58 +0000"
   }
  ],
- "run": "2026-12-01T08:50Z",
+ "run": "2026-12-02T00:20Z",
  "errors": [
   "sec tickers: HTTP Error 403: Forbidden (https://www.sec.gov/files/company_tickers.json)",
   "sec AMAT: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0000006951.json)",
