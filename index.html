@@ -227,6 +227,8 @@ button.pri{background:linear-gradient(90deg,#60a5fa,#a855f7);border:none;color:#
       <button id="closeSettings">סגור</button>
     </div>
     <p class="hint">הנתונים שהאפליקציה אוספת וההערות שלך נשמרים בדפדפן הזה בלבד. כדאי לגבות מדי פעם.</p>
+    <h3>🧠 הזיכרון של האפליקציה</h3>
+    <div id="memBox" class="kv"></div>
     <h3>🔒 נעילה בקוד</h3>
     <p class="hint" id="lockState"></p>
     <div class="row"><button id="lockSet" type="button">הפעלת נעילה בקוד</button><button id="lockOff" type="button" class="hidden">ביטול הנעילה</button><button id="lockNow" type="button" class="hidden">נעל עכשיו</button></div>
@@ -598,7 +600,11 @@ async function initCache(){
   idb=await idbOpen(); if(!idb) return;
   for(const k of CACHE_KEYS){ const v=await idbGet(k); if(v && Object.keys(v).length) S[k]=Object.assign({},S[k],v); }
   save(...CACHE_KEYS);
+  askPersist();
 }
+/* Ask the browser not to clear this app's storage when the phone is short on space. */
+let PERSIST=null;
+function askPersist(){ try{ if(!(navigator.storage&&navigator.storage.persist)) return; navigator.storage.persisted().then(p=>p||navigator.storage.persist()).then(v=>{ PERSIST=!!v; }).catch(()=>{}); }catch(e){} }
 function save(...keys){ keys.forEach(k=>dirty.add(k)); clearTimeout(saveTimer); saveTimer=setTimeout(()=>{
   const core={}; Object.keys(S).forEach(k=>{ if(!CACHE_KEYS.includes(k)) core[k]=S[k]; });
   try{ localStorage.setItem(LS_KEY, JSON.stringify(core)); }catch(e){ setStatus('לא הצלחתי לשמור את ההגדרות והסימונים בדפדפן'); }
@@ -649,8 +655,10 @@ async function loadHistory(sym){
   if(h && h.v===2 && h.date===today() && h.values && h.values.length) return;
   if(histFail[sym]===today()) throw new Error('נכשל היום');
   let j; try{ j = await enqueue('/time_series?symbol='+encodeURIComponent(sym)+'&interval=1day&outputsize='+(sym.includes('/')?1500:1000), 1); }catch(e){ histFail[sym]=today(); throw e; }
-  const vals=(j.values||[]).map(v=>[v.datetime.slice(0,10), parseFloat(v.close), parseFloat(v.high), parseFloat(v.low)]).reverse();
-  S.hist[sym]={v:2, date:today(), values:vals}; save('hist');
+  const vals=(j.values||[]).map(v=>[v.datetime.slice(0,10), parseFloat(v.close), parseFloat(v.high), parseFloat(v.low)]).filter(v=>v[0]&&v[1]>0).reverse();
+  // memory: days older than the new download are kept, so the daily history grows over the years instead of being replaced
+  const old=(h&&h.v===2&&Array.isArray(h.values))?h.values:[], first=vals.length?vals[0][0]:'9';
+  S.hist[sym]={v:2, date:today(), values:old.filter(x=>Array.isArray(x)&&x[0]<first).concat(vals)}; save('hist');
 }
 async function loadIntra(sym){
   const f=S.intra[sym];
@@ -1920,7 +1928,7 @@ function gannWatchUpdate(half){
     const key=g.kind+'|'+(g.line?g.line.b.d+'|'+g.line.m:Number(g.lvl).toPrecision(4));
     const a=W[sym]=Array.isArray(W[sym])?W[sym]:[]; let w=a.find(x=>x&&x.key===key);
     if(!w){ a.push({key,k:g.kind,lvl:g.lvl,line:g.line||null,sup:!!g.sup,tolR:g.tolR||0.02,d:td,last:td}); changed=true; }
-    else if(w.last!==td||w.broke){ if(w.broke){ w.broke=null; w.d=td; } w.last=td; changed=true; }
+    else if(w.last!==td||w.broke){ if(w.broke||(w.logged&&w.last<addDays(td,-3))){ w.broke=null; w.logged=0; w.d=td; } w.last=td; changed=true; } // a new touch after an outcome = a new case
   }));
   const keep=addDays(td,-60);
   Object.keys(W).forEach(sym=>{ if(!Array.isArray(W[sym])){ delete W[sym]; changed=true; return; } const v=seriesFor(sym)||[];
@@ -1932,10 +1940,17 @@ function gannWatchUpdate(half){
           const tol=L*(w.tolR||0.02), out=w.sup?x[1]<L-tol:x[1]>L+tol;
           if(out){ if(!run) first=x; run++; } else run=0;
           if(run>=3){ w.broke={d:first[0],p:x[1],L}; changed=true; break; } } }
+      if(!w.logged){ const res=w.broke?'broke':gannHeld(w,v); if(res){ gannLogAdd({sym,k:w.k,lvl:+Number(w.lvl).toPrecision(6),sup:w.sup,d:w.d,res,rd:res==='broke'?w.broke.d:res}); w.logged=1; changed=true; } }
       return true; });
     if(!W[sym].length){ delete W[sym]; changed=true; } });
   if(changed) save();
 }
+/* Permanent memory of every touch of a Gann level and how it ended (held / broke) – never pruned except a very large cap.
+   Later this lets the app say how often each kind of level really worked for each stock. */
+function gannHeld(w,v){ let run=0, first=null; for(const x of v){ if(x[0]<=w.last) continue; const L=wLevel(w,x[0]); if(!(L>0)){ run=0; continue; }
+  const tol=L*(w.tolR||0.02), ok=w.sup?x[1]>L+tol:x[1]<L-tol; if(ok){ if(!run) first=x[0]; run++; } else run=0; if(run>=3) return first; } return null; }
+function gannLogAdd(e){ const a=S.gannLog=Array.isArray(S.gannLog)?S.gannLog:[]; if(a.some(x=>x&&x.sym===e.sym&&x.k===e.k&&x.lvl===e.lvl&&x.d===e.d)) return;
+  if(e.res!=='broke'){ e.rd=e.res; e.res='held'; } a.push(e); if(a.length>5000) a.splice(0,a.length-5000); }
 function brokenHtml(){
   const W=S.gannWatch||{}, from=addDays(today(),-30), rows=[];
   Object.entries(W).forEach(([sym,a])=>{ const idx=S.symbols.findIndex(z=>z.sym===sym); if(idx<0||!Array.isArray(a)) return;
@@ -2387,9 +2402,34 @@ function symRow(name,sym){ const r=document.createElement('div'); r.className='s
   r.innerHTML=`<input value="${esc(name)}" data-f="name" placeholder="שם"><input value="${esc(sym)}" data-f="sym" placeholder="למשל AAPL" style="direction:ltr"><button class="del" type="button" title="הסרה">✕</button>`;
   r.querySelector('.del').onclick=()=>{ if(r.dataset.c){ r.remove(); } else { r.dataset.c=1; r.querySelector('.del').textContent='?'; } };
   return r; }
+/* What the app remembers, shown in Settings */
+function memReport(){
+  const box=$('memBox'); if(!box) return;
+  const yrs=d=>{ const n=(Date.now()-new Date(d+'T12:00:00').getTime())/(365.25*864e5); return n>=1?`בערך ${Math.round(n)} ${Math.round(n)===1?'שנה':'שנים'}`:`בערך ${Math.max(1,Math.round(n*12))} חודשים`; };
+  const syms=S.symbols.map(x=>x.sym);
+  const hs=syms.map(s=>S.hist[s]&&S.hist[s].values||[]).filter(v=>v.length), dMin=hs.map(v=>v[0][0]).sort()[0], dDays=hs.reduce((a,v)=>a+v.length,0);
+  const fs=syms.map(s=>S.full[s]&&S.full[s].values||[]).filter(v=>v.length), fMin=fs.map(v=>v[0][0]).sort()[0];
+  const nNotes=Object.values(S.notes||{}).reduce((a,v)=>a+(Array.isArray(v)?v.length:0),0);
+  const lg=Array.isArray(S.gannLog)?S.gannLog:[], held=lg.filter(x=>x.res==='held').length, broke=lg.length-held;
+  const open=Object.values(S.gannWatch||{}).reduce((a,v)=>a+(Array.isArray(v)?v.filter(w=>w&&!w.logged).length:0),0);
+  const nH=((NEWS&&NEWS.history)||[]).length, nI=((NEWS&&NEWS.insights)||[]).length;
+  const r=(k,v,sub)=>`<div class="r"><span>${k}${sub?`<div class="sub hint">${sub}</div>`:''}</span><b>${v}</b></div>`;
+  let h=r('נכסים במעקב',syms.length);
+  h+=r('היסטוריה יומית',hs.length?`${hs.length} נכסים · מ־${fd(dMin)}`:'עוד לא נטענה',hs.length?`${dDays.toLocaleString('en-US')} ימי מסחר שמורים (${yrs(dMin)}). מעכשיו ימים חדשים מצטרפים, וימים ישנים לא נמחקים.`:'');
+  h+=r('היסטוריה ארוכה (שבועית)',fs.length?`${fs.length} נכסים · מ־${fMin.slice(0,4)}`:'עוד לא נטענה',fs.length?'האס אנד פי והזהב – עוד מהמאה ה־19. מתרעננת פעם בשבוע.':'');
+  h+=r('הסימונים שלך',nNotes);
+  h+=r('נגיעות ברמות של גאן',`${lg.length} נרשמו`,lg.length?`${held} החזיקו, ${broke} נשברו. ${open} עוד במעקב. הרישום נשמר לתמיד, כדי שבהמשך נדע כמה כל רמה באמת עובדת.`:`${open} במעקב עכשיו. בכל פעם שמניה נוגעת ברמה – נרשם אם היא החזיקה או נשברה.`);
+  h+=r('היסטוריה וחדשות (בשרת)',NEWS?`${nH} אירועים · ${nI} תובנות`:'—','נשמרים בשרת של האפליקציה ולא נמחקים – גם אם הטלפון יתחלף.');
+  h+=r('שמירה קבועה בטלפון',PERSIST===true?'✅ מאושרת':PERSIST===false?'⚠️ לא אושרה':'בודק…',PERSIST===true?'הדפדפן התחייב לא למחוק את הנתונים גם כשחסר מקום.':PERSIST===false?'הדפדפן עלול למחוק נתונים כשחסר מקום בטלפון. לכן חשוב לגבות.':'');
+  h+=r('גיבוי אחרון',S.lastBackup?fd(S.lastBackup):'עוד לא',S.lastBackup&&S.lastBackup>=addDays(today(),-30)?'':'כדאי ללחוץ על "גיבוי לקובץ" פעם בחודש, ולשמור את הקובץ בענן או במייל.');
+  box.innerHTML=h+'<div class="r"><span class="hint" id="memSize"></span></div>';
+  try{ navigator.storage.estimate().then(e=>{ const el=$('memSize'); if(el&&e&&e.usage) el.textContent=`נפח בשימוש: ${(e.usage/1048576).toFixed(1)} מגה-בייט${e.quota?` מתוך ${Math.round(e.quota/1048576).toLocaleString('en-US')} שמותרים`:''}.`; }).catch(()=>{}); }catch(e){}
+  if(PERSIST===null) setTimeout(()=>{ if(PERSIST!==null&&!$('settings').classList.contains('hidden')) memReport(); },1500);
+}
 function showSettings(){
   history.pushState({layer:'settings'},''); $('settings').classList.remove('hidden'); window.scrollTo(0,0);
   $('keyEdit').value=S.apiKey; $('keyEdit').type='password'; $('keyShow').textContent='הצג';
+  try{ memReport(); }catch(e){}
   $('intervalSel').value=String(S.interval); if($('intervalSel').value!==String(S.interval)) $('intervalSel').value='15';
   { const n=S.symbols.length, runs=Math.max(0,Math.floor((800-n)/n)), hrs=m=>Math.round(runs*m/60);
     $('quotaHint').textContent='בחשבון החינמי יש מגבלה של שמונה מאות בקשות ביום ושמונה בדקה. כל רענון עולה בקשה אחת לכל נכס, ויש לך '+n+' נכסים – כלומר בערך '+runs+' רענונים ביום. רענון כל רבע שעה מספיק לבערך '+hrs(15)+' שעות, וכל חצי שעה לבערך '+hrs(30)+' שעות. האפליקציה עוצרת את הרענון כשהיא סגורה או מוסתרת, כדי לחסוך.'; }
@@ -2415,7 +2455,7 @@ $('saveSettings').onclick=async()=>{
   S.apiKey=key; S.interval=parseInt($('intervalSel').value)||15; S.symbols=list;
   save(); history.back(); if(cur && !list.some(x=>x.sym===cur)){ cur=null; setTimeout(()=>applyState(null),50); } startTimer(); renderGrid(); loadAllHistory(); refreshQuotes();
 };
-$('exportBtn').onclick=()=>{ const b=new Blob([JSON.stringify({...S,apiKey:''})],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='stock-tracker-backup-'+today()+'.json'; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },2000); setStatus('קובץ הגיבוי נשמר בתיקיית ההורדות'); };
+$('exportBtn').onclick=()=>{ S.lastBackup=today(); save(); try{ memReport(); }catch(e){} const b=new Blob([JSON.stringify({...S,apiKey:''})],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='stock-tracker-backup-'+today()+'.json'; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },2000); setStatus('קובץ הגיבוי נשמר בתיקיית ההורדות'); };
 $('importBtnFake').onclick=()=>$('importFile').click();
 $('importFile').onchange=async e=>{ const f=e.target.files[0]; e.target.value=''; if(!f) return;
   try{ const d=noTags(JSON.parse(await f.text())); if(!d||typeof d!=='object'||!Array.isArray(d.symbols)) throw new Error('bad');
@@ -2424,7 +2464,10 @@ $('importFile').onchange=async e=>{ const f=e.target.files[0]; e.target.value=''
     Object.values(d.notes||{}).forEach(a=>Array.isArray(a)&&a.forEach(n=>{ if(n&&!COLORS.includes(n.color)) n.color=COLORS[0]; }));
     const k=S.apiKey, myNotes=S.notes||{};
     const notes={}; new Set([...Object.keys(myNotes),...Object.keys(d.notes||{})]).forEach(sym=>{ const m=new Map(); [...(d.notes||{})[sym]||[],...(myNotes[sym]||[])].forEach(n=>m.set(n.id,n)); notes[sym]=[...m.values()]; });
-    S={...S,...d,notes}; S.apiKey=k||d.apiKey||''; CACHE_KEYS.forEach(c=>S[c]=S[c]||{});
+    const hist={...(S.hist||{})}; Object.entries((d.hist&&typeof d.hist==='object')?d.hist:{}).forEach(([sym,bh])=>{ if(!bh||!Array.isArray(bh.values)) return; const mine=hist[sym];
+      if(!mine||!Array.isArray(mine.values)){ hist[sym]=bh; return; } const m=new Map(); bh.values.forEach(x=>{ if(Array.isArray(x)&&x[1]>0) m.set(x[0],x); }); mine.values.forEach(x=>m.set(x[0],x)); hist[sym]={...mine,values:[...m.values()].sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0)}; });
+    const glog=(Array.isArray(S.gannLog)?S.gannLog:[]).slice(); (Array.isArray(d.gannLog)?d.gannLog:[]).forEach(e=>{ if(e&&!glog.some(x=>x.sym===e.sym&&x.k===e.k&&x.lvl===e.lvl&&x.d===e.d)) glog.push(e); });
+    S={...S,...d,notes,hist,gannLog:glog,gannWatch:{...(d.gannWatch||{}),...(S.gannWatch||{})}}; S.apiKey=k||d.apiKey||''; CACHE_KEYS.forEach(c=>S[c]=S[c]||{});
     save(...CACHE_KEYS); renderGrid(); setStatus('השחזור הצליח. הסימונים מהגיבוי חוברו לסימונים הקיימים.'); history.back();
   }catch(err){ setStatus('הקובץ הזה לא נראה כמו גיבוי של האפליקציה'); } };
 
