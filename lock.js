@@ -1,4 +1,4 @@
-/* Lock screen (נעילה בקוד) – optional, set in Settings.
+/* Lock screen (נעילה בקוד, ואפשר גם טביעת אצבע / זיהוי פנים) – optional, set in Settings.
    The code itself is never stored: only a salted PBKDF2 hash (150,000 rounds) stays in this browser.
    After many wrong tries the screen waits longer and longer.
    "Forgot the code" removes the lock AND wipes the twelvedata key from this device,
@@ -17,7 +17,54 @@ function derive(pin,salt,iter){
 }
 function same(a,b){ if(a.length!==b.length) return false; var r=0; for(var i=0;i<a.length;i++) r|=a.charCodeAt(i)^b.charCodeAt(i); return r===0; }
 function check(pin){ var L=get(); if(!L) return Promise.resolve(true); return derive(pin,unb64(L.salt),L.iter||ITER).then(function(h){ return same(h,L.hash); }); }
-function setPin(pin){ var salt=crypto.getRandomValues(new Uint8Array(16)); return derive(pin,salt,ITER).then(function(h){ return put({v:1,salt:b64(salt),iter:ITER,hash:h,fails:0,until:0}); }); }
+function setPin(pin){ var old=get(); var salt=crypto.getRandomValues(new Uint8Array(16)); return derive(pin,salt,ITER).then(function(h){ var L={v:1,salt:b64(salt),iter:ITER,hash:h,fails:0,until:0}; if(old&&old.bio) L.bio=old.bio; return put(L); }); }
+
+/* ---- fingerprint / Face ID (WebAuthn, the phone's own biometric unlock) ----
+   The phone keeps a private key that it uses only after your finger/face is checked.
+   Here we keep just its public key, and check the phone's signature on a fresh random challenge. */
+var bioOk=false;
+try{ if(ok&&window.PublicKeyCredential&&PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable) PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().then(function(v){ bioOk=!!v; refreshSettings(); if(mode==='unlock') show('unlock'); }).catch(function(){}); }catch(e){}
+function hasBio(){ var L=get(); return !!(bioOk&&L&&L.bio&&L.bio.id); }
+function sha256(buf){ return crypto.subtle.digest('SHA-256',buf); }
+function cat(a,b){ var o=new Uint8Array(a.byteLength+b.byteLength); o.set(new Uint8Array(a),0); o.set(new Uint8Array(b),a.byteLength); return o; }
+function derToRaw(der){ // ECDSA signature: DER -> r||s (64 bytes)
+  var d=new Uint8Array(der), i=2; if(d[1]&0x80) i=2+(d[1]&0x7f);
+  function part(){ if(d[i++]!==2) throw new Error('der'); var n=d[i++], v=d.slice(i,i+n); i+=n; while(v.length>32&&v[0]===0) v=v.slice(1); var o=new Uint8Array(32); o.set(v,32-v.length); return o; }
+  var r=part(), s=part(), out=new Uint8Array(64); out.set(r,0); out.set(s,32); return out;
+}
+function bioAdd(){
+  var L=get(); if(!L||!bioOk) return Promise.reject(new Error('no'));
+  return navigator.credentials.create({publicKey:{
+    challenge:crypto.getRandomValues(new Uint8Array(32)),
+    rp:{name:'מעקב המניות שלי'},
+    user:{id:crypto.getRandomValues(new Uint8Array(16)),name:'owner',displayName:'מעקב המניות שלי'},
+    pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],
+    authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'discouraged'},
+    timeout:60000, attestation:'none'}}).then(function(c){
+    if(!c) throw new Error('no');
+    var r=c.response, pk=null, alg=-7;
+    try{ if(r.getPublicKey){ var k=r.getPublicKey(); if(k) pk=b64(k); } if(r.getPublicKeyAlgorithm) alg=r.getPublicKeyAlgorithm(); }catch(e){}
+    var L2=get(); if(!L2) throw new Error('no'); L2.bio={id:b64(c.rawId),pk:pk,alg:alg}; if(!put(L2)) throw new Error('save'); return true;
+  });
+}
+function bioCheck(){
+  var L=get(); if(!L||!L.bio) return Promise.resolve(false);
+  var ch=crypto.getRandomValues(new Uint8Array(32));
+  return navigator.credentials.get({publicKey:{challenge:ch,allowCredentials:[{type:'public-key',id:unb64(L.bio.id)}],userVerification:'required',timeout:60000}}).then(function(a){
+    if(!a||b64(a.rawId)!==L.bio.id) return false;
+    var r=a.response, cd=JSON.parse(new TextDecoder().decode(r.clientDataJSON));
+    var want=b64(ch).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+    if(cd.type!=='webauthn.get'||cd.challenge!==want||cd.origin!==location.origin) return false;
+    var ad=new Uint8Array(r.authenticatorData); if(ad.length<37||!(ad[32]&0x04)) return false; // 0x04 = the phone checked the finger/face
+    if(!L.bio.pk) return true;
+    return sha256(r.clientDataJSON).then(function(h){
+      var data=cat(r.authenticatorData,h), ec=L.bio.alg!==-257;
+      return crypto.subtle.importKey('spki',unb64(L.bio.pk),ec?{name:'ECDSA',namedCurve:'P-256'}:{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['verify']).then(function(key){
+        return crypto.subtle.verify(ec?{name:'ECDSA',hash:'SHA-256'}:{name:'RSASSA-PKCS1-v1_5'},key,ec?derToRaw(r.signature):r.signature,data);
+      });
+    });
+  });
+}
 
 /* ---- the screen ---- */
 var scr=document.createElement('div'); scr.id='lockScr'; scr.className='lockscr hidden'; scr.setAttribute('dir','rtl');
@@ -25,6 +72,7 @@ scr.innerHTML='<div class="lockbox" role="dialog" aria-modal="true" aria-labelle
   '<div class="lockico">🔒</div><h2 id="lockTtl" style="margin:0">האפליקציה נעולה</h2>'+
   '<p id="lockMsg" class="hint" style="margin:0"></p>'+
   '<input id="lockIn" type="password" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="20">'+
+  '<button id="lockBioGo" class="pri hidden" type="button">👆 כניסה בטביעת אצבע / זיהוי פנים</button>'+
   '<button id="lockGo" class="pri" type="button">כניסה</button>'+
   '<div id="lockErr" class="err"></div>'+
   '<button id="lockCancel" type="button" class="hidden">ביטול</button>'+
@@ -44,6 +92,8 @@ function show(m,opts){
   q('lockGo').textContent=m==='unlock'?'כניסה':m==='forgot'?'כן, בטל את הנעילה ומחק את המפתח':m==='set2'?'שמור':'המשך';
   q('lockCancel').classList.toggle('hidden',m==='unlock');
   q('lockForgot').classList.toggle('hidden',!(m==='unlock'||m==='verify'));
+  var bio=m==='unlock'&&hasBio(); q('lockBioGo').classList.toggle('hidden',!bio);
+  if(bio){ q('lockMsg').textContent='היכנס בטביעת אצבע (או זיהוי פנים), או הקלד את הקוד.'; if(!(opts&&opts.noAuto)) setTimeout(function(){ if(mode==='unlock') bioGo(true); },300); }
   scr.classList.remove('hidden'); document.documentElement.classList.add('locked'); inert(true);
   if(m!=='forgot') setTimeout(function(){ try{ q('lockIn').focus(); }catch(e){} },50);
 }
@@ -79,6 +129,15 @@ function go(){
     var next=after; if(mode==='unlock') hide(); else if(next) next(); else hide();
   }).catch(function(){ busy=false; q('lockGo').disabled=false; err.textContent='משהו השתבש בבדיקה. נסה שוב.'; });
 }
+var bioBusy=false;
+function bioGo(auto){
+  if(bioBusy||mode!=='unlock') return; bioBusy=true; if(!auto) q('lockErr').textContent='';
+  bioCheck().then(function(good){ bioBusy=false;
+    if(good&&mode==='unlock'){ var L=get(); if(L){ L.fails=0; L.until=0; put(L); } hide(); }
+    else if(!auto) q('lockErr').textContent='טביעת האצבע לא אושרה. נסה שוב, או הקלד את הקוד.';
+  }).catch(function(){ bioBusy=false; if(!auto) q('lockErr').textContent='טביעת האצבע בוטלה או לא עבדה. נסה שוב, או הקלד את הקוד.'; });
+}
+q('lockBioGo').addEventListener('click',function(){ bioGo(false); });
 q('lockGo').addEventListener('click',go);
 q('lockIn').addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); go(); } });
 q('lockCancel').addEventListener('click',function(){ if(mode==='forgot'&&forgotFrom==='unlock'&&get()){ show('unlock'); return; } hide(); });
@@ -97,17 +156,26 @@ function note(t){ var s=q('lockState'); if(s){ s.textContent=t; s.dataset.note='
 function refreshSettings(){
   var st=q('lockState'); if(!st) return; var on=!!get();
   if(!ok){ st.textContent='הדפדפן הזה לא תומך בנעילה.'; ['lockSet','lockOff','lockNow'].forEach(function(id){ var b=q(id); if(b) b.classList.add('hidden'); }); return; }
-  if(!st.dataset.note) st.textContent=on?'הנעילה פעילה: האפליקציה מבקשת קוד בכל פתיחה, ואחרי דקה ברקע.':'הנעילה כבויה. אם תפעיל אותה, האפליקציה תבקש קוד בכל פתיחה בטלפון הזה.';
-  st.dataset.note='';
+  var keepNote=!!st.dataset.note; st.dataset.note='';
+  if(!keepNote) st.textContent=(on?'הנעילה פעילה: האפליקציה מבקשת קוד בכל פתיחה, ואחרי דקה ברקע.':'הנעילה כבויה. אם תפעיל אותה, האפליקציה תבקש קוד בכל פתיחה בטלפון הזה.')+(on&&hasBio()?' אפשר להיכנס גם בטביעת אצבע.':'');
   q('lockSet').textContent=on?'שינוי הקוד':'הפעלת נעילה בקוד';
   q('lockOff').classList.toggle('hidden',!on); q('lockNow').classList.toggle('hidden',!on);
+  var bb=q('lockBio'); if(bb){ var L=get(); bb.classList.toggle('hidden',!(on&&bioOk)); bb.textContent=L&&L.bio?'הסרת טביעת האצבע':'👆 הוספת טביעת אצבע / זיהוי פנים'; }
 }
 function bind(){
   if(mode) inert(true); // the rest of the page exists only now
   if(!q('lockSet')) return;
   q('lockSet').addEventListener('click',function(){ if(get()) show('verify',{after:function(){ show('set1'); }}); else show('set1'); });
   q('lockOff').addEventListener('click',function(){ show('verify',{after:function(){ put(null); hide(); note('הנעילה בוטלה.'); }}); });
-  q('lockNow').addEventListener('click',function(){ if(get()) show('unlock'); });
+  q('lockNow').addEventListener('click',function(){ if(get()) show('unlock',{noAuto:true}); });
+  var bb=document.createElement('button'); bb.id='lockBio'; bb.type='button'; bb.className='hidden'; q('lockSet').parentNode.insertBefore(bb,q('lockSet').nextSibling);
+  bb.addEventListener('click',function(){
+    var L=get(); if(!L) return;
+    if(L.bio){ delete L.bio; put(L); refreshSettings(); note('טביעת האצבע הוסרה. הכניסה תהיה רק בקוד.'); return; }
+    bb.disabled=true;
+    bioAdd().then(function(){ bb.disabled=false; note('טביעת האצבע נוספה. מעכשיו אפשר להיכנס בה, והקוד נשאר כגיבוי.'); refreshSettings(); })
+      .catch(function(){ bb.disabled=false; note('לא הצלחתי להוסיף טביעת אצבע (אולי בוטל). אפשר לנסות שוב.'); refreshSettings(); });
+  });
   refreshSettings();
 }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',bind); else bind();
