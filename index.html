@@ -68,6 +68,23 @@ a{color:var(--acc)}
 .lockico{font-size:40px}
 .lklink{background:none;border:0;color:var(--mut);text-decoration:underline;font-size:13px}
 html.locked,html.locked body{overflow:hidden}
+.hold{position:fixed;inset:0;z-index:30}
+.holdbg{position:absolute;inset:0;background:#000a}
+.holdpanel{position:absolute;top:0;bottom:0;right:0;width:min(440px,94vw);background:var(--card);border-left:1px solid var(--line);padding:16px;overflow-y:auto;transform:translateX(100%);transition:transform .25s ease;box-shadow:-8px 0 30px #0008}
+.hold.open .holdpanel{transform:none}
+.holdsum{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:14px}
+.holdsum .big{font-size:22px;font-weight:700;direction:ltr;unicode-bidi:isolate}
+.holdgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.htile{background:var(--card2);border:1px solid var(--line);border-top:3px solid var(--c,#60a5fa);border-radius:10px;padding:9px;cursor:pointer;font-size:12.5px;min-width:0}
+.htile .hn{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.htile .hv{font-size:17px;font-weight:700;margin:3px 0}
+.htile .hr{display:flex;justify-content:space-between;gap:4px;color:var(--mut)}
+.htile .hr b{color:var(--txt);font-weight:600}
+.htile .hr b.up,.holdsum b.up{color:var(--up)}.htile .hr b.down,.holdsum b.down{color:var(--down)}
+.ltr{direction:ltr;unicode-bidi:isolate}
+.holdedit{background:var(--card2);border:1px solid var(--acc);border-radius:10px;padding:12px;margin-top:10px}
+.holdedit label{display:block;margin:6px 0;font-size:14px}
+.holdedit input{width:100%;direction:ltr;margin-top:3px}
 .modal{position:fixed;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;z-index:20}
 .modal .box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;width:min(440px,92vw)}
 .colors span{display:inline-block;width:22px;height:22px;border-radius:50%;margin-left:6px;cursor:pointer;border:2px solid transparent}
@@ -185,6 +202,7 @@ button.pri{background:linear-gradient(90deg,#60a5fa,#a855f7);border:none;color:#
   <h1>מעקב המניות שלי</h1>
   <div class="status" id="status">טוען…</div>
   <div class="row">
+    <button id="holdBtn">💼 המניות שלי</button>
     <button id="alertBtn">⏰ נקודות גאן <span class="cnt hidden" id="alertCnt"></span></button>
     <button id="gannBtn">📐 גאן</button>
     <button id="dowBtn">📊 דאו</button>
@@ -475,6 +493,25 @@ button.pri{background:linear-gradient(90deg,#60a5fa,#a855f7);border:none;color:#
   </section>
 </main>
 
+<div id="hold" class="hold hidden">
+  <div class="holdbg" id="holdBg"></div>
+  <aside class="holdpanel" role="dialog" aria-label="המניות שלי">
+    <div class="row" style="justify-content:space-between"><h3 style="margin:0">💼 המניות שלי</h3><button id="holdClose">סגירה</button></div>
+    <div id="holdSum" class="holdsum"></div>
+    <div id="holdEdit" class="holdedit hidden">
+      <b id="heTitle">הוספת מניה</b>
+      <label>סימן המניה (באנגלית)<input id="heSym" placeholder="למשל NVDA" autocapitalize="characters" autocomplete="off"></label>
+      <label>כמות מניות<input id="heQty" type="number" inputmode="decimal" step="any" min="0" placeholder="למשל 0.146"></label>
+      <label>או: השווי עכשיו בדולרים <span class="hint">(אם אין לך את הכמות – נחשב אותה לפי המחיר)</span><input id="heVal" type="number" inputmode="decimal" step="any" min="0"></label>
+      <label>מחיר קנייה ממוצע למניה, בדולרים<input id="heBuy" type="number" inputmode="decimal" step="any" min="0" placeholder="לא חובה"></label>
+      <div id="heErr" class="err"></div>
+      <div class="row" style="margin-top:6px"><button class="pri" id="heSave">שמור</button><button id="heCancel">ביטול</button><button id="heDel" class="hidden">מחק מהרשימה</button></div>
+    </div>
+    <div id="holdGrid" class="holdgrid"></div>
+    <div class="row" style="margin-top:10px"><button id="holdAdd">+ הוספת מניה</button></div>
+    <p class="hint">לחיצה על מניה – עריכת הכמות ומחיר הקנייה. הרשימה נשמרת רק בטלפון הזה (לא באינטרנט), ונכנסת לגיבוי לקובץ.</p>
+  </aside>
+</div>
 <div id="newsModal" class="modal hidden">
   <div class="box">
     <div class="row" style="justify-content:space-between"><h3 style="margin:0">📰 מה קרה בשווקים</h3><button id="newsClose">סגירה</button></div>
@@ -527,6 +564,7 @@ const PAL=['#3b82f6','#22c55e','#06b6d4','#84cc16','#eab308','#f97316','#8b5cf6'
 
 const INFO={
  'SPY':['התיק שלי','קרן שעוקבת אחרי חמש מאות החברות הגדולות בארצות הברית'],
+ 'VOO':['התיק שלי','קרן של ואנגארד שעוקבת אחרי האס אנד פי 500 (כמו SPY, בדמי ניהול נמוכים יותר)'],
  'GOOGL':['התיק שלי','חיפוש, יוטיוב, ענן ובינה מלאכותית'],
  'MSFT':['התיק שלי','תוכנה, ענן ושותפה גדולה בבינה מלאכותית'],
  'NVDA':['התיק שלי','מעבדים גרפיים, המוח של הבינה המלאכותית'],
@@ -577,7 +615,8 @@ function load(){
   try{ d = JSON.parse(localStorage.getItem(LS_KEY)); }catch(e){}
   d = d || {};
   d.apiKey = d.apiKey || '';
-  try{ if(localStorage.getItem('st_lock_wipe')){ d.apiKey=''; localStorage.removeItem('st_lock_wipe'); } }catch(e){} // "forgot the lock code" wipes the key
+  try{ if(localStorage.getItem('st_lock_wipe')){ d.apiKey=''; d.holdings=[]; localStorage.removeItem('st_lock_wipe'); } }catch(e){} // "forgot the lock code" wipes the key and the holdings
+  if(!Array.isArray(d.holdings)) d.holdings=[];
   d.interval = d.interval || 5;
   if(!d.addedInfra){ const have=new Set((d.symbols||DEFAULT_SYMS).map(x=>x.sym)); d.symbols=(d.symbols||DEFAULT_SYMS).concat(INFRA.filter(x=>!have.has(x[0])).map(x=>({sym:x[0],name:x[1]}))); if(d.interval<15) d.interval=15; d.addedInfra=true; }
   d.symbols = d.symbols || DEFAULT_SYMS;
@@ -2115,6 +2154,7 @@ $('alertBtn').onclick=()=>openView('alerts');
 $('backBtn').onclick=()=>history.back();
 /* phone back button: close the top layer instead of leaving the app */
 window.addEventListener('popstate',()=>{
+  if(!$('hold').classList.contains('hidden')){ closeHold(); return; }
   if(!$('newsModal').classList.contains('hidden')){ closeNewsModal(); if(newsThen){ const v=newsThen; newsThen=null; setTimeout(()=>openView(v),0); } return; }
   if(!$('noteModal').classList.contains('hidden')){ $('noteModal').classList.add('hidden'); return; }
   if(!$('askModal').classList.contains('hidden')){ $('askModal').classList.add('hidden'); return; }
@@ -2418,6 +2458,7 @@ function memReport(){
   h+=r('היסטוריה יומית',hs.length?`${hs.length} נכסים · מ־${fd(dMin)}`:'עוד לא נטענה',hs.length?`${dDays.toLocaleString('en-US')} ימי מסחר שמורים (${yrs(dMin)}). מעכשיו ימים חדשים מצטרפים, וימים ישנים לא נמחקים.`:'');
   h+=r('היסטוריה ארוכה (שבועית)',fs.length?`${fs.length} נכסים · מ־${fMin.slice(0,4)}`:'עוד לא נטענה',fs.length?'האס אנד פי והזהב – עוד מהמאה ה־19. מתרעננת פעם בשבוע.':'');
   h+=r('הסימונים שלך',nNotes);
+  h+=r('המניות שלי',(S.holdings||[]).length,'רק בטלפון הזה, ובגיבוי לקובץ.');
   h+=r('נגיעות ברמות של גאן',`${lg.length} נרשמו`,lg.length?`${held} החזיקו, ${broke} נשברו. ${open} עוד במעקב. הרישום נשמר לתמיד, כדי שבהמשך נדע כמה כל רמה באמת עובדת.`:`${open} במעקב עכשיו. בכל פעם שמניה נוגעת ברמה – נרשם אם היא החזיקה או נשברה.`);
   h+=r('היסטוריה וחדשות (בשרת)',NEWS?`${nH} אירועים · ${nI} תובנות`:'—','נשמרים בשרת של האפליקציה ולא נמחקים – גם אם הטלפון יתחלף.');
   h+=r('שמירה קבועה בטלפון',PERSIST===true?'✅ מאושרת':PERSIST===false?'⚠️ לא אושרה':'בודק…',PERSIST===true?'הדפדפן התחייב לא למחוק את הנתונים גם כשחסר מקום.':PERSIST===false?'הדפדפן עלול למחוק נתונים כשחסר מקום בטלפון. לכן חשוב לגבות.':'');
@@ -2664,12 +2705,85 @@ async function start(){ renderGrid(); startTimer(); loadNews(); const last=Math.
 
 if(S.halfMin) $('halfMin').value=S.halfMin; else $('halfMin').value='0.2';
 $('timeMin').value=S.timeMin||'0.15'; $('sonMin').value=S.sonMin||'0.15'; $('angMin').value=S.angMin||'0.15'; $('dowMin').value=S.dowMin||'0.08'; gannTab=S.gannTab||'half';
+/* ---------- 💼 My stocks drawer ---------- */
+const SYM_RE=/^[A-Z0-9.\/^:-]{1,15}$/;
+function holdPrice(sym){ const q=S.quotes[sym]; if(q&&q.price>0) return {p:q.price,pct:isNaN(q.pct)?null:q.pct,chg:isNaN(q.change)?null:q.change,live:true}; const v=seriesFor(sym); return v.length?{p:v[v.length-1][1],pct:null,chg:null,live:false}:null; }
+const usd=(n,d=2)=>n==null||isNaN(n)?'—':(n<0?'-':'')+'$'+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const sUsd=n=>n==null||isNaN(n)?'—':(n>=0?'+':'-')+'$'+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const qtyTxt=q=>Number(q).toLocaleString('en-US',{maximumFractionDigits:q<1?5:q<100?3:0});
+function ensureSym(sym,name){ if(!S.symbols.some(x=>x.sym===sym)){ S.symbols=S.symbols.concat([{sym,name:String(name||sym).slice(0,40)}]); return true; } return false; }
+function renderHold(){
+  const H=(S.holdings||[]).filter(h=>h&&SYM_RE.test(h.sym)&&h.qty>0);
+  let tot=0, day=0, dayBase=0, cost=0, costVal=0, noBuy=0, wait=0;
+  const rows=H.map(h=>{ const P=holdPrice(h.sym), val=P?P.p*h.qty:null; if(val!=null) tot+=val; else wait++;
+    if(P&&P.chg!=null){ day+=P.chg*h.qty; dayBase+=(P.p-P.chg)*h.qty; }
+    if(h.buy>0&&val!=null){ cost+=h.buy*h.qty; costVal+=val; } else if(!(h.buy>0)) noBuy++;
+    return {h,P,val}; }).sort((a,b)=>(b.val||0)-(a.val||0));
+  const dayPct=dayBase?day/dayBase*100:null, pl=costVal-cost;
+  $('holdSum').innerHTML=H.length?`<div>שווי כולל עכשיו</div><div class="big">${usd(tot)}</div>
+    <div>היום: <b class="ltr ${day>=0?'up':'down'}">${sUsd(day)}${dayPct!=null?' ('+pct(dayPct)+')':''}</b></div>
+    ${cost?`<div>רווח/הפסד מאז הקנייה: <b class="ltr ${pl>=0?'up':'down'}">${sUsd(pl)} (${pct(pl/cost*100)})</b>${noBuy?` <span class="hint">– רק על ${H.length-noBuy===1?'מניה אחת':(H.length-noBuy)+' מניות'} עם מחיר קנייה</span>`:''}</div>`:''}
+    ${noBuy?`<div class="hint">ל־${noBuy} ${noBuy===1?'מניה':'מניות'} חסר מחיר קנייה. לחץ על מניה כדי להוסיף אותו, ואז יופיע גם הרווח או ההפסד.</div>`:''}
+    ${wait?`<div class="hint">${wait} ממתינות למחיר.</div>`:''}`
+    :'<div class="hint">עוד אין כאן מניות. לחץ על "+ הוספת מניה".</div>';
+  $('holdGrid').innerHTML=rows.map(({h,P,val})=>{ const idx=S.symbols.findIndex(x=>x.sym===h.sym), s=S.symbols[idx]||{name:h.sym}, L=look(h.sym,idx<0?0:idx);
+    const pl=h.buy>0&&P?(P.p-h.buy)*h.qty:null, plp=h.buy>0&&P?(P.p/h.buy-1)*100:null;
+    return `<div class="htile" data-sym="${esc(h.sym)}" style="--c:${esc(L.c)}">
+      <div class="hn">${L.i} ${esc(s.name)}</div><div class="hint ltr" style="text-align:right">${esc(h.sym)}</div>
+      <div class="hv ltr" style="text-align:right">${val!=null?usd(val):'ממתין למחיר'}</div>
+      ${P&&P.pct!=null?`<div class="hr"><span>היום</span><b class="ltr ${P.pct>=0?'up':'down'}">${pct(P.pct)}</b></div>`:''}
+      <div class="hr"><span>כמות</span><b class="ltr">${qtyTxt(h.qty)}</b></div>
+      <div class="hr"><span>מחיר קנייה</span><b class="ltr">${h.buy>0?usd(h.buy):'—'}</b></div>
+      ${P?`<div class="hr"><span>מחיר עכשיו</span><b class="ltr">${usd(P.p)}</b></div>`:''}
+      ${pl!=null?`<div class="hr"><span>רווח/הפסד</span><b class="ltr ${pl>=0?'up':'down'}">${sUsd(pl)} (${pct(plp)})</b></div>`:''}</div>`; }).join('');
+  $('holdGrid').querySelectorAll('.htile').forEach(t=>t.onclick=()=>editHold(t.dataset.sym));
+}
+let heSym=null;
+function editHold(sym){ heSym=sym||null; const h=sym?(S.holdings||[]).find(x=>x.sym===sym):null;
+  $('heTitle').textContent=h?'עריכה: '+((S.symbols.find(x=>x.sym===sym)||{}).name||sym):'הוספת מניה';
+  $('heSym').value=h?h.sym:''; $('heSym').disabled=!!h; $('heQty').value=h?h.qty:''; $('heVal').value=''; $('heBuy').value=h&&h.buy>0?h.buy:''; $('heErr').textContent='';
+  $('heDel').classList.toggle('hidden',!h); $('holdEdit').classList.remove('hidden'); $('holdEdit').scrollIntoView({block:'nearest'}); }
+$('heCancel').onclick=()=>{ $('holdEdit').classList.add('hidden'); heSym=null; };
+$('heDel').onclick=()=>{ const b=$('heDel'); if(!b.dataset.c){ b.dataset.c=1; b.textContent='בטוח?'; return; } delete b.dataset.c; b.textContent='מחק מהרשימה';
+  S.holdings=(S.holdings||[]).filter(x=>x.sym!==heSym); save(); $('holdEdit').classList.add('hidden'); heSym=null; renderHold(); };
+$('heSave').onclick=()=>{
+  const sym=(heSym||$('heSym').value.trim().toUpperCase()); if(!SYM_RE.test(sym)){ $('heErr').textContent='סימן לא תקין. כותבים באנגלית, למשל NVDA.'; return; }
+  let qty=parseFloat($('heQty').value); const val=parseFloat($('heVal').value), buy=parseFloat($('heBuy').value);
+  if(!(qty>0)&&val>0){ const P=holdPrice(sym); if(!P){ $('heErr').textContent='אין עדיין מחיר למניה הזו, אז אי אפשר לחשב כמות מהשווי. כתוב את הכמות.'; return; } qty=+(val/P.p).toFixed(6); }
+  if(!(qty>0)){ $('heErr').textContent='צריך כמות (או שווי בדולרים).'; return; }
+  const added=ensureSym(sym);
+  const list=(S.holdings||[]).filter(x=>x.sym!==sym); list.push({sym,qty,buy:buy>0?buy:null}); S.holdings=list; save();
+  $('holdEdit').classList.add('hidden'); heSym=null; renderHold();
+  if(added){ renderGrid(); try{ refreshQuotes(); loadAllHistory(); }catch(e){} } };
+function openHold(){ renderHold(); $('hold').classList.remove('hidden'); requestAnimationFrame(()=>$('hold').classList.add('open')); history.pushState({...(history.state||{}),hold:1},''); }
+function closeHold(){ $('hold').classList.remove('open'); $('holdEdit').classList.add('hidden'); setTimeout(()=>$('hold').classList.add('hidden'),250); }
+$('holdBtn').onclick=openHold;
+$('holdClose').onclick=()=>history.back();
+$('holdBg').onclick=()=>history.back();
+$('holdAdd').onclick=()=>editHold(null);
+/* A private link (#h=...) can fill the list in one tap. It is read only on this phone, and asks before changing anything. */
+function holdLink(){
+  const m=/^#h=([A-Za-z0-9_-]{4,20000})$/.exec(location.hash||''); if(!m) return;
+  history.replaceState(history.state,'',location.pathname+location.search);
+  let d; try{ const b=atob(m[1].replace(/-/g,'+').replace(/_/g,'/')); d=noTags(JSON.parse(new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0))))); }catch(e){ setStatus('הקישור לרשימת המניות לא תקין'); return; }
+  const rows=(d&&d.v===1&&Array.isArray(d.h)?d.h:[]).filter(r=>Array.isArray(r)&&typeof r[0]==='string'&&SYM_RE.test(r[0])&&r[1]>0&&r[1]<1e9).slice(0,200);
+  if(!rows.length) return;
+  const go=()=>{ if(document.documentElement.classList.contains('locked')){ setTimeout(go,700); return; }
+    if(!confirm(`לעדכן את "המניות שלי" עם ${rows.length} מניות?\n\n${rows.map(r=>r[0]+': '+qtyTxt(r[1])).join('\n')}\n\nהכמויות יתעדכנו. מחירי קנייה שכבר הזנת יישארו.`)) return;
+    const list=(S.holdings||[]).slice(); let added=false;
+    rows.forEach(r=>{ const sym=r[0], old=list.find(x=>x.sym===sym), buy=r[2]>0?+r[2]:null; if(ensureSym(sym,r[3])) added=true;
+      if(old){ old.qty=+r[1]; if(buy) old.buy=buy; } else list.push({sym,qty:+r[1],buy}); });
+    S.holdings=list; save(); if(added){ renderGrid(); try{ refreshQuotes(); loadAllHistory(); }catch(e){} } openHold(); setStatus('הרשימה "המניות שלי" עודכנה'); };
+  go();
+}
 renderGrid();
 initCache().then(()=>{
   renderGrid();
   if(!S.apiKey){ $('setup').classList.remove('hidden'); setStatus('צריך מפתח גישה כדי להתחיל'); }
   else start();
+  try{ holdLink(); }catch(e){}
 });
+window.addEventListener('hashchange',()=>{ try{ holdLink(); }catch(e){} });
 </script>
 <script>if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
 </body>

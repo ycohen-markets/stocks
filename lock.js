@@ -86,7 +86,7 @@ function show(m,opts){
   mode=m; first=''; after=(opts&&opts.after)||null;
   var t={unlock:'האפליקציה נעולה',set1:'בחירת קוד נעילה',set2:'בחירת קוד נעילה',verify:'הקוד הנוכחי',forgot:'שכחת את הקוד?'}[m];
   var msg={unlock:'הקלד את הקוד כדי להיכנס.',set1:(opts&&opts.wantBio?'לפני טביעת האצבע בוחרים קוד גיבוי, למקרה שהאצבע לא נקלטת. ':'')+'בחר קוד של 4 ספרות לפחות (אפשר גם אותיות).',set2:'הקלד את אותו קוד שוב, לאישור.',verify:'הקלד את הקוד הנוכחי.',
-    forgot:'אפשר לבטל את הנעילה. כדי שאף אחד אחר לא יוכל לעקוף אותה, זה ימחק מהמכשיר את מפתח הגישה של טוולב דאטה (תצטרך להדביק אותו שוב). ההערות, הסימונים והנתונים נשארים.'}[m];
+    forgot:'אפשר לבטל את הנעילה. כדי שאף אחד אחר לא יוכל לעקוף אותה, זה ימחק מהמכשיר את מפתח הגישה של טוולב דאטה (תצטרך להדביק אותו שוב) ואת רשימת "המניות שלי" (אפשר לשחזר אותה מגיבוי). ההערות, הסימונים והנתונים נשארים.'}[m];
   q('lockTtl').textContent=t; q('lockMsg').textContent=msg; q('lockErr').textContent='';
   q('lockIn').value=''; q('lockIn').classList.toggle('hidden',m==='forgot');
   q('lockGo').textContent=m==='unlock'?'כניסה':m==='forgot'?'כן, בטל את הנעילה ומחק את המפתח':m==='set2'?'שמור':'המשך';
@@ -108,7 +108,7 @@ function fail(){
 function go(){
   if(busy) return; var v=q('lockIn').value; var err=q('lockErr');
   if(mode==='forgot'){
-    try{ var d=JSON.parse(localStorage.getItem('stocktracker_v1')||'null'); if(d&&typeof d==='object'){ d.apiKey=''; localStorage.setItem('stocktracker_v1',JSON.stringify(d)); } localStorage.setItem('st_lock_wipe','1'); }catch(e){}
+    try{ var d=JSON.parse(localStorage.getItem('stocktracker_v1')||'null'); if(d&&typeof d==='object'){ d.apiKey=''; d.holdings=[]; localStorage.setItem('stocktracker_v1',JSON.stringify(d)); } localStorage.setItem('st_lock_wipe','1'); }catch(e){}
     put(null); location.reload(); return;
   }
   if(mode==='set1'){ if(v.length<4){ err.textContent='הקוד צריך להיות באורך 4 לפחות.'; return; } first=v; var f=first; show('set2',{after:after}); first=f; return; }
