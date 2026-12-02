@@ -166,9 +166,10 @@ button.pri{background:linear-gradient(90deg,#60a5fa,#a855f7);border:none;color:#
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 #f59e0b00}50%{box-shadow:0 0 0 5px #f59e0bAA;border-color:#f59e0b}}
 .blink{animation:pulse 1.3s ease-in-out infinite;border-color:#f59e0b!important}
 @keyframes dglow{0%,100%{box-shadow:0 0 6px 1px #3b82f6aa}50%{box-shadow:0 0 18px 6px #60a5facc}}
-#diaBtn.lit{background:linear-gradient(135deg,#1d4ed8,#2563eb);color:#fff;border-color:#93c5fd!important;animation:dglow 1.6s ease-in-out infinite}
+#diaBtn.lit{background:linear-gradient(135deg,#1d4ed8,#2563eb);color:#fff;border-color:#93c5fd!important;box-shadow:0 0 10px 2px #60a5facc}
 .diacard{border:1px solid #3b82f6;background:linear-gradient(135deg,#1e3a8a33,#0b122000);border-radius:12px;padding:12px;margin-bottom:10px;cursor:pointer}
-.card.gannhot{animation:pulse 1.3s ease-in-out infinite;border-color:#f59e0b}
+.card.gannhot{border-color:#f59e0b}
+.gannon{border-color:#f59e0b!important}
 .hotb{display:table;border-radius:10px;padding:1px 8px;font-size:11px;font-weight:700;margin-top:5px}
 .hotb.hup{background:#22c55e;color:#062}.hotb.hdown{background:#ef4444;color:#fff}
 .anomb{border-color:#ef4444!important;color:#fecaca}.anomb .cnt,#anomCnt{background:#ef4444;color:#fff}.abox{border:1px solid #ef4444;background:#ef444414;border-radius:12px;padding:10px 12px;margin:8px 0}.abox h4{margin:0 0 6px;color:#fca5a5;font-size:16px}.aflag{margin:6px 0;line-height:1.55;font-size:14px}.aflag b{color:#fecaca}.acard{cursor:pointer}
@@ -1648,7 +1649,7 @@ function sonSignal(sym){
   const hitL=nl.lv.filter(x=>x.valid&&sonHit(nl.p,x.L,1)).sort((a,b)=>Math.abs(nl.p-a.L)-Math.abs(nl.p-b.L))[0];
   if(!hitL) return [];
   const rising=nl.last.t==='L', below=nl.p<hitL.L; // price under the level -> the level is a possible ceiling
-  return [{kind:'son',dir:below?'down':'up',short:'ברמת ריבוע התשע',
+  return [{kind:'son',dir:below?'down':'up',short:'ברמת ריבוע התשע',lvl:hitL.L,sup:!below,tolR:0.02,
     txt:`המחיר (${fmt(nl.p)}) הגיע לרמה ${fmt(hitL.L)} – ${degName(hitL.d)} ${hitL.sg>0?'מעל ל':'מתחת ל'}${rising?'שפל':'שיא'} של ${fd(nl.last.d)} (${fmt(nl.last.p)}). המחיר ${below?'מתחת לרמה, ולכן היא תקרה אפשרית':'מעל הרמה, ולכן היא רצפה אפשרית'}.`,
     mean:'💡 מה זה אומר: רמה של ריבוע התשע היא מחיר שבו גאן ציפה שהמניה תיעצר. אם המחיר נעצר כאן ומסתובב – הרמה עבדה; אם הוא עובר אותה בבירור וממשיך – הוא כנראה בדרך לרמה הבאה.'}];
 }
@@ -1722,7 +1723,7 @@ function angSignal(sym){
   const R=angAnalysis(T), nl=angNear(sym,R); if(!nl) return [];
   const hit=nl.lines.filter(x=>Math.abs(nl.p-x.L)/x.L<=ANG_TOL).sort((a,b)=>Math.abs(nl.p-a.L)-Math.abs(nl.p-b.L))[0]; if(!hit) return [];
   const sup=nl.p>=hit.L;
-  return [{kind:'ang',dir:sup?'up':'down',short:'על קו של גאן',
+  return [{kind:'ang',dir:sup?'up':'down',short:'על קו של גאן',lvl:hit.L,sup,tolR:0.02,line:{b:{d:hit.b.d,p:hit.b.p,t:hit.b.t,ms:hit.b.ms},u:nl.u,m:hit.m},
     txt:`המחיר (${fmt(nl.p)}) נמצא על ${angName(hit.m)} שיוצא מה${hit.b.t==='L'?'שפל':'שיא'} של ${fd(hit.b.d)} (${fmt(hit.b.p)}). הקו נמצא ${sup?'מתחת למחיר – רצפה אפשרית':'מעל המחיר – תקרה אפשרית'}.`,
     mean:'💡 מה זה אומר: קו של גאן הוא מקום שבו המחיר נוטה להיעצר. אם המחיר נוגע בקו ומסתובב – הקו עבד. אם הוא חוצה אותו בבירור – גאן אומר שהוא ימשיך עד הקו הבא.'}];
 }
@@ -1893,7 +1894,7 @@ function halfSignal(sym,vv,tday){
   const MEAN_HALF='💡 מה זה אומר: כל עוד המחיר נשאר מעל החצי, הקונים עדיין חזקים והתיקון הוא רק מנוחה. שבירה ברורה מתחת לחצי – סגירות שנשארות מתחת, לא נגיעה רגעית – אומרת שהמוכרים גברו והעלייה כנראה נגמרה.';
   if((last.outcome==='open'||(last.outcome==='broke-open'&&!clearBreak)) && Math.abs(p-mid)<=0.08*(hi-lo)){
     const dir=(hist!=null&&hist<0.5)?'down':'up';
-    out.push({kind:'half',dir,short:'באזור החצי',
+    out.push({kind:'half',dir,short:'באזור החצי',lvl:mid,sup:true,tolR:0.08*(hi-lo)/mid,
       txt:`הגיע לאזור החצי (${fmt(mid)}) של העלייה מ־${fmt(lo)} ל־${fmt(hi)}. `+(hist==null?'לפי גאן כאן התיקון אמור להיעצר, אבל אין מספיק מקרים מהעבר במניה הזו.':dir==='up'?`בעבר המניה נעצרה בחצי ב־${pc(hist)} מהמקרים – ולכן הכיוון הצפוי למעלה.`:`בעבר המניה שברה את החצי ב־${pc(1-hist)} מהמקרים – ולכן יש סיכוי שהירידה תימשך.`), mean:MEAN_HALF});
   }
   if(last.outcome==='broke-open' && clearBreak && last.brokeAt && last.brokeAt>=addDays(tday||today(),-15)){
@@ -1901,10 +1902,50 @@ function halfSignal(sym,vv,tday){
       txt:`שבר בימים האחרונים את החצי (${fmt(mid)}) של העלייה מ־${fmt(lo)} ל־${fmt(hi)}. לפי גאן זה סימן חולשה.`+recTxt(st,(hi-p)/hi,hi,p,sym), mean:MEAN_HALF});
   }
   if(Math.abs(p-hi/2)<=0.05*hi/2){
-    out.push({kind:'halfprice',dir:'up',short:'בחצי ממחיר השיא',
+    out.push({kind:'halfprice',dir:'up',short:'בחצי ממחיר השיא',lvl:hi/2,sup:true,tolR:0.05,
       txt:`ירד לחצי ממחיר השיא (${fmt(hi/2)}). זו הרצפה השנייה של גאן${st.n?`, ובעבר המניה נשארה מעליה ב־${pc(st.pHP)} מהמקרים`:''}.`, mean:'💡 מה זה אומר: חצי ממחיר השיא הוא הרצפה העמוקה והחזקה יותר של גאן. החזקה מעליה אומרת שהקונים מגינים על המניה; שבירה ברורה מתחתיה היא סימן חולשה רציני.'});
   }
   return out;
+}
+/* ---- levels that were reached and later broken ----
+   Every time a stock reaches a Gann price level (the half, half of the high, a square-of-nine level, a Gann line)
+   we remember it. If afterwards the price closes 3 days in a row clearly on the other side of the level
+   (beyond the zone around it), the level counts as broken and is listed in the Gann points view for 30 days. */
+const WATCH_K=new Set(['half','halfprice','son','ang']);
+const WATCH_NAME={half:'אזור החצי',halfprice:'חצי ממחיר השיא',son:'רמת ריבוע התשע',ang:'קו של גאן'};
+function wLevel(w,day){ if(w.line){ try{ return angLine(w.line.b,w.line.u,w.line.m,new Date(day+'T12:00:00').getTime()); }catch(e){ return null; } } return w.lvl; }
+function gannWatchUpdate(half){
+  const W=S.gannWatch=(S.gannWatch&&typeof S.gannWatch==='object'&&!Array.isArray(S.gannWatch))?S.gannWatch:{}; const td=today(); let changed=false;
+  Object.entries(half).forEach(([sym,gs])=>gs.forEach(g=>{ if(!WATCH_K.has(g.kind)||!(g.lvl>0)) return;
+    const key=g.kind+'|'+(g.line?g.line.b.d+'|'+g.line.m:Number(g.lvl).toPrecision(4));
+    const a=W[sym]=Array.isArray(W[sym])?W[sym]:[]; let w=a.find(x=>x&&x.key===key);
+    if(!w){ a.push({key,k:g.kind,lvl:g.lvl,line:g.line||null,sup:!!g.sup,tolR:g.tolR||0.02,d:td,last:td}); changed=true; }
+    else if(w.last!==td||w.broke){ if(w.broke){ w.broke=null; w.d=td; } w.last=td; changed=true; }
+  }));
+  const keep=addDays(td,-60);
+  Object.keys(W).forEach(sym=>{ if(!Array.isArray(W[sym])){ delete W[sym]; changed=true; return; } const v=seriesFor(sym)||[];
+    W[sym]=W[sym].filter(w=>{
+      if(!w||typeof w!=='object'||!WATCH_K.has(w.k)||!(w.lvl>0)){ changed=true; return false; }
+      if(String((w.broke&&w.broke.d)||w.last)<keep){ changed=true; return false; }
+      if(!w.broke){ let run=0, first=null;
+        for(const x of v){ if(x[0]<=w.last) continue; const L=wLevel(w,x[0]); if(!(L>0)){ run=0; continue; }
+          const tol=L*(w.tolR||0.02), out=w.sup?x[1]<L-tol:x[1]>L+tol;
+          if(out){ if(!run) first=x; run++; } else run=0;
+          if(run>=3){ w.broke={d:first[0],p:x[1],L}; changed=true; break; } } }
+      return true; });
+    if(!W[sym].length){ delete W[sym]; changed=true; } });
+  if(changed) save();
+}
+function brokenHtml(){
+  const W=S.gannWatch||{}, from=addDays(today(),-30), rows=[];
+  Object.entries(W).forEach(([sym,a])=>{ const idx=S.symbols.findIndex(z=>z.sym===sym); if(idx<0||!Array.isArray(a)) return;
+    const halfBreakNow=((ALERT.half||{})[sym]||[]).some(g=>g.kind==='halfbreak');
+    a.forEach(w=>{ if(!w||!w.broke||w.broke.d<from) return; if(w.k==='half'&&halfBreakNow) return; rows.push({sym,idx,w}); }); });
+  rows.sort((a,b)=>b.w.broke.d.localeCompare(a.w.broke.d));
+  return rows.map(({sym,idx,w})=>{ const s=S.symbols[idx], L=look(sym,idx), nm=WATCH_NAME[w.k], dn=w.sup, now=(seriesFor(sym).slice(-1)[0]||[])[1];
+    return `<div class="al" data-sym="${esc(sym)}"><b>${L.i} ${esc(s.name)} · 💥 ${dn?'שבר כלפי מטה':'פרץ כלפי מעלה'} את ${nm} <span class="dir ${dn?'down':'up'}">${dn?'▼':'▲'}</span></b>
+      <div>ב־${fd(w.d)} המחיר הגיע ל${nm} (${fmt(w.lvl)}) – ${dn?'רצפה אפשרית':'תקרה אפשרית'}. אבל מ־${fd(w.broke.d)} הוא נסגר שלושה ימים ברצף ${dn?'מתחת':'מעל'} לרמה (${fmt(w.broke.L)})${now?`, ועכשיו הוא ${fmt(now)}`:''}.</div>
+      <div class="hint">${dn?'💡 מה זה אומר: הרצפה לא החזיקה. לפי גאן זה סימן חולשה (המוכרים גברו), והמחיר עלול להמשיך לרדת עד הרמה הבאה.':'💡 מה זה אומר: התקרה נפרצה. לפי גאן זה סימן כוח (הקונים גברו), והמחיר עשוי להמשיך לעלות עד הרמה הבאה.'}</div></div>`; }).join('');
 }
 const whenTxt=x=>x.diff===0?'היום':x.diff===1?'מחר':x.diff===-1?'אתמול':x.diff>1?'בעוד '+x.diff+' ימים':'לפני '+(-x.diff)+' ימים';
 function alertItemHtml(x){
@@ -1929,11 +1970,12 @@ function renderAlert(){
   if(A.ready) A.items.forEach(x=>{ if(!(sig[x.s.sym]||[]).some(g=>g.kind==='time')) add(x.s.sym,{kind:'time',dir:x.last.t==='L'?'down':'up',short:'תאריך גאן '+whenTxt(x)}); });
   S.symbols.forEach(s=>{ let h=[]; try{ h=halfSignal(s.sym); }catch(e){} try{ h=h.concat(sonSignal(s.sym)); }catch(e){} try{ h=h.concat(corrSignal(s.sym)); }catch(e){} try{ h=h.concat(angSignal(s.sym)); }catch(e){} try{ h=h.concat(dowSignal(s.sym)); }catch(e){} if(h.length){ half[s.sym]=h; h.forEach(g=>add(s.sym,g)); } });
   const nHalf=Object.keys(half).length;
+  try{ gannWatchUpdate(half); }catch(e){}
   if(!A.ready) ALERT={status:nHalf?'ok':'wait',items:[],valid:[],hot,sig,half};
   else ALERT={status:(A.items.length||nHalf)?'ok':(!A.valid.length?'novalid':'none'), items:A.items, valid:A.valid, hot, sig, half};
-  // header button blinks when something is due
+  // header button is marked (no blinking) when something is due
   const n=Object.keys(hot).length;
-  $('alertBtn').classList.toggle('blink',n>0); $('alertCnt').textContent=n; $('alertCnt').classList.toggle('hidden',!n);
+  $('alertBtn').classList.toggle('gannon',n>0); $('alertCnt').textContent=n; $('alertCnt').classList.toggle('hidden',!n);
   try{ updateDiamondBtn(); if(!$('diamond').classList.contains('hidden')) renderDiamond(); }catch(e){}
   // cards on the home screen
   document.querySelectorAll('#grid .card').forEach(c=>{ const sym=c.dataset.sym, on=!!hot[sym]; c.classList.toggle('gannhot',on);
@@ -1947,7 +1989,7 @@ function renderAlert(){
     const names=Object.keys(hot).map(sym=>{ const x=S.symbols.find(z=>z.sym===sym); return x?x.name:sym; });
     box.innerHTML=`<div class="row" style="justify-content:space-between"><b>⏰ נקודות גאן וסימנים</b><button id="alertHide">הסתר להיום</button></div>
       <div style="margin-top:6px">${n?`<b>${n} ${n===1?'מניה עם סימן פעיל':'מניות עם סימן פעיל'} (גאן, דאו או ממוצע 200):</b> ${names.map(esc).join(', ')}. <span class="hint">לחץ כאן לפרטים ולכיוון הצפוי.</span>`:`<span class="hint">${statusTxt()}</span>${ALERT.status==='wait'?' <button id="alertLoad" class="pri" style="margin-top:6px">טען עכשיו את ההיסטוריה המלאה</button>':''}`}</div>`;
-    box.classList.remove('hidden'); box.classList.toggle('blink',n>0);
+    box.classList.remove('hidden'); box.classList.toggle('gannon',n>0);
     box.onclick=e=>{ if(e.target.id==='alertLoad'){ e.target.textContent='טוען… בערך ארבע דקות, אפשר להמשיך להשתמש'; e.target.disabled=true; $('loadAllFull').onclick(); return; } if(e.target.id==='alertHide'){ S.alertHidden=today(); save(); box.classList.add('hidden'); return; } openView('alerts'); };
   }
   if(!$('alerts').classList.contains('hidden')) renderAlertsView();
@@ -1956,7 +1998,8 @@ function renderAlertsView(){
   const halfHtml=Object.entries(ALERT.half||{}).map(([sym,gs])=>{ const idx=S.symbols.findIndex(z=>z.sym===sym); if(idx<0) return ''; const s=S.symbols[idx], L=look(sym,idx);
     return gs.map(g=>`<div class="al" data-sym="${esc(sym)}"><b>${L.i} ${esc(s.name)} · ${sigIcon(g.kind)} ${g.short} <span class="dir ${g.dir==='up'?'up':'down'}">${g.dir==='up'?'▲ כנראה כלפי מעלה':'▼ כנראה כלפי מטה'}</span></b><div>${g.txt}</div>${g.mean?`<div class="hint">${g.mean}</div>`:''}</div>`).join(''); }).join('');
   const timeHtml=ALERT.items.map(alertItemHtml).join('');
-  $('alertsList').innerHTML=(timeHtml?'<h3>⏰ תאריכי גאן</h3>'+timeHtml:'')+(halfHtml?'<h3>📐 רמות מחיר ותיקונים</h3>'+halfHtml:'')||`<p class="hint">${statusTxt()}</p>${ALERT.status==='wait'?'<button id="alertLoad2" class="pri">טען עכשיו את ההיסטוריה המלאה</button>':''}`;
+  let brkHtml=''; try{ brkHtml=brokenHtml(); }catch(e){}
+  $('alertsList').innerHTML=(timeHtml?'<h3>⏰ תאריכי גאן</h3>'+timeHtml:'')+(halfHtml?'<h3>📐 רמות מחיר ותיקונים</h3>'+halfHtml:'')+(brkHtml?'<h3>💥 הגיעו לרמה של גאן – ובסוף שברו אותה</h3><p class="hint">מניות שנגעו ברמה של גאן, ואחר כך נסגרו שלושה ימים ברצף בבירור מהצד השני שלה (ב־30 הימים האחרונים).</p>'+brkHtml:'')||`<p class="hint">${statusTxt()}</p>${ALERT.status==='wait'?'<button id="alertLoad2" class="pri">טען עכשיו את ההיסטוריה המלאה</button>':''}`;
   $('alertsList').querySelectorAll('.al').forEach(el=>el.onclick=()=>openDetail(el.dataset.sym));
   const lb=$('alertLoad2'); if(lb) lb.onclick=()=>{ lb.textContent='טוען… בערך ארבע דקות, אפשר להמשיך להשתמש'; lb.disabled=true; $('loadAllFull').onclick(); };
 }
