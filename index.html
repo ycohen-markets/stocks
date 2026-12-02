@@ -2714,8 +2714,8 @@ const qtyTxt=q=>Number(q).toLocaleString('en-US',{maximumFractionDigits:q<1?5:q<
 function ensureSym(sym,name){ if(!S.symbols.some(x=>x.sym===sym)){ S.symbols=S.symbols.concat([{sym,name:String(name||sym).slice(0,40)}]); return true; } return false; }
 function renderHold(){
   const H=(S.holdings||[]).filter(h=>h&&SYM_RE.test(h.sym)&&h.qty>0);
-  let tot=0, day=0, dayBase=0, cost=0, costVal=0, noBuy=0, wait=0;
-  const rows=H.map(h=>{ const P=holdPrice(h.sym), val=P?P.p*h.qty:null; if(val!=null) tot+=val; else wait++;
+  let tot=0, day=0, dayBase=0, cost=0, costVal=0, noBuy=0, wait=0; const waitN=[];
+  const rows=H.map(h=>{ const P=holdPrice(h.sym), val=P?P.p*h.qty:null; if(val!=null) tot+=val; else { wait++; waitN.push(h.sym); }
     if(P&&P.chg!=null){ day+=P.chg*h.qty; dayBase+=(P.p-P.chg)*h.qty; }
     if(h.buy>0&&val!=null){ cost+=h.buy*h.qty; costVal+=val; } else if(!(h.buy>0)) noBuy++;
     return {h,P,val}; }).sort((a,b)=>(b.val||0)-(a.val||0));
@@ -2724,7 +2724,8 @@ function renderHold(){
     <div>היום: <b class="ltr ${day>=0?'up':'down'}">${sUsd(day)}${dayPct!=null?' ('+pct(dayPct)+')':''}</b></div>
     ${cost?`<div>רווח/הפסד מאז הקנייה: <b class="ltr ${pl>=0?'up':'down'}">${sUsd(pl)} (${pct(pl/cost*100)})</b>${noBuy?` <span class="hint">– רק על ${H.length-noBuy===1?'מניה אחת':(H.length-noBuy)+' מניות'} עם מחיר קנייה</span>`:''}</div>`:''}
     ${noBuy?`<div class="hint">ל־${noBuy} ${noBuy===1?'מניה':'מניות'} חסר מחיר קנייה. לחץ על מניה כדי להוסיף אותו, ואז יופיע גם הרווח או ההפסד.</div>`:''}
-    ${wait?`<div class="hint">${wait} ממתינות למחיר.</div>`:''}`
+    ${wait?`<div class="err">⚠️ השווי הכולל עוד לא כולל את: ${waitN.map(esc).join(', ')} – אין עדיין מחיר. הוא יגיע בדקות הקרובות (האפליקציה מורידה מחירים לאט, כדי לא לעבור את המכסה החינמית).</div>`:''}
+    ${tot?`<div class="hint">לפי המחירים של עכשיו${Object.values(S.quotes).some(q=>q&&q.t)?' (עודכנו ב־'+new Date(Math.max(...H.map(h=>(S.quotes[h.sym]||{}).t||0))).toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})+')':''}. כשהבורסה פתוחה הם זזים כל הזמן.</div>`:''}`
     :'<div class="hint">עוד אין כאן מניות. לחץ על "+ הוספת מניה".</div>';
   $('holdGrid').innerHTML=rows.map(({h,P,val})=>{ const idx=S.symbols.findIndex(x=>x.sym===h.sym), s=S.symbols[idx]||{name:h.sym}, L=look(h.sym,idx<0?0:idx);
     const pl=h.buy>0&&P?(P.p-h.buy)*h.qty:null, plp=h.buy>0&&P?(P.p/h.buy-1)*100:null;
