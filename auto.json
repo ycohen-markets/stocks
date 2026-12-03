@@ -1,30 +1,30 @@
 {
  "market": {
-  "date": "2026-11-30",
+  "date": "2026-12-01",
   "sp": {
-   "date": "2026-11-30",
-   "close": 7344.73,
-   "chg": 0.65
+   "date": "2026-12-01",
+   "close": 7404.2,
+   "chg": 0.81
   },
   "nq": {
-   "date": "2026-11-30",
-   "close": 24479.21,
-   "chg": 1.45
+   "date": "2026-12-01",
+   "close": 24800.05,
+   "chg": 1.31
   },
   "dw": {
-   "date": "2026-11-30",
-   "close": 50823.73,
-   "chg": 0.1
+   "date": "2026-12-01",
+   "close": 50935.33,
+   "chg": 0.22
   },
   "vix": {
-   "date": "2026-11-30",
-   "close": 21.96,
-   "chg": -7.77
+   "date": "2026-12-01",
+   "close": 19.26,
+   "chg": -12.3
   },
   "oil": {
-   "date": "2026-11-24",
-   "close": 82.24,
-   "chg": 1.01
+   "date": "2026-12-01",
+   "close": 86.72,
+   "chg": 4.77
   },
   "btc": {
    "date": "2026-12-01",
@@ -592,7 +592,8 @@
     ],
     "after": {
      "d1": -0.51,
-     "w1": -2.68
+     "w1": -2.68,
+     "m1": -2.32
     }
    },
    {
@@ -704,7 +705,8 @@
      "nq"
     ],
     "after": {
-     "d1": -0.5
+     "d1": -0.5,
+     "w1": 2.31
     }
    },
    {
@@ -726,97 +728,97 @@
  },
  "headlines": [
   {
-   "t": "Bull Markets Don't Go in Straight Lines: Market Analysis",
-   "u": "https://finance.yahoo.com/video/bull-markets-dont-straight-lines-081705736.html?.tsrc=rss",
+   "t": "Dow Jones Futures Fall As Salesforce Leads Earnings Movers; Nvidia's Huang Faces Senate Hearing",
+   "u": "https://finance.yahoo.com/m/792f8537-62d0-376c-8b8e-64abdfedf94a/dow-jones-futures-fall-as.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 02 Dec 2026 08:17:05 +0000"
+   "d": "Thu, 03 Dec 2026 00:21:32 +0000"
   },
   {
-   "t": "NVDA, AMD, MU, SMCI Slide Overnight: Retail Weighs DOJ’s Move To Subpoena Nvidia In China Chip-Smuggling Probes",
-   "u": "https://stocktwits.com/news-articles/markets/equity/nvda-amd-mu-smci-retail-doj-subpoena-nvidia-china-chip-smuggling-probes/cN5T9y4R9Y6?.tsrc=rss",
+   "t": "SMH Just Had Its Longest Losing Streak of 2026. Here's Why I'm Treating It as the Best Sale of the Year.",
+   "u": "https://www.fool.com/investing/2026/12/02/smh-just-had-its-longest-losing-streak-of-2026-here-s-why-i-m-treating-it-as-the-best-sale-of-the-year/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 02 Dec 2026 07:54:11 +0000"
+   "d": "Thu, 03 Dec 2026 00:00:01 +0000"
   },
   {
-   "t": "Nvidia to double Israeli workforce in run-up to 2030 ambition",
-   "u": "http://www.intellinews.com/nvidia-to-double-israeli-workforce-in-run-up-to-2030-ambition-490200/?.tsrc=rss",
+   "t": "Jensen Huang made his first public remarks since the Nvidia scandal began. He did it in front of the friendliest crowd in DC",
+   "u": "https://www.cnn.com/2026/12/02/tech/jensen-huang-surprise-gtc-conference?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 02 Dec 2026 07:51:27 +0000"
+   "d": "Wed, 02 Dec 2026 23:30:29 +0000"
   },
   {
-   "t": "Should You Buy Nvidia Stock as CEO Jensen Huang Testifies Before Congress?",
-   "u": "https://www.fool.com/investing/2026/12/02/should-you-buy-nvidia-stock-as-ceo-jensen-huang-testifies-before-congress/?.tsrc=rss",
+   "t": "RBC Feels Good About AI Outlook, Lascelles Says",
+   "u": "https://finance.yahoo.com/video/rbc-feels-good-ai-outlook-232532147.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 02 Dec 2026 07:50:02 +0000"
+   "d": "Wed, 02 Dec 2026 23:25:32 +0000"
   },
   {
-   "t": "Warren Buffett’s Berkshire Beat The S&P 500 Over 6 Decades — After A 15-Year Lag, Big Deals Are Harder To Find, Analyst Says",
-   "u": "https://stocktwits.com/news-articles/markets/equity/warren-buffett-berkshire-beat-sp500-6-decades-15-year-lag-big-deals-harder-analyst-says/cN5TBvUR9YM?.tsrc=rss",
+   "t": "China's Tech Giants Rethink Billions in Nvidia Spending After New US Export Curbs",
+   "u": "https://www.ibtimes.com/china-tech-firms-rethink-nvidia-ai-chip-spending-3810439?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 02 Dec 2026 07:13:03 +0000"
+   "d": "Wed, 02 Dec 2026 23:13:01 +0000"
   },
   {
-   "t": "LMT Stock In Focus: Lockheed Martin CEO Says US Defense Needs A Tech Makeover, And Nvidia Is Already In The Picture",
-   "u": "https://stocktwits.com/news-articles/markets/equity/lmt-stock-lockheed-martin-ceo-us-defense-tech-makeover-nvidia-microsoft/cN5TJB7R9Yt?.tsrc=rss",
+   "t": "Suze Orman cut her Nvidia stake, and her reason is unsettling",
+   "u": "https://www.thestreet.com/investing/suze-orman-nvidia-stake-legal-risks?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 02 Dec 2026 06:51:22 +0000"
+   "d": "Wed, 02 Dec 2026 23:07:00 +0000"
   },
   {
-   "t": "Zacks Investment Ideas feature highlights: Advanced Energy, Nvidia and Taiwan Semi",
-   "u": "https://finance.yahoo.com/technology/ai/articles/zacks-investment-ideas-feature-highlights-064200511.html?.tsrc=rss",
+   "t": "China’s tech giants look to ditch Nvidia chips in wake of US restrictions: report",
+   "u": "https://nypost.com/2026/12/02/business/chinas-tech-giants-look-to-ditch-nvidia-chips-in-wake-of-us-restrictions-report/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 02 Dec 2026 06:42:00 +0000"
+   "d": "Wed, 02 Dec 2026 23:06:02 +0000"
   },
   {
-   "t": "Stock Market: Will S&P 500 Open Up or Down Today?",
-   "u": "https://www.benzinga.com/markets/prediction-markets/26/12/63779227/stock-market-will-sp-500-open-up-or-down-today-86?utm_source=yahooFinance&utm_campaign=partner_feed&utm_medium=referral&.tsrc=rss",
+   "t": "Healthcare Shines, Helping Dow Notch a 7-Day Gain",
+   "u": "https://finance.yahoo.com/m/16465145-3d13-3608-b76d-183b0aad1d8e/healthcare-shines%2C-helping.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 02 Dec 2026 06:06:01 +0000"
+   "d": "Wed, 02 Dec 2026 22:54:41 +0000"
   },
   {
-   "t": "SEW.AI and NVIDIA Enter into Strategic Partnership to Accelerate Vertical Agentic AI for Energy, Water, and Billions of People",
-   "u": "https://finance.yahoo.com/technology/ai/articles/sew-ai-nvidia-enter-strategic-060500692.html?.tsrc=rss",
+   "t": "Down 16% in 2026, Is Nvidia Stock a Buy on the Dip?",
+   "u": "https://www.fool.com/investing/2026/12/02/down-16-in-2026-is-nvidia-stock-a-buy-on-the-dip/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 02 Dec 2026 06:05:00 +0000"
+   "d": "Wed, 02 Dec 2026 22:41:01 +0000"
   },
   {
-   "t": "Nvidia reportedly subpoenaed by DOJ as lawmakers flag ’robust’ investigation",
-   "u": "https://finance.yahoo.com/news/nvidia-reportedly-subpoenaed-doj-lawmakers-052818037.html?.tsrc=rss",
+   "t": "BC-Select Stock Indices",
+   "u": "https://finance.yahoo.com/markets/world-indices/articles/bc-select-stock-indices-223012745.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 02 Dec 2026 05:28:18 +0000"
+   "d": "Wed, 02 Dec 2026 22:30:12 +0000"
   },
   {
-   "t": "Tencent, Alibaba, ByteDance shift Nvidia budgets to Chinese chips, Reuters report",
-   "u": "https://finance.yahoo.com/technology/ai/articles/tencent-alibaba-bytedance-shift-nvidia-052402523.html?.tsrc=rss",
+   "t": "Stock Market Today, Dec. 2: Opendoor Falls Ahead of Fed Meeting",
+   "u": "https://www.fool.com/coverage/stock-market-today/2026/12/02/stock-market-today-dec-2-opendoor-falls-ahead-of-fed-meeting/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 02 Dec 2026 05:24:02 +0000"
+   "d": "Wed, 02 Dec 2026 23:49:01 +0000"
   },
   {
-   "t": "It's Too Late to Buy Coca-Cola for Its Dec. 15 Dividend Payment, but You Can Still Collect $1,000 in Yearly Dividends. Here's How Many Shares You Would Need.",
-   "u": "https://www.fool.com/investing/2026/12/02/it-s-too-late-to-buy-coca-cola-for-its-dec-15-dividend-but-you-can-still-collect-usd1-000-in-yearly-dividends-here-s-how-many-shares-you-need/?.tsrc=rss",
+   "t": "SpaceX and Tesla Could Announce a Merger Soon. Here’s What I’m Doing With SpaceX's Stock.",
+   "u": "https://www.fool.com/investing/2026/12/02/spacex-and-tesla-could-announce-a-merger-soon-here-s-what-i-m-doing-with-spacex-stock/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 02 Dec 2026 08:25:02 +0000"
+   "d": "Wed, 02 Dec 2026 23:06:01 +0000"
   },
   {
-   "t": "Warren Buffett beat the US stock market for decades: Five things to remember",
-   "u": "https://www.euronews.com/2026/12/02/warren-buffett-beat-the-us-stock-market-for-decades-5-things-to-remember?.tsrc=rss",
+   "t": "Stock Market Today, Dec. 2: Marvell Rises on Record Revenue and Raised Outlook",
+   "u": "https://www.fool.com/coverage/stock-market-today/2026/12/02/stock-market-today-dec-2-marvell-rises-on-record-revenue-and-raised-outlook/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 02 Dec 2026 08:24:17 +0000"
+   "d": "Wed, 02 Dec 2026 22:30:04 +0000"
   },
   {
-   "t": "Zacks.com featured highlights include Stride, Teradata and StandardAero",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/zacks-com-featured-highlights-stride-072400039.html?.tsrc=rss",
+   "t": "If You'd Invested $1,000 in Clorox (CLX) Stock 3 Years Ago, Here's What You'd Have Today",
+   "u": "https://www.fool.com/investing/2026/12/02/if-youd-invested-1000-in-clorox-clx-stock-3-years-ago-heres-what-youd-have-today/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 02 Dec 2026 07:24:00 +0000"
+   "d": "Wed, 02 Dec 2026 22:29:02 +0000"
   },
   {
-   "t": "Zacks Investment Ideas feature highlights: Western Digital and Sandisk",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/zacks-investment-ideas-feature-highlights-064800578.html?.tsrc=rss",
+   "t": "RSP Has Nearly Doubled VOO's 2026 Gain. Should You Switch?",
+   "u": "https://www.fool.com/investing/2026/12/02/rsp-has-nearly-doubled-voo-s-2026-gain-should-you-switch/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 02 Dec 2026 06:48:00 +0000"
+   "d": "Wed, 02 Dec 2026 23:43:02 +0000"
   }
  ],
- "run": "2026-12-02T08:51Z",
+ "run": "2026-12-03T00:40Z",
  "errors": [
   "sec tickers: HTTP Error 403: Forbidden (https://www.sec.gov/files/company_tickers.json)",
   "sec AMAT: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0000006951.json)",
