@@ -1,35 +1,31 @@
 {
  "market": {
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "sp": {
-   "date": "2026-12-01",
-   "close": 7404.2,
-   "chg": 0.81
+   "date": "2026-12-02",
+   "close": 7401.26,
+   "chg": -0.04
   },
   "nq": {
-   "date": "2026-12-01",
-   "close": 24800.05,
-   "chg": 1.31
+   "date": "2026-12-02",
+   "close": 24689.01,
+   "chg": -0.45
   },
   "dw": {
-   "date": "2026-12-01",
-   "close": 50935.33,
-   "chg": 0.22
+   "date": "2026-12-02",
+   "close": 51257.32,
+   "chg": 0.63
   },
-  "vix": {
-   "date": "2026-12-01",
-   "close": 19.26,
-   "chg": -12.3
-  },
+  "vix": null,
   "oil": {
    "date": "2026-12-01",
    "close": 86.72,
    "chg": 4.77
   },
   "btc": {
-   "date": "2026-12-01",
-   "close": 59737.36,
-   "chg": 0.67
+   "date": "2026-12-02",
+   "close": 59279.06,
+   "chg": -0.77
   },
   "dramatic": [],
   "past": null,
@@ -728,97 +724,97 @@
  },
  "headlines": [
   {
-   "t": "Dow Jones Futures Fall As Salesforce Leads Earnings Movers; Nvidia's Huang Faces Senate Hearing",
-   "u": "https://finance.yahoo.com/m/792f8537-62d0-376c-8b8e-64abdfedf94a/dow-jones-futures-fall-as.html?.tsrc=rss",
+   "t": "Asian tech firms lead markets higher as traders brush off Wall St swoon",
+   "u": "https://finance.yahoo.com/markets/world-indices/articles/asian-tech-firms-lead-markets-024110827.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Thu, 03 Dec 2026 00:21:32 +0000"
+   "d": "Thu, 03 Dec 2026 08:31:29 +0000"
   },
   {
-   "t": "SMH Just Had Its Longest Losing Streak of 2026. Here's Why I'm Treating It as the Best Sale of the Year.",
-   "u": "https://www.fool.com/investing/2026/12/02/smh-just-had-its-longest-losing-streak-of-2026-here-s-why-i-m-treating-it-as-the-best-sale-of-the-year/?.tsrc=rss",
+   "t": "Top Nvidia lawyer ‘absolutely contradicted’ Huang on China claims",
+   "u": "https://uk.finance.yahoo.com/news/top-nvidia-lawyer-absolutely-contradicted-083008917.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Thu, 03 Dec 2026 00:00:01 +0000"
+   "d": "Thu, 03 Dec 2026 08:30:08 +0000"
   },
   {
-   "t": "Jensen Huang made his first public remarks since the Nvidia scandal began. He did it in front of the friendliest crowd in DC",
-   "u": "https://www.cnn.com/2026/12/02/tech/jensen-huang-surprise-gtc-conference?.tsrc=rss",
+   "t": "Nvidia CEO Jensen Huang to testify publicly as US chip inquiry widens",
+   "u": "https://www.euronews.com/2026/12/03/nvidia-ceo-jensen-huang-to-testify-publicly-as-us-chip-inquiry-widens?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 02 Dec 2026 23:30:29 +0000"
+   "d": "Thu, 03 Dec 2026 08:27:29 +0000"
   },
   {
-   "t": "RBC Feels Good About AI Outlook, Lascelles Says",
-   "u": "https://finance.yahoo.com/video/rbc-feels-good-ai-outlook-232532147.html?.tsrc=rss",
+   "t": "The Stock Market Is Repeating a Pattern That Warren Buffett Has Warned About. Here's What History Says Is Coming.",
+   "u": "https://www.fool.com/investing/2026/12/03/the-stock-market-is-repeating-a-pattern-that-warren-buffett-has-warned-about-here-s-what-history-says-is-coming/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 02 Dec 2026 23:25:32 +0000"
+   "d": "Thu, 03 Dec 2026 08:20:02 +0000"
   },
   {
-   "t": "China's Tech Giants Rethink Billions in Nvidia Spending After New US Export Curbs",
-   "u": "https://www.ibtimes.com/china-tech-firms-rethink-nvidia-ai-chip-spending-3810439?.tsrc=rss",
+   "t": "Cathie Wood’s ARK Invest Sells Fintech Stock That Is Up 21% This Quarter, Trims NVDA, CRWD, PLTR Stakes",
+   "u": "https://stocktwits.com/news-articles/markets/equity/cathie-wood-s-ark-invest-sells-fintech-stock-that-is-up-21-this-quarter-trims-nvda-crwd-pltr-stakes/cN55SOTR9qV?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 02 Dec 2026 23:13:01 +0000"
+   "d": "Thu, 03 Dec 2026 08:01:13 +0000"
   },
   {
-   "t": "Suze Orman cut her Nvidia stake, and her reason is unsettling",
-   "u": "https://www.thestreet.com/investing/suze-orman-nvidia-stake-legal-risks?.tsrc=rss",
+   "t": "Jensen Huang, Nvidia General Counsel Testimonies Show ‘Alarming Cluelessness’ Over China Threats’; Cathie Wood Trims NVDA Stake",
+   "u": "https://stocktwits.com/news-articles/markets/equity/jensen-huang-nvidia-general-counsel-testimonies-show-alarming-cluelessness-over-china-threats-cathie-wood-trims-nvda-stake/cN55K4fR9qZ?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 02 Dec 2026 23:07:00 +0000"
+   "d": "Thu, 03 Dec 2026 07:19:46 +0000"
   },
   {
-   "t": "China’s tech giants look to ditch Nvidia chips in wake of US restrictions: report",
-   "u": "https://nypost.com/2026/12/02/business/chinas-tech-giants-look-to-ditch-nvidia-chips-in-wake-of-us-restrictions-report/?.tsrc=rss",
+   "t": "Iran Could Be ‘Emboldened and Enabled’ By Chips Sent to China, Says Richard Blumenthal Amid Nvidia Probe: ‘May Put At Risk Our Own Troops’",
+   "u": "https://finance.yahoo.com/technology/ai/articles/iran-could-emboldened-enabled-chips-053513641.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 02 Dec 2026 23:06:02 +0000"
+   "d": "Thu, 03 Dec 2026 05:35:13 +0000"
   },
   {
-   "t": "Healthcare Shines, Helping Dow Notch a 7-Day Gain",
-   "u": "https://finance.yahoo.com/m/16465145-3d13-3608-b76d-183b0aad1d8e/healthcare-shines%2C-helping.html?.tsrc=rss",
+   "t": "Asian stocks are mixed as the Nvidia inquiry widens in the US",
+   "u": "https://finance.yahoo.com/markets/world-indices/articles/asian-stocks-mixed-nvidia-inquiry-052536701.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 02 Dec 2026 22:54:41 +0000"
+   "d": "Thu, 03 Dec 2026 05:25:36 +0000"
   },
   {
-   "t": "Down 16% in 2026, Is Nvidia Stock a Buy on the Dip?",
-   "u": "https://www.fool.com/investing/2026/12/02/down-16-in-2026-is-nvidia-stock-a-buy-on-the-dip/?.tsrc=rss",
+   "t": "DayOne Data Centers moves to cut ties with Megaspeed unit after U.S. blacklist",
+   "u": "https://finance.yahoo.com/technology/ai/articles/dayone-data-centers-moves-cut-051621038.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 02 Dec 2026 22:41:01 +0000"
+   "d": "Thu, 03 Dec 2026 05:16:21 +0000"
   },
   {
-   "t": "BC-Select Stock Indices",
-   "u": "https://finance.yahoo.com/markets/world-indices/articles/bc-select-stock-indices-223012745.html?.tsrc=rss",
+   "t": "Jim Cramer Picks Micron Over SK Hynix — Analyst Sees NVDA And GOOG Driving 75% Of AI Memory Demand Next Year",
+   "u": "https://stocktwits.com/news-articles/markets/equity/jim-cramer-micron-over-sk-hynix-analyst-nvda-goog-ai-memory-demand-next-year/cN55gHAR9qg?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 02 Dec 2026 22:30:12 +0000"
+   "d": "Thu, 03 Dec 2026 05:14:50 +0000"
   },
   {
-   "t": "Stock Market Today, Dec. 2: Opendoor Falls Ahead of Fed Meeting",
-   "u": "https://www.fool.com/coverage/stock-market-today/2026/12/02/stock-market-today-dec-2-opendoor-falls-ahead-of-fed-meeting/?.tsrc=rss",
+   "t": "Infleqtion (INFQ) Just Delivered Something Investors Were Waiting For",
+   "u": "https://finance.yahoo.com/technology/ai/articles/infleqtion-infq-just-delivered-something-085143614.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 02 Dec 2026 23:49:01 +0000"
+   "d": "Thu, 03 Dec 2026 08:51:43 +0000"
   },
   {
-   "t": "SpaceX and Tesla Could Announce a Merger Soon. Here’s What I’m Doing With SpaceX's Stock.",
-   "u": "https://www.fool.com/investing/2026/12/02/spacex-and-tesla-could-announce-a-merger-soon-here-s-what-i-m-doing-with-spacex-stock/?.tsrc=rss",
+   "t": "Micron Stock Gained More Than 20% in 3 Trading Days. History Says What Usually Comes Next.",
+   "u": "https://www.fool.com/investing/2026/12/03/micron-stock-gained-more-than-20-in-3-trading-days-history-says-what-usually-comes-next/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 02 Dec 2026 23:06:01 +0000"
+   "d": "Thu, 03 Dec 2026 08:31:02 +0000"
   },
   {
-   "t": "Stock Market Today, Dec. 2: Marvell Rises on Record Revenue and Raised Outlook",
-   "u": "https://www.fool.com/coverage/stock-market-today/2026/12/02/stock-market-today-dec-2-marvell-rises-on-record-revenue-and-raised-outlook/?.tsrc=rss",
+   "t": "LibertyStream Infrastructure Partners (TSXV:LIB) Stock Looks Overvalued On Book Value",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/libertystream-infrastructure-partners-tsxv-lib-080953308.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 02 Dec 2026 22:30:04 +0000"
+   "d": "Thu, 03 Dec 2026 08:09:53 +0000"
   },
   {
-   "t": "If You'd Invested $1,000 in Clorox (CLX) Stock 3 Years Ago, Here's What You'd Have Today",
-   "u": "https://www.fool.com/investing/2026/12/02/if-youd-invested-1000-in-clorox-clx-stock-3-years-ago-heres-what-youd-have-today/?.tsrc=rss",
+   "t": "Bitcoin Fails To Hold $60,000 As AI Trade Slumps: Michaël Van De Poppe Says Accumulate In Bear Market To Be ‘A God In The Bull Market’",
+   "u": "https://stocktwits.com/news-articles/markets/cryptocurrency/bitcoin-fails-to-hold-60-000-as-ai-trade-slumps-michael-van-de-poppe-says-accumulate-in-bear-market-to-be-a-god-in-the-bull-market/cN55W9vR9q0?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 02 Dec 2026 22:29:02 +0000"
+   "d": "Thu, 03 Dec 2026 05:31:31 +0000"
   },
   {
-   "t": "RSP Has Nearly Doubled VOO's 2026 Gain. Should You Switch?",
-   "u": "https://www.fool.com/investing/2026/12/02/rsp-has-nearly-doubled-voo-s-2026-gain-should-you-switch/?.tsrc=rss",
+   "t": "European shares pause after five-day streak on tech fatigue",
+   "u": "https://finance.yahoo.com/markets/world-indices/articles/european-shares-pause-five-day-083723842.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 02 Dec 2026 23:43:02 +0000"
+   "d": "Thu, 03 Dec 2026 08:37:23 +0000"
   }
  ],
- "run": "2026-12-03T00:40Z",
+ "run": "2026-12-03T08:59Z",
  "errors": [
   "sec tickers: HTTP Error 403: Forbidden (https://www.sec.gov/files/company_tickers.json)",
   "sec AMAT: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0000006951.json)",
