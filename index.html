@@ -2715,6 +2715,8 @@ const qtyTxt=q=>Number(q).toLocaleString('en-US',{maximumFractionDigits:q<1?5:q<
 function ensureSym(sym,name){ if(!S.symbols.some(x=>x.sym===sym)){ S.symbols=S.symbols.concat([{sym,name:String(name||sym).slice(0,40)}]); return true; } return false; }
 function renderHold(){
   const H=(S.holdings||[]).filter(h=>h&&SYM_RE.test(h.sym)&&h.qty>0);
+  let autoSet=false; H.forEach(h=>{ if(h.buy>0) return; const P=holdPrice(h.sym); if(P&&P.old==null&&P.p>0){ h.buy=+P.p.toFixed(4); h.buyAuto=new Date().toISOString().slice(0,10); autoSet=true; } }); // no buy price → the first fresh price becomes the starting point
+  if(autoSet) save();
   let tot=0, day=0, dayBase=0, cost=0, costVal=0, noBuy=0, wait=0; const waitN=[];
   const rows=H.map(h=>{ const P=holdPrice(h.sym), val=P?P.p*h.qty:null; if(val!=null) tot+=val; else { wait++; waitN.push(h.sym); }
     if(P&&P.chg!=null){ day+=P.chg*h.qty; dayBase+=(P.p-P.chg)*h.qty; }
@@ -2723,8 +2725,8 @@ function renderHold(){
   const dayPct=dayBase?day/dayBase*100:null, pl=costVal-cost;
   $('holdSum').innerHTML=H.length?`<div>שווי כולל עכשיו</div><div class="big">${usd(tot)}</div>
     <div>היום: <b class="ltr ${day>=0?'up':'down'}">${sUsd(day)}${dayPct!=null?' ('+pct(dayPct)+')':''}</b></div>
-    ${cost?`<div>רווח/הפסד מאז הקנייה: <b class="ltr ${pl>=0?'up':'down'}">${sUsd(pl)} (${pct(pl/cost*100)})</b>${noBuy?` <span class="hint">– רק על ${H.length-noBuy===1?'מניה אחת':(H.length-noBuy)+' מניות'} עם מחיר קנייה</span>`:''}</div>`:''}
-    ${noBuy?`<div class="hint">ל־${noBuy} ${noBuy===1?'מניה':'מניות'} חסר מחיר קנייה. לחץ על מניה כדי להוסיף אותו, ואז יופיע גם הרווח או ההפסד.</div>`:''}
+    ${cost?`<div>רווח/הפסד מאז הקנייה (או ההתחלה): <b class="ltr ${pl>=0?'up':'down'}">${sUsd(pl)} (${pct(pl/cost*100)})</b>${noBuy?` <span class="hint">– רק על ${H.length-noBuy===1?'מניה אחת':(H.length-noBuy)+' מניות'} עם מחיר קנייה</span>`:''}</div>`:''}
+    ${noBuy?`<div class="hint">ל־${noBuy} ${noBuy===1?'מניה':'מניות'} עוד אין מחיר התחלה. כשיגיע מחיר עדכני, הוא יישמר כנקודת ההתחלה.</div>`:''}
     ${wait?`<div class="err">⚠️ השווי הכולל עוד לא כולל את: ${waitN.map(esc).join(', ')} – אין עדיין מחיר. הוא יגיע בדקות הקרובות (האפליקציה מורידה מחירים לאט, כדי לא לעבור את המכסה החינמית).</div>`:''}
     ${tot?`<div class="hint">לפי המחירים של עכשיו${Object.values(S.quotes).some(q=>q&&q.t)?' (עודכנו ב־'+new Date(Math.max(...H.map(h=>(S.quotes[h.sym]||{}).t||0))).toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})+')':''}. כשהבורסה פתוחה הם זזים כל הזמן.</div>`:''}`
     :'<div class="hint">עוד אין כאן מניות. לחץ על "+ הוספת מניה".</div>';
@@ -2735,7 +2737,7 @@ function renderHold(){
       <div class="hv ltr" style="text-align:right">${val!=null?usd(val):'ממתין למחיר'}</div>
       ${P&&P.pct!=null?`<div class="hr"><span>היום</span><b class="ltr ${P.pct>=0?'up':'down'}">${pct(P.pct)}</b></div>`:''}
       <div class="hr"><span>כמות</span><b class="ltr">${qtyTxt(h.qty)}</b></div>
-      <div class="hr"><span>מחיר קנייה</span><b class="ltr">${h.buy>0?usd(h.buy):'—'}</b></div>
+      <div class="hr"><span>${h.buyAuto?'מחיר התחלה':'מחיר קנייה'}</span><b class="ltr">${h.buy>0?usd(h.buy):'—'}</b></div>${h.buyAuto?`<div class="hint">המחיר מ־${fd(h.buyAuto)}. אפשר לשנות בלחיצה.</div>`:''}
       ${P?`<div class="hr"><span>${P.old!=null?'מחיר אחרון ידוע':'מחיר עכשיו'}</span><b class="ltr">${usd(P.p)}</b></div>${P.old?`<div class="hint">מ־${fd(P.old)}, עד שיגיע מחיר עדכני</div>`:''}`:''}
       ${pl!=null?`<div class="hr"><span>רווח/הפסד</span><b class="ltr ${pl>=0?'up':'down'}">${sUsd(pl)} (${pct(plp)})</b></div>`:''}</div>`; }).join('');
   $('holdGrid').querySelectorAll('.htile').forEach(t=>t.onclick=()=>editHold(t.dataset.sym));
@@ -2754,7 +2756,7 @@ $('heSave').onclick=()=>{
   if(!(qty>0)&&val>0){ const P=holdPrice(sym); if(!P){ $('heErr').textContent='אין עדיין מחיר למניה הזו, אז אי אפשר לחשב כמות מהשווי. כתוב את הכמות.'; return; } qty=+(val/P.p).toFixed(6); }
   if(!(qty>0)){ $('heErr').textContent='צריך כמות (או שווי בדולרים).'; return; }
   const added=ensureSym(sym);
-  const list=(S.holdings||[]).filter(x=>x.sym!==sym); const prev=(S.holdings||[]).find(x=>x.sym===sym)||{}; list.push({sym,qty,buy:buy>0?buy:null,px:prev.px||null,pxd:prev.pxd||null}); S.holdings=list; save();
+  const list=(S.holdings||[]).filter(x=>x.sym!==sym); const prev=(S.holdings||[]).find(x=>x.sym===sym)||{}; list.push({sym,qty,buy:buy>0?buy:null,px:prev.px||null,pxd:prev.pxd||null,...(prev.buyAuto&&buy>0&&buy===prev.buy?{buyAuto:prev.buyAuto}:{})}); S.holdings=list; save();
   $('holdEdit').classList.add('hidden'); heSym=null; renderHold();
   if(added){ renderGrid(); try{ refreshQuotes(); loadAllHistory(); }catch(e){} } };
 function openHold(){ renderHold(); $('hold').classList.remove('hidden'); requestAnimationFrame(()=>$('hold').classList.add('open')); history.pushState({...(history.state||{}),hold:1},''); }
@@ -2775,7 +2777,7 @@ function holdLink(){
     const list=(S.holdings||[]).slice(); let added=false;
     rows.forEach(r=>{ const sym=r[0], old=list.find(x=>x.sym===sym), buy=r[2]>0?+r[2]:null; if(ensureSym(sym,r[3])) added=true;
       const px=r[4]>0&&r[4]<1e7?+r[4]:null, pxd=typeof r[5]==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(r[5])?r[5]:null;
-      if(old){ old.qty=+r[1]; if(buy) old.buy=buy; if(px){ old.px=px; old.pxd=pxd; } } else list.push({sym,qty:+r[1],buy,px,pxd}); });
+      if(old){ old.qty=+r[1]; if(buy){ old.buy=buy; delete old.buyAuto; } if(px){ old.px=px; old.pxd=pxd; } } else list.push({sym,qty:+r[1],buy,px,pxd}); });
     S.holdings=list; save(); if(added){ renderGrid(); try{ refreshQuotes(); loadAllHistory(); }catch(e){} } openHold(); setStatus('הרשימה "המניות שלי" עודכנה'); };
   go();
 }
