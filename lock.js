@@ -22,9 +22,9 @@ function setPin(pin){ var old=get(); var salt=crypto.getRandomValues(new Uint8Ar
 /* ---- fingerprint / Face ID (WebAuthn, the phone's own biometric unlock) ----
    The phone keeps a private key that it uses only after your finger/face is checked.
    Here we keep just its public key, and check the phone's signature on a fresh random challenge. */
-var bioOk=false;
-try{ if(ok&&window.PublicKeyCredential&&PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable) PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().then(function(v){ bioOk=!!v; refreshSettings(); if(mode==='unlock') show('unlock'); }).catch(function(){}); }catch(e){}
-function hasBio(){ var L=get(); return !!(bioOk&&L&&L.bio&&L.bio.id); }
+var bioOk=false, bioKnown=false;
+try{ if(ok&&window.PublicKeyCredential&&PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable) PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().then(function(v){ bioOk=!!v; bioKnown=true; refreshSettings(); if(mode==='unlock'&&!v) show('unlock',{noAuto:true}); }).catch(function(){ bioKnown=true; }); else bioKnown=true; }catch(e){ bioKnown=true; }
+function hasBio(){ var L=get(); return !!((bioOk||!bioKnown)&&L&&L.bio&&L.bio.id); } // a saved fingerprint is trusted right away, without waiting for the slow check
 function sha256(buf){ return crypto.subtle.digest('SHA-256',buf); }
 function cat(a,b){ var o=new Uint8Array(a.byteLength+b.byteLength); o.set(new Uint8Array(a),0); o.set(new Uint8Array(b),a.byteLength); return o; }
 function derToRaw(der){ // ECDSA signature: DER -> r||s (64 bytes)
@@ -74,6 +74,7 @@ scr.innerHTML='<div class="lockbox" role="dialog" aria-modal="true" aria-labelle
   '<input id="lockIn" type="password" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="20">'+
   '<button id="lockBioGo" class="pri hidden" type="button">👆 כניסה בטביעת אצבע / זיהוי פנים</button>'+
   '<button id="lockGo" class="pri" type="button">כניסה</button>'+
+  '<button id="lockPin" type="button" class="lklink hidden">כניסה בקוד במקום</button>'+
   '<div id="lockErr" class="err"></div>'+
   '<button id="lockCancel" type="button" class="hidden">ביטול</button>'+
   '<button id="lockForgot" type="button" class="lklink">שכחתי את הקוד</button></div>';
@@ -93,9 +94,14 @@ function show(m,opts){
   q('lockCancel').classList.toggle('hidden',m==='unlock');
   q('lockForgot').classList.toggle('hidden',!(m==='unlock'||m==='verify'));
   var bio=m==='unlock'&&hasBio(); q('lockBioGo').classList.toggle('hidden',!bio);
-  if(bio){ q('lockMsg').textContent='היכנס בטביעת אצבע (או זיהוי פנים), או הקלד את הקוד.'; if(!(opts&&opts.noAuto)) setTimeout(function(){ if(mode==='unlock') bioGo(true); },300); }
+  pinMode(!bio);
+  if(bio){ q('lockMsg').textContent='היכנס בטביעת אצבע (או זיהוי פנים).'; if(!(opts&&opts.noAuto)) setTimeout(function(){ if(mode==='unlock') bioGo(true); },60); }
   scr.classList.remove('hidden'); document.documentElement.classList.add('locked'); inert(true);
-  if(m!=='forgot') setTimeout(function(){ try{ q('lockIn').focus(); }catch(e){} },50);
+  if(m!=='forgot'&&!bio) setTimeout(function(){ try{ q('lockIn').focus(); }catch(e){} },50);
+}
+function pinMode(on){ // with a fingerprint, the code box stays hidden (no keyboard) until asked for
+  var b=mode==='unlock'&&!on; q('lockIn').classList.toggle('hidden',b||mode==='forgot'); q('lockGo').classList.toggle('hidden',b);
+  q('lockPin').classList.toggle('hidden',!b); if(b) q('lockForgot').classList.add('hidden'); else q('lockForgot').classList.toggle('hidden',!(mode==='unlock'||mode==='verify'));
 }
 function hide(){ scr.classList.add('hidden'); document.documentElement.classList.remove('locked'); inert(false); mode=''; first=''; q('lockIn').value=''; refreshSettings(); }
 function wait(L){ var s=Math.ceil((((L&&L.until)||0)-Date.now())/1000); return s>0?s:0; }
@@ -138,6 +144,7 @@ function bioGo(auto){
   }).catch(function(){ bioBusy=false; if(!auto) q('lockErr').textContent='טביעת האצבע בוטלה או לא עבדה. נסה שוב, או הקלד את הקוד.'; });
 }
 q('lockBioGo').addEventListener('click',function(){ bioGo(false); });
+q('lockPin').addEventListener('click',function(){ pinMode(true); q('lockMsg').textContent='הקלד את הקוד כדי להיכנס.'; setTimeout(function(){ try{ q('lockIn').focus(); }catch(e){} },50); });
 q('lockGo').addEventListener('click',go);
 q('lockIn').addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); go(); } });
 q('lockCancel').addEventListener('click',function(){ if(mode==='forgot'&&forgotFrom==='unlock'&&get()){ show('unlock'); return; } hide(); });
