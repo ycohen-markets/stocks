@@ -2154,6 +2154,7 @@ $('alertBtn').onclick=()=>openView('alerts');
 $('backBtn').onclick=()=>history.back();
 /* phone back button: close the top layer instead of leaving the app */
 window.addEventListener('popstate',()=>{
+  if(window.owlBack&&window.owlBack()) return; // 🦉 the owl's sheet closes first
   if(!$('hold').classList.contains('hidden')){ closeHold(); return; }
   if(!$('newsModal').classList.contains('hidden')){ closeNewsModal(); if(newsThen){ const v=newsThen; newsThen=null; setTimeout(()=>openView(v),0); } return; }
   if(!$('noteModal').classList.contains('hidden')){ $('noteModal').classList.add('hidden'); return; }
@@ -2790,6 +2791,7 @@ initCache().then(()=>{
 });
 window.addEventListener('hashchange',()=>{ try{ holdLink(); }catch(e){} });
 </script>
+<script src="buffett.js"></script>
 <script>if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
 </body>
 </html>
