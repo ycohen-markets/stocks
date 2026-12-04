@@ -23,7 +23,7 @@ def get(url, timeout=40):
     sec = 'sec.gov' in url
     for i in range(3):
         try:
-            h = {'User-Agent': SEC_UA if sec else UA, 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*'}
+            h = {'User-Agent': SEC_UA if sec else UA, 'Accept-Encoding': 'gzip', 'Accept': '*/*'}
             req = urllib.request.Request(url, headers=h)
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 b = r.read()
@@ -51,7 +51,12 @@ def fred(series, start='2015-01-01'):
 def pct(a, b): return (b / a - 1) * 100
 
 def market_part(old):
-    S = {k: fred(v) for k, v in FRED.items()}
+    S = {}
+    for k, v in FRED.items():
+        try: S[k] = fred(v)
+        except Exception:
+            if k in ('SP500', 'NASDAQ', 'DOW'): raise  # the core of the update
+            S[k] = []  # VIX / oil / bitcoin missing today: the rest still updates
     sp = S['SP500']; nq = dict(S['NASDAQ']); dw = dict(S['DOW']); vx = dict(S['VIX'])
     days = [d for d, _ in sp]
     spd = dict(sp)
@@ -99,9 +104,10 @@ def market_part(old):
             return {'n': len(v), 'pos': round(sum(1 for x in v if x > 0) / len(v) * 100), 'med': round(med, 2)}
         past = {'dir': 'up' if up else 'down', 'thr': round(thr, 2), 'since': days[0], 'd1': stat('d1'), 'w1': stat('w1'), 'm1': stat('m1'), 'm3': stat('m3')}
     def lastof(rows, on=None):
+        if len(rows) < 2: return None
         if on:  # value on the S&P's date, change vs the previous value before it
             rows = [r for r in rows if r[0] <= on]
-            if not rows or rows[-1][0] != on: return None
+            if len(rows) < 2 or rows[-1][0] != on: return None
         return {'date': rows[-1][0], 'close': rows[-1][1], 'chg': round(pct(rows[-2][1], rows[-1][1]), 2)}
     return {
         'date': last,

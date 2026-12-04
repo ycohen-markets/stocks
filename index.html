@@ -68,6 +68,7 @@ a{color:var(--acc)}
 .lockico{font-size:40px}
 .lklink{background:none;border:0;color:var(--mut);text-decoration:underline;font-size:13px}
 html.locked,html.locked body{overflow:hidden}
+html.lockhide body>*:not(#lockScr){visibility:hidden}
 .hold{position:fixed;inset:0;z-index:30}
 .holdbg{position:absolute;inset:0;background:#000a}
 .holdpanel{position:absolute;top:0;bottom:0;right:0;width:min(440px,94vw);background:var(--card);border-left:1px solid var(--line);padding:16px;overflow-y:auto;transform:translateX(100%);transition:transform .25s ease;box-shadow:-8px 0 30px #0008}
@@ -222,7 +223,7 @@ button.pri{background:linear-gradient(90deg,#60a5fa,#a855f7);border:none;color:#
     <h2 style="margin-top:0">חיבור לנתוני שוק</h2>
     <p>כדי לקבל מחירים צריך מפתח גישה חינמי מאתר טוולב דאטה. נרשמים כאן, ואחרי ההרשמה המפתח מופיע בלוח הבקרה שלהם:</p>
     <p><a href="https://twelvedata.com/register" target="_blank" rel="noopener">twelvedata.com/register</a></p>
-    <div class="row"><input id="keyInput" placeholder="הדבק כאן את המפתח" style="flex:1;direction:ltr;min-width:240px"><button class="pri" id="saveKey">שמור והתחל</button></div>
+    <div class="row"><input id="keyInput" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="הדבק כאן את המפתח" style="flex:1;direction:ltr;min-width:240px"><button class="pri" id="saveKey">שמור והתחל</button></div>
     <div id="setupErr" class="err"></div>
   </section>
 
@@ -626,6 +627,23 @@ function load(){
   if(!d.addedDIA){ if(!d.symbols.find(x=>x.sym==='DIA')){ const i=d.symbols.findIndex(x=>x.sym==='QQQ'); d.symbols.splice(i<0?d.symbols.length:i+1,0,{sym:'DIA', name:'דאו ג\'ונס'}); } d.addedDIA=true; }
   d.hist = d.hist || {}; d.full = d.full || {}; d.intra = d.intra || {}; d.ticks = d.ticks || {}; d.quotes = d.quotes || {}; d.notes = d.notes || {};
   d.credits = d.credits || {day:'', used:0};
+  return fixS(d);
+}
+/* Make sure the saved state has the right shapes, so one broken backup or cache can never stop the app. */
+function isObj(v){ return !!v&&typeof v==='object'&&!Array.isArray(v); }
+function fixS(d){
+  ['hist','full','intra','ticks','quotes','notes','gannWatch'].forEach(k=>{ if(!isObj(d[k])) d[k]={}; });
+  Object.keys(d.quotes).forEach(k=>{ const q=d.quotes[k]; if(!isObj(q)||!(q.price>0)) delete d.quotes[k]; });
+  ['hist','full'].forEach(c=>Object.keys(d[c]).forEach(k=>{ const h=d[c][k]; if(!isObj(h)||!Array.isArray(h.values)) { delete d[c][k]; return; } h.values=h.values.filter(x=>Array.isArray(x)&&typeof x[0]==='string'&&/^\d{4}-\d{2}-\d{2}/.test(x[0])&&x[1]>0); }));
+  Object.keys(d.ticks).forEach(k=>{ if(!Array.isArray(d.ticks[k])) delete d.ticks[k]; });
+  Object.keys(d.notes).forEach(k=>{ if(!Array.isArray(d.notes[k])) delete d.notes[k]; else d.notes[k]=d.notes[k].filter(n=>isObj(n)&&n.id!=null&&n.ts>0); });
+  d.holdings=(Array.isArray(d.holdings)?d.holdings:[]).filter(h=>isObj(h)&&typeof h.sym==='string'&&/^[A-Z0-9.\/^:-]{1,15}$/.test(h.sym)&&h.qty>0&&h.qty<1e9).map(h=>({sym:h.sym,qty:+h.qty,buy:h.buy>0&&h.buy<1e7?+h.buy:null,px:h.px>0&&h.px<1e7?+h.px:null,pxd:typeof h.pxd==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(h.pxd)?h.pxd:null,...(typeof h.buyAuto==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(h.buyAuto)?{buyAuto:h.buyAuto}:{})}));
+  if(!isObj(d.credits)||typeof d.credits.day!=='string'||!(d.credits.used>=0)) d.credits={day:'',used:0};
+  if(!Array.isArray(d.symbols)||!d.symbols.length) d.symbols=DEFAULT_SYMS.slice();
+  d.symbols=d.symbols.filter(x=>isObj(x)&&typeof x.sym==='string'&&/^[A-Z0-9.\/^:-]{1,15}$/.test(x.sym)).map(x=>({...x,name:String(x.name||x.sym).slice(0,40)}));
+  if(!d.symbols.length) d.symbols=DEFAULT_SYMS.slice();
+  if(!Array.isArray(d.gannLog)) d.gannLog=[];
+  if(typeof d.apiKey!=='string') d.apiKey='';
   return d;
 }
 /* Storage: settings, notes and Gann choices stay small in localStorage;
@@ -637,8 +655,8 @@ function idbGet(k){ return new Promise(res=>{ try{ const q=idb.transaction('kv')
 function idbPut(k,v){ try{ idb.transaction('kv','readwrite').objectStore('kv').put(v,k); }catch(e){} }
 async function initCache(){
   idb=await idbOpen(); if(!idb) return;
-  for(const k of CACHE_KEYS){ const v=await idbGet(k); if(v && Object.keys(v).length) S[k]=Object.assign({},S[k],v); }
-  save(...CACHE_KEYS);
+  for(const k of CACHE_KEYS){ const v=await idbGet(k); if(isObj(v) && Object.keys(v).length) S[k]=Object.assign({},S[k],v); }
+  fixS(S); save(...CACHE_KEYS);
   askPersist();
 }
 /* Ask the browser not to clear this app's storage when the phone is short on space. */
@@ -663,7 +681,7 @@ function setStatus(t){ $('status').textContent = t; }
 
 /* ---------- rate-limited queue: free tier = 8 credits per minute ---------- */
 const queue=[]; const sent=[]; let qRunning=false;
-function enqueue(path, cost, urgent){ return new Promise((res,rej)=>{ const j={path,cost,res,rej}; urgent?queue.unshift(j):queue.push(j); runQueue(); }); }
+function enqueue(path, cost, urgent){ return new Promise((res,rej)=>{ const j={path,cost,res,rej,urgent:!!urgent}; urgent?queue.unshift(j):queue.push(j); runQueue(); }); }
 async function runQueue(){
   if(qRunning) return; qRunning=true;
   while(queue.length){
@@ -671,29 +689,35 @@ async function runQueue(){
     while(sent.length && now-sent[0].t>61000) sent.shift();
     const used=sent.reduce((a,b)=>a+b.c,0);
     const job=queue[0];
+    if(S.credits.day!==utcDay()) S.credits={day:utcDay(),used:0};
+    if(S.credits.used+job.cost>800 && !job.urgent){ queue.shift(); const er=new Error('נגמרה המכסה היומית של 800 בקשות. המחירים יתעדכנו שוב אחרי חצות לפי השעון העולמי (02:00 או 03:00 שעון ישראל).'); er.code='quota'; job.rej(er); continue; }
     if(used+job.cost>7){ setStatus('ממתין למכסת הבקשות של הדקה… ('+queue.length+' בתור)'); await new Promise(r=>setTimeout(r,3000)); continue; }
     queue.shift(); sent.push({t:now,c:job.cost});
     if(S.credits.day!==utcDay()) S.credits={day:utcDay(),used:0};
-    S.credits.used+=job.cost; save();
+    S.credits.used+=job.cost; save(); let reached=false;
     try{
       const sep = job.path.includes('?')?'&':'?';
-      const r = await fetch(API+job.path+sep+'apikey='+encodeURIComponent(S.apiKey));
+      const r = await fetch(API+job.path+sep+'apikey='+encodeURIComponent(S.apiKey)); reached=true;
       const j = await r.json();
-      if(j && j.status==='error') throw new Error(j.message||'שגיאה');
+      if(j && j.status==='error'){ const er=new Error(j.message||'שגיאה'); er.code=j.code;
+        if(j.code===429){ if(/day|daily/i.test(j.message||'')){ S.credits.used=800; save(); } else sent.push({t:Date.now(),c:8}); } // over the limit: stop for the day, or wait a minute
+        throw er; }
       job.res(j);
-    }catch(e){ job.rej(e); }
+    }catch(e){ if(!reached){ S.credits.used=Math.max(0,S.credits.used-job.cost); save(); } job.rej(e); } // no answer = no credit spent
   }
   qRunning=false;
 }
 
 /* ---------- data ---------- */
-const histFail={}; // sym -> day it failed (in memory), so a broken symbol isn't retried every tick
-function needHist(sym){ const h=S.hist[sym]; return !(h && h.date===today()) && histFail[sym]!==today(); }
+const histFail={}; // sym -> until when not to retry (in memory), so a broken symbol isn't retried every tick
+function histBlocked(sym){ const f=histFail[sym]; return !!f&&(f===today()||(typeof f==='number'&&Date.now()<f)); }
+function markHistFail(sym,e){ if(e&&(e.code==='quota'||e.code===429)) return; histFail[sym]=e&&e.code?today():Date.now()+30*60000; } // API refusal: until tomorrow; no network: 30 minutes; limits: the queue waits anyway
+function needHist(sym){ const h=S.hist[sym]; return !(h && h.date===today()) && !histBlocked(sym); }
 async function loadHistory(sym){
   const h=S.hist[sym];
   if(h && h.v===2 && h.date===today() && h.values && h.values.length) return;
-  if(histFail[sym]===today()) throw new Error('נכשל היום');
-  let j; try{ j = await enqueue('/time_series?symbol='+encodeURIComponent(sym)+'&interval=1day&outputsize='+(sym.includes('/')?1500:1000), 1); }catch(e){ histFail[sym]=today(); throw e; }
+  if(histBlocked(sym)) throw new Error('נכשל, ננסה שוב מאוחר יותר');
+  let j; try{ j = await enqueue('/time_series?symbol='+encodeURIComponent(sym)+'&interval=1day&outputsize='+(sym.includes('/')?1500:1000), 1); }catch(e){ markHistFail(sym,e); throw e; }
   const vals=(j.values||[]).map(v=>[v.datetime.slice(0,10), parseFloat(v.close), parseFloat(v.high), parseFloat(v.low)]).filter(v=>v[0]&&v[1]>0).reverse();
   // memory: days older than the new download are kept, so the daily history grows over the years instead of being replaced
   const old=(h&&h.v===2&&Array.isArray(h.values))?h.values:[], first=vals.length?vals[0][0]:'9';
@@ -743,7 +767,7 @@ async function loadLong(cfg){
   const t=await (await fetch(cfg.url)).text();
   const rows=t.trim().split(/\r?\n/); const head=rows[0].split(',');
   const ci=head.indexOf(cfg.col), di=0;
-  return rows.slice(1).map(r=>r.split(',')).map(c=>{ let d=c[di]; if(d.length===7) d+='-01'; return [d, parseFloat(c[ci])]; }).filter(v=>v[0]&&!isNaN(v[1]));
+  return rows.slice(1).map(r=>r.split(',')).map(c=>{ let d=String(c[di]||'').trim(); if(/^\d{4}-\d{2}$/.test(d)) d+='-01'; return [d, parseFloat(c[ci])]; }).filter(v=>/^\d{4}-\d{2}-\d{2}$/.test(v[0])&&v[1]>0&&isFinite(v[1])); // outside data: only real dates and prices
 }
 let refreshing=false;
 async function refreshQuotes(){
@@ -767,7 +791,7 @@ async function refreshQuotesInner(){
       }
       save('quotes','ticks'); renderGrid(); try{ updateAnomBtn(); }catch(e){} if(cur && ch.includes(cur)) renderDetail();
       if(cur && ch.includes(cur) && range==='ticks') loadIntra(cur).then(()=>{ if(cur&&range==='ticks') renderDetail(); }).catch(()=>{});
-    }catch(e){ errs.push(ch.join(',')+': '+e.message); }
+    }catch(e){ if(e.code==='quota'){ if(!errs.includes(e.message)) errs.push(e.message); } else errs.push(ch.join(',')+': '+e.message); }
   }
   const t=new Date().toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'});
   setStatus((errs.length?'שגיאה ב: '+errs.join(' | ')+' · ':'')+'עודכן '+t+' · בקשות היום: '+S.credits.used+'/800');
@@ -787,6 +811,9 @@ function tzParts(tz,d){
   const o={}; f.formatToParts(d||new Date()).forEach(p=>o[p.type]=p.value);
   return {wd:o.weekday, mins:(parseInt(o.hour)%24)*60+parseInt(o.minute)};
 }
+/* is this quote from today's trading session? (otherwise its % is from an earlier day: weekend, holiday, or before the open) */
+function nyDay(){ try{ return new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(new Date()); }catch(e){ return utcDay(); } }
+function qFresh(sym){ const q=S.quotes[sym]; if(!q||!q.price) return false; if(sym.includes('/')) return !!q.t&&Date.now()-q.t<26*3600e3; return q.d===nyDay(); }
 function hhmm(m){ m=((m%1440)+1440)%1440; return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'); }
 function hoursInfo(sym){
   if(sym.includes('/')) return {text:'מסחר עשרים וארבע שעות, כל השבוע', open:true};
@@ -805,7 +832,7 @@ function hoursHTML(sym){
 
 /* ---------- home grid ---------- */
 // "x times its normal move" – shown only when today's move is clearly bigger than this asset's usual daily move
-function xrHTML(sym){ const r=moveRatio(sym); if(r==null||r<1.5) return ''; const c=r>=3?'#ef4444':r>=2?'#f59e0b':'#60a5fa';
+function xrHTML(sym){ if(!qFresh(sym)) return ''; const r=moveRatio(sym); if(!(r>=1.5)) return ''; const c=r>=3?'#ef4444':r>=2?'#f59e0b':'#60a5fa';
   return `<div class="xr" style="color:${c}">⚡ פי ${r.toFixed(1)} מהתנועה הרגילה שלה (${typicalMove(sym).toFixed(1)}% ביום)</div>`; }
 function renderGrid(){
   updateMoodBtn();
@@ -826,7 +853,7 @@ function renderGrid(){
       ${xrHTML(s.sym)}
       <canvas></canvas>
       ${hoursHTML(s.sym)}
-      <div class="meta"><span>${q.t?new Date(q.t).toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'}):''}</span>${n?`<span class="badge">${n}</span>`:''}</div>`;
+      <div class="meta"><span>${q.t?(q.d&&!qFresh(s.sym)?'המחיר מ־'+fd(q.d):new Date(q.t).toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})):''}</span>${n?`<span class="badge">${n}</span>`:''}</div>`;
     c.onclick=()=>openDetail(s.sym);
     g.appendChild(c);
     spark(c.querySelector('canvas'), s.sym);
@@ -990,7 +1017,7 @@ function statsFor(sym){
     const hi=Math.max(...h.map(x=>x[2]||x[1])), lo=Math.min(...h.map(x=>x[3]||x[1])); mid=(hi+lo)/2; above=last>=mid; }
   return {from:v[0][0], ath:{p:v[ath][1],d:v[ath][0]}, cur, mdd:best.dd, mddPeak:best.p!=null?v[best.p]:null, mddTrough:best.t!=null?v[best.t]:null, rec, vol, mid, above, last};
 }
-const fd=d=>d?d.split('-').reverse().join('/'):'';
+const fd=d=>d?esc(String(d).split('-').reverse().join('/')):'';
 
 /* ---------- a related asset shown inside the detail of another (bitcoin ⇄ MSTR) ---------- */
 const LINKS={'BTC/USD':'MSTR','MSTR':'BTC/USD'};
@@ -2129,6 +2156,7 @@ function showDetail(sym){
   renderDetail();
 }
 function openDetail(sym){
+  if(!$('settings').classList.contains('hidden')){ $('settings').classList.add('hidden'); pendingView=null; history.replaceState({layer:'detail',sym},''); showDetail(sym); return; } // from Settings: the stock view takes Settings' place in the history
   if(cur) history.replaceState({layer:'detail',sym},''); else history.pushState({layer:'detail',sym},'');
   showDetail(sym);
 }
@@ -2221,12 +2249,12 @@ function mergeAutoNews(){
   if(A.vix&&(!NEWS.mood||(NEWS.mood.date||'')<A.vix.date)) NEWS.mood={date:A.vix.date,vix:A.vix.close,note:`${A.vix.chg>=0?'עלה':'ירד'} ב־${Math.abs(A.vix.chg).toFixed(1)}% מיום המסחר הקודם (עדכון אוטומטי)`,auto:true};
   // today's item, when Claude has not written one for this trading day
   const lastN=NEWS.items.reduce((m,x)=>x.date>m?x.date:m,'');
-  if(A.date>lastN && !NEWS.items.some(x=>x.id===A.date)){
+  if(A.sp && A.date>lastN && !NEWS.items.some(x=>x.id===A.date)){
     const big=(A.dramatic||[]).length>0, up=A.sp.chg>=0;
     const heads=(AUTO.headlines||[]).slice(0,6);
     NEWS.items.push({id:A.date,date:A.date,when:heWhen(A.date),level:big?'big':'normal',auto:true,
       title:big?`${up?'עלייה חריגה':'נפילה חריגה'} בשוק: האס אנד פי 500 ${aP(A.sp.chg)}`:`יום מסחר ${Math.abs(A.sp.chg)<0.5?'שקט':up?'של עליות':'של ירידות'}: האס אנד פי 500 ${aP(A.sp.chg)}`,
-      what:`בסגירה: האס אנד פי 500 ${aP(A.sp.chg)}, הנאסדק ${aP(A.nq.chg)}, הדאו ג'ונס ${aP(A.dw.chg)}. מדד הפחד VIX: ${Number(A.vix.close).toFixed(2)} (${aP(A.vix.chg)}).`+(A.oil?` נפט: ${aP(A.oil.chg)}.`:'')+(A.btc?` ביטקוין: ${aP(A.btc.chg)}.`:''),
+      what:`בסגירה: האס אנד פי 500 ${aP(A.sp.chg)}, הנאסדק ${A.nq?aP(A.nq.chg):'—'}, הדאו ג'ונס ${A.dw?aP(A.dw.chg):'—'}.`+(A.vix?` מדד הפחד VIX: ${Number(A.vix.close).toFixed(2)} (${aP(A.vix.chg)}).`:'')+(A.oil?` נפט: ${aP(A.oil.chg)}.`:'')+(A.btc?` ביטקוין: ${aP(A.btc.chg)}.`:''),
       why:[],past:big?pastTxt(A.past):'',
       unsure:'זה עדכון אוטומטי: המספרים נלקחו ממקור רשמי (הבנק הפדרלי של סנט לואיס), אבל הסיבות לא נבדקו. הכותרות למטה (באנגלית) מראות על מה דיברו בעולם.',
       srcLabel:'כותרות מהעולם (באנגלית)',sources:heads.map(h=>({t:h.src+': '+h.t,u:h.u}))});
@@ -2357,7 +2385,7 @@ function anomFlags(sym){
     if(st.btc_held&&st.btc_cost){ const b=(S.quotes['BTC/USD']||{}).price; if(b&&b<st.btc_cost) add('btc','הביטקוין שלה שווה פחות ממה ששילמה',`קנתה במחיר ממוצע של ${fmt(st.btc_cost,0)} $, והיום הביטקוין ב־${fmt(b,0)} $ (${fSgn((b-st.btc_cost)/st.btc_cost*100)}). ההפסד על הנייר: כ־${fBig(st.btc_held*(st.btc_cost-b))}.`); }
     (st.extra||[]).forEach(x=>out.push({t:esc(x.t),d:esc(x.d)}));
   }
-  if(q.vol>0&&q.avgVol>0&&q.vol/q.avgVol>=2) out.push({t:'מסחר ער מאוד היום',d:`נסחרו פי ${(q.vol/q.avgVol).toFixed(1)} יותר מניות מהרגיל. בדרך כלל זה קורה כשיש חדשות.`});
+  if(qFresh(sym)&&q.vol>0&&q.avgVol>0&&q.vol/q.avgVol>=2) out.push({t:'מסחר ער מאוד היום',d:`נסחרו פי ${(q.vol/q.avgVol).toFixed(1)} יותר מניות מהרגיל. בדרך כלל זה קורה כשיש חדשות.`});
   const w=q.wk52; if(w&&w.high&&q.price){ const hi=parseFloat(w.high), dn=(q.price-hi)/hi*100; if(dn<=-40) out.push({t:'רחוקה מאוד מהשיא',d:`המחיר נמוך ב־${fPc(-dn,0)} מהשיא של השנה האחרונה (${fmt(hi)}).`}); }
   return out;
 }
@@ -2482,10 +2510,11 @@ $('keyShow').onclick=()=>{ const k=$('keyEdit'); k.type=k.type==='password'?'tex
 $('symAdd').onclick=()=>{ const r=symRow('',''); $('symEdit').appendChild(r); r.querySelector('input').focus(); };
 $('settingsBtn').onclick=()=>$('settings').classList.contains('hidden')?showSettings():history.back();
 $('closeSettings').onclick=()=>history.back();
-$('saveSettings').onclick=async()=>{
+$('saveSettings').onclick=async()=>{ const btn=$('saveSettings'); if(btn.disabled) return; btn.disabled=true; try{ await saveSettingsNow(); } finally { btn.disabled=false; } };
+async function saveSettingsNow(){
   const rows=[...$('symEdit').querySelectorAll('.sym-row')].map(r=>({name:r.querySelector('[data-f=name]').value.trim(), sym:r.querySelector('[data-f=sym]').value.trim().toUpperCase().replace(/\s+/g,'')}));
   const seen=new Set(), list=[];
-  for(const r of rows){ if(!r.sym) continue; if(seen.has(r.sym)) continue; seen.add(r.sym); list.push({sym:r.sym, name:r.name||r.sym}); }
+  for(const r of rows){ if(!r.sym) continue; if(!SYM_RE.test(r.sym)){ $('setErr').textContent='הסימן "'+r.sym+'" לא תקין. כותבים סימן אחד בכל שורה, באנגלית, למשל NVDA.'; return; } if(seen.has(r.sym)) continue; seen.add(r.sym); list.push({sym:r.sym, name:r.name||r.sym}); }
   if(!list.length){ $('setErr').textContent='צריך להשאיר לפחות נכס אחד.'; return; }
   const key=$('keyEdit').value.trim();
   if(key && key!==S.apiKey){
@@ -2495,8 +2524,8 @@ $('saveSettings').onclick=async()=>{
   }
   if(!key){ $('setErr').textContent='בלי מפתח גישה האפליקציה לא יכולה לקבל מחירים.'; return; }
   S.apiKey=key; S.interval=parseInt($('intervalSel').value)||15; S.symbols=list;
-  save(); history.back(); if(cur && !list.some(x=>x.sym===cur)){ cur=null; setTimeout(()=>applyState(null),50); } startTimer(); renderGrid(); loadAllHistory(); refreshQuotes();
-};
+  save(); if(!$('settings').classList.contains('hidden')) history.back(); if(cur && !list.some(x=>x.sym===cur)){ cur=null; setTimeout(()=>applyState(null),50); } startTimer(); renderGrid(); loadAllHistory(); refreshQuotes();
+}
 $('exportBtn').onclick=()=>{ S.lastBackup=today(); save(); try{ memReport(); }catch(e){} const b=new Blob([JSON.stringify({...S,apiKey:''})],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='stock-tracker-backup-'+today()+'.json'; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },2000); setStatus('קובץ הגיבוי נשמר בתיקיית ההורדות'); };
 $('importBtnFake').onclick=()=>$('importFile').click();
 $('importFile').onchange=async e=>{ const f=e.target.files[0]; e.target.value=''; if(!f) return;
@@ -2509,7 +2538,7 @@ $('importFile').onchange=async e=>{ const f=e.target.files[0]; e.target.value=''
     const hist={...(S.hist||{})}; Object.entries((d.hist&&typeof d.hist==='object')?d.hist:{}).forEach(([sym,bh])=>{ if(!bh||!Array.isArray(bh.values)) return; const mine=hist[sym];
       if(!mine||!Array.isArray(mine.values)){ hist[sym]=bh; return; } const m=new Map(); bh.values.forEach(x=>{ if(Array.isArray(x)&&x[1]>0) m.set(x[0],x); }); mine.values.forEach(x=>m.set(x[0],x)); hist[sym]={...mine,values:[...m.values()].sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0)}; });
     const glog=(Array.isArray(S.gannLog)?S.gannLog:[]).slice(); (Array.isArray(d.gannLog)?d.gannLog:[]).forEach(e=>{ if(e&&!glog.some(x=>x.sym===e.sym&&x.k===e.k&&x.lvl===e.lvl&&x.d===e.d)) glog.push(e); });
-    S={...S,...d,notes,hist,gannLog:glog,gannWatch:{...(d.gannWatch||{}),...(S.gannWatch||{})}}; S.apiKey=k||d.apiKey||''; CACHE_KEYS.forEach(c=>S[c]=S[c]||{});
+    S=fixS({...S,...d,notes,hist,gannLog:glog,gannWatch:{...(isObj(d.gannWatch)?d.gannWatch:{}),...(S.gannWatch||{})}}); S.apiKey=k||(typeof d.apiKey==='string'?d.apiKey:'');
     save(...CACHE_KEYS); renderGrid(); setStatus('השחזור הצליח. הסימונים מהגיבוי חוברו לסימונים הקיימים.'); history.back();
   }catch(err){ setStatus('הקובץ הזה לא נראה כמו גיבוי של האפליקציה'); } };
 
@@ -2571,7 +2600,7 @@ function unusualMoves(){
   // what the app itself sees today: big moves of the whole market or of single assets
   const idx=new Set(['SPY','QQQ','DIA','EIS']), out=[];
   // indexes: a fixed 2%. Single assets: at least 2.5 times their own normal daily move (and at least 3%), so a jumpy stock isn't flagged for an ordinary day
-  S.symbols.forEach((s,i)=>{ const q=S.quotes[s.sym]; if(!q||q.pct==null) return; const r=moveRatio(s.sym);
+  S.symbols.forEach((s,i)=>{ const q=S.quotes[s.sym]; if(!q||q.pct==null||isNaN(q.pct)||!qFresh(s.sym)) return; const r=moveRatio(s.sym);
     const hit=idx.has(s.sym)?Math.abs(q.pct)>=2:(r!=null?(r>=2.5&&Math.abs(q.pct)>=3):Math.abs(q.pct)>=(s.sym==='BTC/USD'||s.sym==='MSTR'?8:6));
     if(hit) out.push({s,i,q,r}); });
   return out.sort((a,b)=>(b.r||Math.abs(b.q.pct)/2)-(a.r||Math.abs(a.q.pct)/2));
@@ -2633,7 +2662,7 @@ function typicalMove(sym){
   let a=0; for(let i=1;i<v.length;i++) a+=Math.abs(v[i][1]/v[i-1][1]-1);
   return a/(v.length-1)*100;
 }
-function moveRatio(sym){ const q=S.quotes[sym]; const t=typicalMove(sym); if(!q||q.pct==null||!t) return null; return Math.abs(q.pct)/t; }
+function moveRatio(sym){ const q=S.quotes[sym]; const t=typicalMove(sym); if(!q||q.pct==null||isNaN(q.pct)||!t) return null; return Math.abs(q.pct)/t; }
 const mLv=(x,a)=>x<a[0]?0:x<a[1]?1:x<a[2]?2:3;
 const sd=a=>{ const m=a.reduce((s,x)=>s+x,0)/a.length; return Math.sqrt(a.reduce((s,x)=>s+(x-m)**2,0)/(a.length-1)); };
 function moodScore(parts){ const W=parts.reduce((a,x)=>a+x.w,0), sc=parts.reduce((a,x)=>a+x.l*x.w,0)/W; return {score:Math.round(sc/3*100), L:sc<0.75?0:sc<1.5?1:sc<2.25?2:3}; }
@@ -2716,16 +2745,16 @@ const qtyTxt=q=>Number(q).toLocaleString('en-US',{maximumFractionDigits:q<1?5:q<
 function ensureSym(sym,name){ if(!S.symbols.some(x=>x.sym===sym)){ S.symbols=S.symbols.concat([{sym,name:String(name||sym).slice(0,40)}]); return true; } return false; }
 function renderHold(){
   const H=(S.holdings||[]).filter(h=>h&&SYM_RE.test(h.sym)&&h.qty>0);
-  let autoSet=false; H.forEach(h=>{ if(h.buy>0) return; const P=holdPrice(h.sym); if(P&&P.old==null&&P.p>0){ h.buy=+P.p.toFixed(4); h.buyAuto=new Date().toISOString().slice(0,10); autoSet=true; } }); // no buy price → the first fresh price becomes the starting point
+  let autoSet=false; H.forEach(h=>{ if(h.buy>0) return; const q=S.quotes[h.sym]; if(q&&q.price>0&&q.t>Date.now()-Math.max(30,S.interval*3)*60000){ h.buy=+q.price.toFixed(4); h.buyAuto=today(); autoSet=true; } }); // no buy price → the first FRESH live price becomes the starting point
   if(autoSet) save();
   let tot=0, day=0, dayBase=0, cost=0, costVal=0, noBuy=0, wait=0; const waitN=[];
   const rows=H.map(h=>{ const P=holdPrice(h.sym), val=P?P.p*h.qty:null; if(val!=null) tot+=val; else { wait++; waitN.push(h.sym); }
-    if(P&&P.chg!=null){ day+=P.chg*h.qty; dayBase+=(P.p-P.chg)*h.qty; }
+    if(P&&P.chg!=null&&!isNaN(P.chg)&&qFresh(h.sym)){ day+=P.chg*h.qty; dayBase+=(P.p-P.chg)*h.qty; } // only today's session counts as "today"
     if(h.buy>0&&val!=null){ cost+=h.buy*h.qty; costVal+=val; } else if(!(h.buy>0)) noBuy++;
     return {h,P,val}; }).sort((a,b)=>(b.val||0)-(a.val||0));
   const dayPct=dayBase?day/dayBase*100:null, pl=costVal-cost;
-  $('holdSum').innerHTML=H.length?`<div>שווי כולל עכשיו</div><div class="big">${usd(tot)}</div>
-    <div>היום: <b class="ltr ${day>=0?'up':'down'}">${sUsd(day)}${dayPct!=null?' ('+pct(dayPct)+')':''}</b></div>
+  $('holdSum').innerHTML=H.length?`<div>שווי כולל עכשיו</div><div class="big">${wait===H.length?'—':usd(tot)}</div>
+    ${dayBase?`<div>היום: <b class="ltr ${day>=0?'up':'down'}">${sUsd(day)}${dayPct!=null?' ('+pct(dayPct)+')':''}</b></div>`:''}
     ${cost?`<div>רווח/הפסד מאז הקנייה (או ההתחלה): <b class="ltr ${pl>=0?'up':'down'}">${sUsd(pl)} (${pct(pl/cost*100)})</b>${noBuy?` <span class="hint">– רק על ${H.length-noBuy===1?'מניה אחת':(H.length-noBuy)+' מניות'} עם מחיר קנייה</span>`:''}</div>`:''}
     ${noBuy?`<div class="hint">ל־${noBuy} ${noBuy===1?'מניה':'מניות'} עוד אין מחיר התחלה. כשיגיע מחיר עדכני, הוא יישמר כנקודת ההתחלה.</div>`:''}
     ${wait?`<div class="err">⚠️ השווי הכולל עוד לא כולל את: ${waitN.map(esc).join(', ')} – אין עדיין מחיר. הוא יגיע בדקות הקרובות (האפליקציה מורידה מחירים לאט, כדי לא לעבור את המכסה החינמית).</div>`:''}
@@ -2736,7 +2765,7 @@ function renderHold(){
     return `<div class="htile" data-sym="${esc(h.sym)}" style="--c:${esc(L.c)}">
       <div class="hn">${L.i} ${esc(s.name)}</div><div class="hint ltr" style="text-align:right">${esc(h.sym)}</div>
       <div class="hv ltr" style="text-align:right">${val!=null?usd(val):'ממתין למחיר'}</div>
-      ${P&&P.pct!=null?`<div class="hr"><span>היום</span><b class="ltr ${P.pct>=0?'up':'down'}">${pct(P.pct)}</b></div>`:''}
+      ${P&&P.pct!=null&&!isNaN(P.pct)?`<div class="hr"><span>${qFresh(h.sym)?'היום':'ביום המסחר האחרון'}</span><b class="ltr ${P.pct>=0?'up':'down'}">${pct(P.pct)}</b></div>`:''}
       <div class="hr"><span>כמות</span><b class="ltr">${qtyTxt(h.qty)}</b></div>
       <div class="hr"><span>${h.buyAuto?'מחיר התחלה':'מחיר קנייה'}</span><b class="ltr">${h.buy>0?usd(h.buy):'—'}</b></div>${h.buyAuto?`<div class="hint">המחיר מ־${fd(h.buyAuto)}. אפשר לשנות בלחיצה.</div>`:''}
       ${P?`<div class="hr"><span>${P.old!=null?'מחיר אחרון ידוע':'מחיר עכשיו'}</span><b class="ltr">${usd(P.p)}</b></div>${P.old?`<div class="hint">מ־${fd(P.old)}, עד שיגיע מחיר עדכני</div>`:''}`:''}
@@ -2744,7 +2773,7 @@ function renderHold(){
   $('holdGrid').querySelectorAll('.htile').forEach(t=>t.onclick=()=>editHold(t.dataset.sym));
 }
 let heSym=null;
-function editHold(sym){ heSym=sym||null; const h=sym?(S.holdings||[]).find(x=>x.sym===sym):null;
+function editHold(sym){ heSym=sym||null; const h=sym?(S.holdings||[]).find(x=>x.sym===sym):null; delete $('heDel').dataset.c; $('heDel').textContent='מחק מהרשימה';
   $('heTitle').textContent=h?'עריכה: '+((S.symbols.find(x=>x.sym===sym)||{}).name||sym):'הוספת מניה';
   $('heSym').value=h?h.sym:''; $('heSym').disabled=!!h; $('heQty').value=h?h.qty:''; $('heVal').value=''; $('heBuy').value=h&&h.buy>0?h.buy:''; $('heErr').textContent='';
   $('heDel').classList.toggle('hidden',!h); $('holdEdit').classList.remove('hidden'); $('holdEdit').scrollIntoView({block:'nearest'}); }

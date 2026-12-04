@@ -588,7 +588,8 @@ function E(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ retur
 /* ---- style ---- */
 var css=document.createElement('style');
 css.textContent=[
-'.owlfab{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:15;width:74px;height:84px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}',
+'.owlfab{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:15;width:62px;height:72px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .3s}',
+'.owlfab.scroll{opacity:.25}',
 '.owlfab:hover{border:0}',
 '.owlfab svg,.owlmini svg{width:100%;height:100%;overflow:visible}','.owlfab svg{filter:drop-shadow(0 4px 8px #0008)}',
 'html.locked .owlfab{display:none}',
@@ -660,7 +661,7 @@ css.textContent=[
 '@keyframes owlFid{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}',
 '@keyframes owlDrop{0%{transform:translateY(-2px);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translateY(6px);opacity:0}}',
 '@keyframes owlUp{from{transform:translateY(40px);opacity:.6}to{transform:none;opacity:1}}',
-'body{padding-bottom:96px}',
+'body{padding-bottom:84px}',
 '@media (prefers-reduced-motion:reduce){.ow *,.owlpanel{animation:none!important}}'
 ].join('\n');
 document.head.appendChild(css);
@@ -714,8 +715,8 @@ function isNew(){ return st().seen!==day(); }
 /* something worth telling: a big move today in the market or in one of the stocks in the list */
 function bigMoves(){
   var out=[]; try{ var Q=S.quotes||{};
-    S.symbols.forEach(function(s){ var p=(Q[s.sym]||{}).pct; if(p==null||isNaN(p)) return; var lim=(s.sym==='BTC/USD'||s.sym==='MSTR')?8:6; if(Math.abs(p)>=lim) out.push(s.sym); });
-    var spy=(Q.SPY||{}).pct, qqq=(Q.QQQ||{}).pct;
+    S.symbols.forEach(function(s){ var p=tp(s.sym); if(p==null) return; var lim=(s.sym==='BTC/USD'||s.sym==='MSTR')?8:6; if(Math.abs(p)>=lim) out.push(s.sym); });
+    var spy=tp('SPY'), qqq=tp('QQQ');
     if(spy!=null&&Math.abs(spy)>=1.5&&out.indexOf('SPY')<0) out.push('SPY');
     if(qqq!=null&&Math.abs(qqq)>=2&&out.indexOf('QQQ')<0) out.push('QQQ');
   }catch(e){} return out.sort();
@@ -723,12 +724,12 @@ function bigMoves(){
 function evKey(){ var m=bigMoves(); return m.length?day()+':'+m.join(','):''; }
 /* not sure what to think: no prices yet, or the market sends mixed signals */
 function unsure(){
-  try{ var Q=S.quotes||{}, spy=(Q.SPY||{}).pct, qqq=(Q.QQQ||{}).pct;
+  try{ var Q=S.quotes||{}, spy=tp('SPY'), qqq=tp('QQQ');
     var anyPx=S.symbols.some(function(s){ return (Q[s.sym]||{}).price>0; });
     if(!anyPx) return true;
     if(spy!=null&&qqq!=null&&spy*qqq<0&&Math.abs(spy)>=0.4&&Math.abs(qqq)>=0.4) return true;
     if(spy!=null&&Math.abs(spy)>=1&&Math.abs(spy)<1.5) return true;
-    var up=0,dn=0; (S.holdings||[]).forEach(function(h){ var p=(Q[h.sym]||{}).pct; if(p>=3) up++; if(p<=-3) dn++; }); if(up&&dn) return true;
+    var up=0,dn=0; (S.holdings||[]).forEach(function(h){ var p=tp(h.sym); if(p>=3) up++; if(p<=-3) dn++; }); if(up&&dn) return true;
   }catch(e){ return true; }
   return false;
 }
@@ -764,8 +765,10 @@ function typeInto(el,text){
 
 /* ---- market mood → which lesson fits today ---- */
 function q(sym){ try{ return (S.quotes||{})[sym]||{}; }catch(e){ return {}; } }
+function fresh(sym){ try{ return qFresh(sym); }catch(e){ return false; } } // only today's session counts
+function tp(sym){ var x=q(sym); return fresh(sym)&&x.pct!=null&&!isNaN(x.pct)?x.pct:null; } // today's % or null
 function moodLine(){
-  var spy=q('SPY').pct, btc=q('BTC/USD').pct;
+  var spy=tp('SPY'), btc=tp('BTC/USD');
   if(spy!=null&&!isNaN(spy)&&spy<=-1.5) return {tag:'fear',t:'היום השוק יורד חזק ('+fmtP(spy)+' באס אנד פי 500). זה בדיוק הרגע ששיעור על פחד שווה הכי הרבה:'};
   if(spy!=null&&!isNaN(spy)&&spy>=1.5) return {tag:'euphoria',t:'היום השוק עולה חזק ('+fmtP(spy)+' באס אנד פי 500). כשכולם שמחים, כדאי לזכור:'};
   if(btc!=null&&!isNaN(btc)&&Math.abs(btc)>=8) return {tag:'bitcoin',t:'הביטקוין זז היום '+fmtP(btc)+'. מה באפט חשב עליו:'};
@@ -800,8 +803,8 @@ function greet(){ var h=new Date().getHours(); return h<5?'לילה טוב!':h<1
 /* ---- the stock-check tab: simple Graham/Buffett-style tests over fundamentals.json ---- */
 function big(n){ if(n==null||isNaN(n)) return '—'; var a=Math.abs(n), s=n<0?'-':'';
   return a>=1e12?s+(a/1e12).toFixed(2)+' טריליון $':a>=1e9?s+(a/1e9).toFixed(a>=1e11?0:1)+' מיליארד $':a>=1e6?s+(a/1e6).toFixed(a>=1e8?0:1)+' מיליון $':s+Math.round(a).toLocaleString('en-US')+' $'; }
-function tests(f){
-  var T=[];
+function tests(f,sym){
+  var T=[]; if(f.pe==null&&f.eps>0&&q(sym).price>0) f=Object.assign({},f,{pe:q(sym).price/f.eps});
   function add(ok,name,val,why){ T.push({ok:ok,name:name,val:val,why:why}); }
   // 1 size
   if(f.mcap!=null) add(f.mcap>=1e10?'ok':f.mcap>=2e9?'mid':'no','חברה גדולה ומבוססת','שווי שוק '+big(f.mcap),'גרהם העדיף חברות גדולות, שקשה להן להיעלם בשנה רעה');
@@ -868,19 +871,19 @@ function renderCheck(body){
     var sym=x.s.sym, f=(F.stocks||{})[sym], sp=SPECIAL[sym], L={c:'#60a5fa',i:'📈'}; try{ L=look(sym,x.i); }catch(e){}
     if(!f&&!sp) return;
     var qq=q(sym), lines='';
-    if(qq.pct!=null&&!isNaN(qq.pct)&&Math.abs(qq.pct)>=6) lines+='<div class="w">⚡ היום '+fmtP(qq.pct)+' – מר שוק במצב רוח קיצוני. השאלה היא אם העסק עצמו השתנה, לא רק המחיר.</div>';
+    if(tp(sym)!=null&&Math.abs(qq.pct)>=6) lines+='<div class="w">⚡ היום '+fmtP(qq.pct)+' – מר שוק במצב רוח קיצוני. השאלה היא אם העסק עצמו השתנה, לא רק המחיר.</div>';
     var an=0; try{ an=anomFlags(sym).length; }catch(e){}
     if(an) lines+='<div class="w">🚩 יש '+(an===1?'דבר חריג אחד':an+' דברים חריגים')+' בנתונים שלה – פרטים בכפתור "🚨 חריג".</div>';
     var head='<div class="t"><span>'+E(L.i)+' '+E(x.s.name)+(mine[sym]?'<span class="mine">💼 אצלך</span>':'')+'</span><span class="tk">'+E(sym)+'</span></div>';
     var qt=sp&&sp.tag?quoteFor(sp.tag):null;
     var qline=qt?'<details><summary>מה באפט אמר על זה</summary>'+quoteBox(qt)+'</details>':'';
     if(!f){ html+='<div class="owlcard" style="--c:'+E(L.c)+'">'+head+'<div class="v">'+E(sp.t)+'</div>'+lines+qline+'</div>'; return; }
-    var T=tests(f), ok=T.filter(function(t){ return t.ok==='ok'; }).length, md=T.filter(function(t){ return t.ok==='mid'; }).length, known=T.filter(function(t){ return t.ok; }).length;
+    var T=tests(f,sym), ok=T.filter(function(t){ return t.ok==='ok'; }).length, md=T.filter(function(t){ return t.ok==='mid'; }).length, known=T.filter(function(t){ return t.ok; }).length;
     var bar='<div class="owlscore">'+T.map(function(t){ return '<i class="'+(t.ok||'')+'"></i>'; }).join('')+'</div>';
     var score='<div class="owlhint">עומדת ב־'+ok+' מתוך '+T.length+' מבחנים'+(md?', ועוד '+md+' בחלקיות':'')+(known<T.length?' (חסרים נתונים ל־'+(T.length-known)+')':'')+'</div>';
     var det='<details><summary>פירוט המבחנים</summary>'+T.map(function(t){ return '<div class="row2">'+(MARK[t.ok]||'➖')+' <b>'+E(t.name)+'</b>: '+E(t.val)+(t.why?' <span class="owlhint">('+E(t.why)+')</span>':'')+'</div>'; }).join('')+
       '<div class="owlhint" style="margin-top:6px">הנתונים מהדוחות, נכון ל־'+E(f.mcap_date||f.q_date||F.updated||'')+'.</div></details>';
-    html+='<div class="owlcard" style="--c:'+E(L.c)+'">'+head+bar+score+'<div class="v">'+E(verdict(f,T))+'</div>'+(sp&&sp.note?'<div class="v" style="margin-top:6px">'+E(sp.note)+'</div>':'')+lines+det+qline+
+    html+='<div class="owlcard" style="--c:'+E(L.c)+'">'+head+bar+score+'<div class="v">'+E(verdict(f.pe==null&&f.eps>0&&q(sym).price>0?Object.assign({},f,{pe:q(sym).price/f.eps}):f,T))+'</div>'+(sp&&sp.note?'<div class="v" style="margin-top:6px">'+E(sp.note)+'</div>':'')+lines+det+qline+
       '<button type="button" class="go" data-sym="'+E(sym)+'">לגרף ולנתונים המלאים</button></div>';
   });
   html+='<p class="owlhint">המבחנים פשוטים ומבוססים על הדוחות האחרונים בלבד. גרהם בדק גם עשר שנים של רווחים ועשרים שנה של דיבידנדים, ואת זה אין כאן. הינשוף לא אומר מה לקנות או למכור – ההחלטה שלך.</p>';
@@ -934,6 +937,7 @@ fab.onclick=function(){ var k=evKey(), t=(!isNew()&&k&&k!==st().ev&&!moodLine())
 
 /* ---- the owl's pose follows the market; no text, just body language ---- */
 setTimeout(markFab,1500);
+var scT=null; window.addEventListener('scroll',function(){ fab.classList.add('scroll'); clearTimeout(scT); scT=setTimeout(function(){ fab.classList.remove('scroll'); },900); },{passive:true});
 setInterval(function(){ if(!document.hidden&&!sheet) markFab(); },20000);
 document.addEventListener('visibilitychange',function(){ if(!document.hidden) setTimeout(markFab,800); });
 })();

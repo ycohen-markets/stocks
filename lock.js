@@ -24,7 +24,8 @@ function setPin(pin){ var old=get(); var salt=crypto.getRandomValues(new Uint8Ar
    Here we keep just its public key, and check the phone's signature on a fresh random challenge. */
 var bioOk=false, bioKnown=false;
 try{ if(ok&&window.PublicKeyCredential&&PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable) PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().then(function(v){ bioOk=!!v; bioKnown=true; refreshSettings(); if(mode==='unlock'&&!v) show('unlock',{noAuto:true}); }).catch(function(){ bioKnown=true; }); else bioKnown=true; }catch(e){ bioKnown=true; }
-function hasBio(){ var L=get(); return !!((bioOk||!bioKnown)&&L&&L.bio&&L.bio.id); } // a saved fingerprint is trusted right away, without waiting for the slow check
+function hasBio(){ var L=get(); return !!((bioOk||!bioKnown)&&L&&L.bio&&L.bio.id&&L.bio.pk); }
+(function(){ var L=get(); if(L&&L.bio&&!L.bio.pk){ delete L.bio; L.bioRedo=1; put(L); } })(); // an old fingerprint without a checkable key: remove it, and ask to add it again // a saved fingerprint is trusted right away, without waiting for the slow check
 function sha256(buf){ return crypto.subtle.digest('SHA-256',buf); }
 function cat(a,b){ var o=new Uint8Array(a.byteLength+b.byteLength); o.set(new Uint8Array(a),0); o.set(new Uint8Array(b),a.byteLength); return o; }
 function derToRaw(der){ // ECDSA signature: DER -> r||s (64 bytes)
@@ -44,6 +45,7 @@ function bioAdd(){
     if(!c) throw new Error('no');
     var r=c.response, pk=null, alg=-7;
     try{ if(r.getPublicKey){ var k=r.getPublicKey(); if(k) pk=b64(k); } if(r.getPublicKeyAlgorithm) alg=r.getPublicKeyAlgorithm(); }catch(e){}
+    if(!pk) throw new Error('nopk'); // without the public key the phone's signature could not be checked
     var L2=get(); if(!L2) throw new Error('no'); L2.bio={id:b64(c.rawId),pk:pk,alg:alg}; if(!put(L2)) throw new Error('save'); return true;
   });
 }
@@ -55,14 +57,15 @@ function bioCheck(){
     var r=a.response, cd=JSON.parse(new TextDecoder().decode(r.clientDataJSON));
     var want=b64(ch).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
     if(cd.type!=='webauthn.get'||cd.challenge!==want||cd.origin!==location.origin) return false;
-    var ad=new Uint8Array(r.authenticatorData); if(ad.length<37||!(ad[32]&0x04)) return false; // 0x04 = the phone checked the finger/face
-    if(!L.bio.pk) return true;
-    return sha256(r.clientDataJSON).then(function(h){
+    var ad=new Uint8Array(r.authenticatorData); if(ad.length<37||!(ad[32]&0x01)||!(ad[32]&0x04)) return false; // 0x01 = present, 0x04 = the phone checked the finger/face
+    if(!L.bio.pk) return false;
+    return sha256(new TextEncoder().encode(location.hostname)).then(function(rp){ var a=new Uint8Array(rp); for(var i=0;i<32;i++) if(a[i]!==ad[i]) return false; // signed for this site only
+     return sha256(r.clientDataJSON).then(function(h){
       var data=cat(r.authenticatorData,h), ec=L.bio.alg!==-257;
       return crypto.subtle.importKey('spki',unb64(L.bio.pk),ec?{name:'ECDSA',namedCurve:'P-256'}:{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['verify']).then(function(key){
         return crypto.subtle.verify(ec?{name:'ECDSA',hash:'SHA-256'}:{name:'RSASSA-PKCS1-v1_5'},key,ec?derToRaw(r.signature):r.signature,data);
       });
-    });
+    }); });
   });
 }
 
@@ -153,10 +156,12 @@ q('lockForgot').addEventListener('click',function(){ forgotFrom=mode; show('forg
 /* ---- lock on open, and again after a minute in the background ---- */
 if(get()&&ok) show('unlock');
 document.addEventListener('visibilitychange',function(){
-  if(document.hidden){ hiddenAt=Date.now(); return; }
-  if(get()&&ok&&mode===''&&hiddenAt&&Date.now()-hiddenAt>AWAY_MS) show('unlock');
+  if(document.hidden){ hiddenAt=Date.now(); if(get()&&ok) document.documentElement.classList.add('lockhide'); return; } // hide the data from the app-switcher picture
+  document.documentElement.classList.remove('lockhide');
+  if(get()&&ok&&mode!=='unlock'&&hiddenAt&&Date.now()-hiddenAt>AWAY_MS) show('unlock'); // also when a lock dialog (change code / forgot) was left open
 });
-window.addEventListener('pageshow',function(e){ if(e.persisted&&get()&&ok&&mode==='') show('unlock'); });
+['focus','pointerdown'].forEach(function(ev){ window.addEventListener(ev,function(){ if(!document.hidden) document.documentElement.classList.remove('lockhide'); },true); }); // safety net
+window.addEventListener('pageshow',function(e){ document.documentElement.classList.remove('lockhide'); if(e.persisted&&get()&&ok&&mode!=='unlock') show('unlock'); });
 
 /* ---- the Settings part ---- */
 function note(t){ var s=q('lockState'); if(s){ s.textContent=t; s.dataset.note='1'; } }
@@ -164,7 +169,8 @@ function refreshSettings(){
   var st=q('lockState'); if(!st) return; var on=!!get();
   if(!ok){ st.textContent='הדפדפן הזה לא תומך בנעילה.'; ['lockSet','lockOff','lockNow'].forEach(function(id){ var b=q(id); if(b) b.classList.add('hidden'); }); return; }
   var keepNote=!!st.dataset.note; st.dataset.note='';
-  if(!keepNote) st.textContent=(on?'הנעילה פעילה: האפליקציה מבקשת קוד בכל פתיחה, ואחרי דקה ברקע.':'הנעילה כבויה. אם תפעיל אותה, האפליקציה תבקש קוד בכל פתיחה בטלפון הזה.')+(on&&hasBio()?' אפשר להיכנס גם בטביעת אצבע.':'');
+  var redo=on&&(get()||{}).bioRedo;
+  if(!keepNote) st.textContent=(redo?'⚠️ צריך להוסיף שוב את טביעת האצבע (שדרגנו את הבדיקה שלה). לחץ על הכפתור למטה. ':'')+(on?'הנעילה פעילה: האפליקציה מבקשת קוד בכל פתיחה, ואחרי דקה ברקע.':'הנעילה כבויה. אם תפעיל אותה, האפליקציה תבקש קוד בכל פתיחה בטלפון הזה.')+(on&&hasBio()?' אפשר להיכנס גם בטביעת אצבע.':'');
   q('lockSet').textContent=on?'שינוי הקוד':'הפעלת נעילה בקוד';
   q('lockOff').classList.toggle('hidden',!on); q('lockNow').classList.toggle('hidden',!on);
   var bb=q('lockBio'); if(bb){ var L=get(); bb.classList.remove('hidden'); bb.textContent=L&&L.bio?'הסרת טביעת האצבע':'👆 כניסה בטביעת אצבע / זיהוי פנים'; }
@@ -182,8 +188,8 @@ function bind(){
     if(!L){ show('set1',{wantBio:true}); return; }
     if(L.bio){ delete L.bio; put(L); refreshSettings(); note('טביעת האצבע הוסרה. הכניסה תהיה רק בקוד.'); return; }
     bb.disabled=true;
-    bioAdd().then(function(){ bb.disabled=false; note('טביעת האצבע נוספה. מעכשיו אפשר להיכנס בה, והקוד נשאר כגיבוי.'); refreshSettings(); })
-      .catch(function(){ bb.disabled=false; note('לא הצלחתי להוסיף טביעת אצבע (אולי בוטל). אפשר לנסות שוב.'); refreshSettings(); });
+    bioAdd().then(function(){ bb.disabled=false; var L3=get(); if(L3&&L3.bioRedo){ delete L3.bioRedo; put(L3); } note('טביעת האצבע נוספה. מעכשיו אפשר להיכנס בה, והקוד נשאר כגיבוי.'); refreshSettings(); })
+      .catch(function(e){ bb.disabled=false; note(e&&e.message==='nopk'?'הדפדפן הזה לא מאפשר לבדוק את טביעת האצבע בצורה בטוחה. עדכן את כרום ונסה שוב, או השתמש בקוד.':'לא הצלחתי להוסיף טביעת אצבע (אולי בוטל). אפשר לנסות שוב.'); refreshSettings(); });
   });
   refreshSettings();
 }

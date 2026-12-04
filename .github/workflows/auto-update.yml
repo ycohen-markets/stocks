@@ -25,6 +25,8 @@ jobs:
         run: |
           git config user.name "ycohen-markets"
           git config user.email "ycohen-markets@users.noreply.github.com"
+          # only the run time changed? then don't commit (saves a commit and a site rebuild)
+          if python3 -c "import json,subprocess,sys;new=json.load(open('auto.json'));old=json.loads(subprocess.run(['git','show','HEAD:auto.json'],capture_output=True,text=True).stdout or '{}');[d.pop('run',None) for d in (new,old)];sys.exit(0 if new==old else 1)"; then echo "no real change"; exit 0; fi
           git add auto.json
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git commit -m "עדכון אוטומטי: $(date -u +%d/%m/%Y)"
