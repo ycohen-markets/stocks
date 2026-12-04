@@ -16,7 +16,11 @@
    "close": 51257.32,
    "chg": 0.63
   },
-  "vix": null,
+  "vix": {
+   "date": "2026-12-02",
+   "close": 18.38,
+   "chg": -4.57
+  },
   "oil": {
    "date": "2026-12-01",
    "close": 86.72,
@@ -724,97 +728,97 @@
  },
  "headlines": [
   {
-   "t": "Asian tech firms lead markets higher as traders brush off Wall St swoon",
+   "t": "Dow Jones Futures: Stocks Resilient As Nvidia's Jensen Huang Grilled; CrowdStrike, Palo Alto, Anthropic Flash Buy Signals",
+   "u": "https://finance.yahoo.com/m/5f57383d-d872-3c97-b1dd-a5bcf9a1aa43/dow-jones-futures%3A-stocks.html?.tsrc=rss",
+   "src": "Yahoo Finance",
+   "d": "Fri, 04 Dec 2026 00:18:33 +0000"
+  },
+  {
+   "t": "Nvidia Reportedly Rolls Out Fast-Vesting Stock Grants To Prevent Talent Drain Amid Huang Scandal",
+   "u": "https://stocktwits.com/news-articles/markets/equity/nvidia-reportedly-rolls-out-fast-vesting-stock-grants-to-prevent-talent-drain-amid-huang-scandal/cN5d31yR9Aq?.tsrc=rss",
+   "src": "Yahoo Finance",
+   "d": "Thu, 03 Dec 2026 23:46:10 +0000"
+  },
+  {
+   "t": "S&P 500, Nasdaq End Higher As Investors Digest Jensen Huang’s Public Testimony —  NVDA, COIN, AI, TSLA In Focus",
+   "u": "https://stocktwits.com/news-articles/markets/equity/s-and-p-500-nasdaq-end-higher-as-investors-digest-jensen-huang-s-public-testimony-nvda-coin-ai-tsla-in-focus/cN5ddSUR9Ap?.tsrc=rss",
+   "src": "Yahoo Finance",
+   "d": "Thu, 03 Dec 2026 23:08:27 +0000"
+  },
+  {
+   "t": "NVIDIA’s Jensen Huang crisis may trigger a boardroom shake-up",
+   "u": "https://www.digitaltrends.com/computing/nvidia-board-shake-up-jensen-huang-crisis/?.tsrc=rss",
+   "src": "Yahoo Finance",
+   "d": "Thu, 03 Dec 2026 22:53:19 +0000"
+  },
+  {
+   "t": "Nvidia or Bitcoin: Which Recent Laggard Will Have the Better 2027?",
+   "u": "https://www.fool.com/investing/2026/12/03/nvidia-or-bitcoin-which-recent-laggard-will-have-the-better-2027/?.tsrc=rss",
+   "src": "Yahoo Finance",
+   "d": "Thu, 03 Dec 2026 22:46:50 +0000"
+  },
+  {
+   "t": "BC-Select Stock Indices",
+   "u": "https://finance.yahoo.com/markets/world-indices/articles/bc-select-stock-indices-223013428.html?.tsrc=rss",
+   "src": "Yahoo Finance",
+   "d": "Thu, 03 Dec 2026 22:30:13 +0000"
+  },
+  {
+   "t": "Dan Ives Says He’s More Likely to Play In NBA Than See Jensen Huang Leave Nvidia Within a Year — Calls NVDA CEO’s Comeback ‘Godfather Part Two’",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/dan-ives-says-more-likely-223005289.html?.tsrc=rss",
+   "src": "Yahoo Finance",
+   "d": "Thu, 03 Dec 2026 22:30:05 +0000"
+  },
+  {
+   "t": "The Average S&P 500 Stock Is Up 6% This Quarter. The Index Is Down. These Are the Best and Worst Performers",
+   "u": "https://www.fool.com/investing/2026/12/03/the-average-s-and-p-500-stock-is-up-6-this-quarter-the-index-is-down-these-are-the-best-and-worst-performers/?.tsrc=rss",
+   "src": "Yahoo Finance",
+   "d": "Thu, 03 Dec 2026 22:23:39 +0000"
+  },
+  {
+   "t": "Jensen Huang’s Co-Founder Curtis Priem Gave Away or Sold Every Nvidia Share by 2006. The Stake Would Be Worth More Than $200 Billion Today, and He Has One Regret",
+   "u": "https://247wallst.com/investing/2026/12/03/jensen-huangs-co-founder-curtis-priem-gave-away-or-sold-every-nvidia-share-by-2006-the-stake-would-be-worth-more-than-200-billion-today-and-he-has-one-regret/?.tsrc=rss",
+   "src": "Yahoo Finance",
+   "d": "Thu, 03 Dec 2026 22:23:00 +0000"
+  },
+  {
+   "t": "Update: US Equity Indexes Close Mixed After Nvidia CEO's Senate Hearing; Bitcoin Plunges Amid Cryptography Warning",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/us-equity-indexes-close-mixed-222246087.html?.tsrc=rss",
+   "src": "Yahoo Finance",
+   "d": "Thu, 03 Dec 2026 22:22:46 +0000"
+  },
+  {
+   "t": "Bitcoin slides after encryption alert, Nvidia dips as CEO grilled",
    "u": "https://finance.yahoo.com/markets/world-indices/articles/asian-tech-firms-lead-markets-024110827.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Thu, 03 Dec 2026 08:31:29 +0000"
+   "d": "Thu, 03 Dec 2026 22:20:47 +0000"
   },
   {
-   "t": "Top Nvidia lawyer ‘absolutely contradicted’ Huang on China claims",
-   "u": "https://uk.finance.yahoo.com/news/top-nvidia-lawyer-absolutely-contradicted-083008917.html?.tsrc=rss",
+   "t": "SpaceX at Today's Price: What a $5,000 Stake Might Be Worth When 2030 Ends",
+   "u": "https://www.fool.com/investing/2026/12/03/spacex-at-today-s-price-what-a-usd5-000-stake-might-be-worth-when-2030-ends/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Thu, 03 Dec 2026 08:30:08 +0000"
+   "d": "Fri, 04 Dec 2026 00:07:02 +0000"
   },
   {
-   "t": "Nvidia CEO Jensen Huang to testify publicly as US chip inquiry widens",
-   "u": "https://www.euronews.com/2026/12/03/nvidia-ceo-jensen-huang-to-testify-publicly-as-us-chip-inquiry-widens?.tsrc=rss",
+   "t": "Timeline: The deals that defined Berkshire under Warren Buffett",
+   "u": "https://pitchbook.com/news/articles/timeline-the-deals-that-defined-berkshire-under-warren-buffett?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Thu, 03 Dec 2026 08:27:29 +0000"
+   "d": "Thu, 03 Dec 2026 23:31:48 +0000"
   },
   {
-   "t": "The Stock Market Is Repeating a Pattern That Warren Buffett Has Warned About. Here's What History Says Is Coming.",
-   "u": "https://www.fool.com/investing/2026/12/03/the-stock-market-is-repeating-a-pattern-that-warren-buffett-has-warned-about-here-s-what-history-says-is-coming/?.tsrc=rss",
+   "t": "Why Salesforce Stock Fell Today",
+   "u": "https://www.fool.com/investing/2026/12/03/why-salesforce-stock-fell-today/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Thu, 03 Dec 2026 08:20:02 +0000"
+   "d": "Thu, 03 Dec 2026 23:25:02 +0000"
   },
   {
-   "t": "Cathie Wood’s ARK Invest Sells Fintech Stock That Is Up 21% This Quarter, Trims NVDA, CRWD, PLTR Stakes",
-   "u": "https://stocktwits.com/news-articles/markets/equity/cathie-wood-s-ark-invest-sells-fintech-stock-that-is-up-21-this-quarter-trims-nvda-crwd-pltr-stakes/cN55SOTR9qV?.tsrc=rss",
+   "t": "Stock Market Today, Dec. 3: Rigetti Computing Jumps as AI Security Warnings Boost Quantum Encryption Interest",
+   "u": "https://www.fool.com/coverage/stock-market-today/2026/12/03/stock-market-today-dec-3-rigetti-computing-jumps-as-ai-security-warnings-boost-quantum-encryption-interest/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Thu, 03 Dec 2026 08:01:13 +0000"
-  },
-  {
-   "t": "Jensen Huang, Nvidia General Counsel Testimonies Show ‘Alarming Cluelessness’ Over China Threats’; Cathie Wood Trims NVDA Stake",
-   "u": "https://stocktwits.com/news-articles/markets/equity/jensen-huang-nvidia-general-counsel-testimonies-show-alarming-cluelessness-over-china-threats-cathie-wood-trims-nvda-stake/cN55K4fR9qZ?.tsrc=rss",
-   "src": "Yahoo Finance",
-   "d": "Thu, 03 Dec 2026 07:19:46 +0000"
-  },
-  {
-   "t": "Iran Could Be ‘Emboldened and Enabled’ By Chips Sent to China, Says Richard Blumenthal Amid Nvidia Probe: ‘May Put At Risk Our Own Troops’",
-   "u": "https://finance.yahoo.com/technology/ai/articles/iran-could-emboldened-enabled-chips-053513641.html?.tsrc=rss",
-   "src": "Yahoo Finance",
-   "d": "Thu, 03 Dec 2026 05:35:13 +0000"
-  },
-  {
-   "t": "Asian stocks are mixed as the Nvidia inquiry widens in the US",
-   "u": "https://finance.yahoo.com/markets/world-indices/articles/asian-stocks-mixed-nvidia-inquiry-052536701.html?.tsrc=rss",
-   "src": "Yahoo Finance",
-   "d": "Thu, 03 Dec 2026 05:25:36 +0000"
-  },
-  {
-   "t": "DayOne Data Centers moves to cut ties with Megaspeed unit after U.S. blacklist",
-   "u": "https://finance.yahoo.com/technology/ai/articles/dayone-data-centers-moves-cut-051621038.html?.tsrc=rss",
-   "src": "Yahoo Finance",
-   "d": "Thu, 03 Dec 2026 05:16:21 +0000"
-  },
-  {
-   "t": "Jim Cramer Picks Micron Over SK Hynix — Analyst Sees NVDA And GOOG Driving 75% Of AI Memory Demand Next Year",
-   "u": "https://stocktwits.com/news-articles/markets/equity/jim-cramer-micron-over-sk-hynix-analyst-nvda-goog-ai-memory-demand-next-year/cN55gHAR9qg?.tsrc=rss",
-   "src": "Yahoo Finance",
-   "d": "Thu, 03 Dec 2026 05:14:50 +0000"
-  },
-  {
-   "t": "Infleqtion (INFQ) Just Delivered Something Investors Were Waiting For",
-   "u": "https://finance.yahoo.com/technology/ai/articles/infleqtion-infq-just-delivered-something-085143614.html?.tsrc=rss",
-   "src": "Yahoo Finance",
-   "d": "Thu, 03 Dec 2026 08:51:43 +0000"
-  },
-  {
-   "t": "Micron Stock Gained More Than 20% in 3 Trading Days. History Says What Usually Comes Next.",
-   "u": "https://www.fool.com/investing/2026/12/03/micron-stock-gained-more-than-20-in-3-trading-days-history-says-what-usually-comes-next/?.tsrc=rss",
-   "src": "Yahoo Finance",
-   "d": "Thu, 03 Dec 2026 08:31:02 +0000"
-  },
-  {
-   "t": "LibertyStream Infrastructure Partners (TSXV:LIB) Stock Looks Overvalued On Book Value",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/libertystream-infrastructure-partners-tsxv-lib-080953308.html?.tsrc=rss",
-   "src": "Yahoo Finance",
-   "d": "Thu, 03 Dec 2026 08:09:53 +0000"
-  },
-  {
-   "t": "Bitcoin Fails To Hold $60,000 As AI Trade Slumps: Michaël Van De Poppe Says Accumulate In Bear Market To Be ‘A God In The Bull Market’",
-   "u": "https://stocktwits.com/news-articles/markets/cryptocurrency/bitcoin-fails-to-hold-60-000-as-ai-trade-slumps-michael-van-de-poppe-says-accumulate-in-bear-market-to-be-a-god-in-the-bull-market/cN55W9vR9q0?.tsrc=rss",
-   "src": "Yahoo Finance",
-   "d": "Thu, 03 Dec 2026 05:31:31 +0000"
-  },
-  {
-   "t": "European shares pause after five-day streak on tech fatigue",
-   "u": "https://finance.yahoo.com/markets/world-indices/articles/european-shares-pause-five-day-083723842.html?.tsrc=rss",
-   "src": "Yahoo Finance",
-   "d": "Thu, 03 Dec 2026 08:37:23 +0000"
+   "d": "Thu, 03 Dec 2026 22:58:52 +0000"
   }
  ],
- "run": "2026-12-03T08:59Z",
+ "run": "2026-12-04T00:28Z",
  "errors": [
   "sec tickers: HTTP Error 403: Forbidden (https://www.sec.gov/files/company_tickers.json)",
   "sec AMAT: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0000006951.json)",
