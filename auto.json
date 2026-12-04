@@ -818,7 +818,7 @@
    "d": "Thu, 03 Dec 2026 22:58:52 +0000"
   }
  ],
- "run": "2026-12-04T00:28Z",
+ "run": "2026-12-04T00:30Z",
  "errors": [
   "sec tickers: HTTP Error 403: Forbidden (https://www.sec.gov/files/company_tickers.json)",
   "sec AMAT: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0000006951.json)",
