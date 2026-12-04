@@ -590,11 +590,8 @@ var css=document.createElement('style');
 css.textContent=[
 '.owlfab{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:15;width:74px;height:84px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}',
 '.owlfab:hover{border:0}',
-'.owlfab svg{width:100%;height:100%;filter:drop-shadow(0 4px 8px #0008);animation:owlBob 3.2s ease-in-out infinite}',
-'.owlfab .owldot{position:absolute;top:4px;right:6px;width:14px;height:14px;border-radius:50%;background:#f59e0b;border:2px solid var(--bg,#0f1420);display:none}',
-'.owlfab.new .owldot{display:block;animation:owlPulse 1.4s ease-in-out infinite}',
-'html.locked .owlfab,html.locked .owltip{display:none}',
-'.owltip{position:fixed;left:92px;bottom:calc(46px + env(safe-area-inset-bottom,0px));z-index:15;max-width:min(260px,calc(100vw - 110px));background:#fff8e7;color:#3b2a14;border-radius:14px 14px 14px 4px;padding:9px 12px;font-size:14px;line-height:1.45;box-shadow:0 6px 18px #0007;cursor:pointer;animation:owlIn .35s ease-out}',
+'.owlfab svg,.owlmini svg{width:100%;height:100%;overflow:visible}','.owlfab svg{filter:drop-shadow(0 4px 8px #0008)}',
+'html.locked .owlfab{display:none}',
 '.owlsheet{position:fixed;inset:0;z-index:25;display:flex;align-items:flex-end;justify-content:center}',
 '.owlsheet .owlbg{position:absolute;inset:0;background:#000a}',
 '.owlpanel{position:relative;width:min(560px,100%);max-height:88vh;overflow-y:auto;background:var(--card,#171e2e);border:1px solid var(--line,#2a3550);border-bottom:0;border-radius:18px 18px 0 0;padding:14px 16px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 30px #0009;animation:owlUp .25s ease-out}',
@@ -633,48 +630,112 @@ css.textContent=[
 '.owllist .it{padding:8px 0;border-bottom:1px solid var(--line,#2a3550);cursor:pointer;font-size:14px;line-height:1.5}',
 '.owllist .it .d{font-size:12px;color:var(--mut,#8b96ad)}',
 '.owlhint{font-size:12.5px;color:var(--mut,#8b96ad);line-height:1.5}',
-'.owlfab.talk .beakLo,.owlmini.talk .beakLo{animation:owlBeak .18s ease-in-out infinite alternate}',
-'.owlfab.talk .wingR,.owlmini.talk .wingR{animation:owlWave .5s ease-in-out infinite alternate}',
-'.owlE .lid{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);animation:owlBlink 4.6s infinite}',
-'.beakLo{transform-box:fill-box;transform-origin:50% 0}',
-'.wingR{transform-box:fill-box;transform-origin:20% 15%}',
-'.wingL{transform-box:fill-box;transform-origin:80% 15%}',
-'@keyframes owlBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}',
+/* poses: talk = raises a wing (wants to talk), calm = wings behind the back, shy = embarrassed */
+'.ow .wb,.ow .wu,.ow .wf,.ow .sweat,.ow .wsR,.ow .wsL{display:none}',
+'.pose-talk .wsL,.pose-talk .wu{display:inline}',
+'.pose-calm .wb{display:inline}',
+'.pose-shy .wf,.pose-shy .sweat{display:inline}',
+'.ow .body{transform-box:view-box;transform-origin:60px 128px}',
+'.pose-talk .body{animation:owlHop 2.4s ease-in-out infinite}',
+'.pose-calm .body{animation:owlBob 4s ease-in-out infinite}',
+'.pose-shy .body{animation:owlSway 2.6s ease-in-out infinite}',
+'.ow .wu{transform-box:fill-box;transform-origin:30% 95%;animation:owlWave 1.1s ease-in-out infinite alternate}',
+'.ow .wf1{transform-box:fill-box;transform-origin:50% 10%;animation:owlFid 1.3s ease-in-out infinite alternate}',
+'.ow .wf2{transform-box:fill-box;transform-origin:50% 10%;animation:owlFid 1.3s ease-in-out infinite alternate-reverse}',
+'.ow .pup{transition:transform .4s}',
+'.pose-shy .pup{transform:translate(-2.5px,3.5px)}',
+'.ow .cheek{opacity:.45;transition:opacity .4s}',
+'.pose-shy .cheek{opacity:.95}',
+'.pose-shy .sweat{animation:owlDrop 2.6s ease-in infinite}',
+'.ow .owlE .lid{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);animation:owlBlink 4.6s infinite}',
+'.pose-calm .owlE .lid{animation:owlBlink 6s infinite}',
+'.ow .beakLo{transform-box:fill-box;transform-origin:50% 0}',
+'.talk .ow .beakLo,.ow.talk .beakLo{animation:owlBeak .18s ease-in-out infinite alternate}',
+'@keyframes owlBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}',
+'@keyframes owlHop{0%,60%,100%{transform:translateY(0)}70%{transform:translateY(-7px)}80%{transform:translateY(0)}88%{transform:translateY(-4px)}}',
+'@keyframes owlSway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}',
 '@keyframes owlBlink{0%,90%,100%{transform:scaleY(0)}94%{transform:scaleY(1)}}',
 '@keyframes owlBeak{from{transform:scaleY(1)}to{transform:scaleY(1.9)}}',
-'@keyframes owlWave{from{transform:rotate(0)}to{transform:rotate(-28deg)}}',
-'@keyframes owlPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}',
-'@keyframes owlIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}',
+'@keyframes owlWave{from{transform:rotate(-12deg)}to{transform:rotate(14deg)}}',
+'@keyframes owlFid{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}',
+'@keyframes owlDrop{0%{transform:translateY(-2px);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translateY(6px);opacity:0}}',
 '@keyframes owlUp{from{transform:translateY(40px);opacity:.6}to{transform:none;opacity:1}}',
 'body{padding-bottom:96px}',
-'@media (prefers-reduced-motion:reduce){.owlfab svg,.owlE .lid,.owlfab .owldot,.beakLo,.wingR,.owlpanel,.owltip{animation:none!important}}'
+'@media (prefers-reduced-motion:reduce){.ow *,.owlpanel{animation:none!important}}'
 ].join('\n');
 document.head.appendChild(css);
 
 /* ---- the owl (an original drawing) ---- */
-function owlSvg(){ return '<svg viewBox="0 0 120 136" aria-hidden="true">'+
- '<ellipse cx="60" cy="130" rx="34" ry="5" fill="#0006"/>'+
- '<path d="M24 52 Q18 24 34 14 L44 32 Q60 26 76 32 L86 14 Q102 24 96 52 Q106 80 96 104 Q86 126 60 126 Q34 126 24 104 Q14 80 24 52Z" fill="#8a5a2b"/>'+
- '<ellipse class="wingL" cx="24" cy="86" rx="11" ry="26" fill="#6e4520"/>'+
- '<ellipse class="wingR" cx="96" cy="86" rx="11" ry="26" fill="#6e4520"/>'+
- '<ellipse cx="60" cy="94" rx="25" ry="28" fill="#e9cf9f"/>'+
- '<path d="M48 82 q4 4 8 0 M64 82 q4 4 8 0 M44 94 q4 4 8 0 M56 96 q4 4 8 0 M68 94 q4 4 8 0 M50 106 q4 4 8 0 M62 106 q4 4 8 0" stroke="#c8a56c" stroke-width="2" fill="none" stroke-linecap="round"/>'+
- '<g class="owlE"><circle cx="43" cy="54" r="15" fill="#fff"/><circle cx="77" cy="54" r="15" fill="#fff"/>'+
- '<circle cx="45" cy="56" r="7" fill="#2b1a0b"/><circle cx="79" cy="56" r="7" fill="#2b1a0b"/><circle cx="47" cy="53" r="2.4" fill="#fff"/><circle cx="81" cy="53" r="2.4" fill="#fff"/>'+
- '<rect class="lid" x="27" y="38" width="32" height="32" rx="16" fill="#8a5a2b"/><rect class="lid" x="61" y="38" width="32" height="32" rx="16" fill="#8a5a2b"/></g>'+
- '<circle cx="43" cy="54" r="17" fill="none" stroke="#d4a017" stroke-width="3"/><circle cx="77" cy="54" r="17" fill="none" stroke="#d4a017" stroke-width="3"/><path d="M58 52 Q60 49 62 52" stroke="#d4a017" stroke-width="3" fill="none"/>'+
- '<path d="M53 67 L67 67 L60 76Z" fill="#f2a516"/><path class="beakLo" d="M55 72 L65 72 L60 79Z" fill="#d98b0b"/>'+
- '<path d="M30 18 L90 18 L82 8 L38 8Z" fill="#1f2a44"/><rect x="40" y="2" width="40" height="8" rx="2" fill="#1f2a44"/><circle cx="60" cy="6" r="2.5" fill="#f59e0b"/>'+
- '<path d="M46 124 l-4 6 M50 125 l0 7 M54 124 l4 6 M66 124 l-4 6 M70 125 l0 7 M74 124 l4 6" stroke="#f2a516" stroke-width="3" stroke-linecap="round"/>'+
- '</svg>'; }
+function owlSvg(){ return '<svg class="ow" viewBox="0 0 120 140" aria-hidden="true">'+
+ '<ellipse cx="60" cy="133" rx="30" ry="4.5" fill="#0006"/>'+
+ '<g class="body">'+
+ // wings tucked behind the back (calm): only the tips peek out
+ '<g class="wb"><ellipse cx="31" cy="112" rx="8" ry="11" fill="#7a4c22" transform="rotate(35 31 112)"/><ellipse cx="89" cy="112" rx="8" ry="11" fill="#7a4c22" transform="rotate(-35 89 112)"/></g>'+
+ // body and head
+ '<ellipse cx="60" cy="100" rx="33" ry="30" fill="#a06a35"/>'+
+ '<path d="M34 34 L29 14 L45 27Z" fill="#8a5a2b"/><path d="M86 34 L91 14 L75 27Z" fill="#8a5a2b"/>'+
+ '<circle cx="60" cy="56" r="33" fill="#b27a42"/>'+
+ '<path d="M30 60 Q34 30 60 28 Q86 30 90 60 Q84 80 60 82 Q36 80 30 60Z" fill="#c99a62"/>'+
+ // belly
+ '<ellipse cx="60" cy="104" rx="21" ry="22" fill="#f6e4bf"/>'+
+ '<path d="M50 94 q3 3 6 0 M64 94 q3 3 6 0 M47 104 q3 3 6 0 M57 105 q3 3 6 0 M67 104 q3 3 6 0 M52 114 q3 3 6 0 M62 114 q3 3 6 0" stroke="#dcc08a" stroke-width="1.8" fill="none" stroke-linecap="round"/>'+
+ // side wings (talk: left one rests, right one is raised)
+ '<ellipse class="wsL" cx="29" cy="100" rx="9" ry="19" fill="#7a4c22" transform="rotate(12 29 100)"/>'+
+ '<ellipse class="wsR" cx="91" cy="100" rx="9" ry="19" fill="#7a4c22" transform="rotate(-12 91 100)"/>'+
+ '<g class="wu"><path d="M86 92 Q92 70 104 52 Q112 50 110 60 Q104 78 94 98Z" fill="#7a4c22"/><path d="M104 54 l3 -5 M108 56 l4 -3 M101 56 l1 -6" stroke="#7a4c22" stroke-width="3" stroke-linecap="round"/></g>'+
+ // wings in front, fidgeting (shy)
+ '<g class="wf"><g transform="rotate(-42 47 104)"><ellipse class="wf1" cx="47" cy="104" rx="7" ry="16" fill="#7a4c22"/></g>'+
+ '<g transform="rotate(42 73 104)"><ellipse class="wf2" cx="73" cy="104" rx="7" ry="16" fill="#7a4c22"/></g></g>'+
+ // eyes
+ '<g class="owlE"><circle cx="47" cy="55" r="13.5" fill="#fff"/><circle cx="73" cy="55" r="13.5" fill="#fff"/>'+
+ '<g class="pup"><circle cx="48" cy="57" r="8" fill="#2b1a0b"/><circle cx="74" cy="57" r="8" fill="#2b1a0b"/><circle cx="51" cy="53.5" r="3" fill="#fff"/><circle cx="77" cy="53.5" r="3" fill="#fff"/><circle cx="45.5" cy="60" r="1.3" fill="#fff"/><circle cx="71.5" cy="60" r="1.3" fill="#fff"/></g>'+
+ '<rect class="lid" x="33" y="41" width="28" height="28" rx="14" fill="#c99a62"/><rect class="lid" x="59" y="41" width="28" height="28" rx="14" fill="#c99a62"/></g>'+
+ // monocle with a gold chain to the bow tie
+ '<circle cx="73" cy="55" r="15" fill="none" stroke="#e0b430" stroke-width="2.6"/><path d="M86 62 Q92 76 68 86" stroke="#e0b430" stroke-width="1.4" fill="none" stroke-dasharray="2 2"/>'+
+ // rosy cheeks, beak
+ '<ellipse class="cheek" cx="36" cy="70" rx="6" ry="3.6" fill="#ff8fa3"/><ellipse class="cheek" cx="84" cy="70" rx="6" ry="3.6" fill="#ff8fa3"/>'+
+ '<path d="M55 67 L65 67 L60 74Z" fill="#f2a516"/><path class="beakLo" d="M57 71.5 L63 71.5 L60 76Z" fill="#d98b0b"/>'+
+ // bow tie
+ '<path d="M60 86 L46 79 L46 93Z" fill="#d6304a"/><path d="M60 86 L74 79 L74 93Z" fill="#d6304a"/><circle cx="60" cy="86" r="3.6" fill="#a81f36"/>'+
+ // top hat, tilted
+ '<g transform="rotate(-10 60 26)"><ellipse cx="60" cy="27" rx="23" ry="4.5" fill="#151b2e"/><rect x="47" y="3" width="26" height="24" rx="3" fill="#1f2740"/><rect x="47" y="19" width="26" height="5" fill="#d6304a"/><path d="M52 6 l0 12" stroke="#2f3a5c" stroke-width="2" stroke-linecap="round"/></g>'+
+ // embarrassed sweat drop
+ '<path class="sweat" d="M95 38 Q99 45 95 48 Q91 45 95 38Z" fill="#8fd3ff"/>'+
+ // feet
+ '<path d="M48 128 l-3 5 M52 129 l0 5 M56 128 l3 5 M64 128 l-3 5 M68 129 l0 5 M72 128 l3 5" stroke="#f2a516" stroke-width="3" stroke-linecap="round"/>'+
+ '</g></svg>'; }
 
 var fab=document.createElement('button'); fab.type='button'; fab.className='owlfab'; fab.setAttribute('aria-label','סבא ינשוף – השיעור היומי ובדיקת המניות');
-fab.innerHTML=owlSvg()+'<span class="owldot"></span>';
+fab.innerHTML=owlSvg();
 document.body.appendChild(fab);
 
-var sheet=null, tab='lesson', viewIdx=null, typer=null, tip=null, owlThen=null;
+var sheet=null, tab='lesson', viewIdx=null, typer=null, owlThen=null;
 function isNew(){ return st().seen!==day(); }
-function markFab(){ fab.classList.toggle('new',isNew()); }
+/* something worth telling: a big move today in the market or in one of the stocks in the list */
+function bigMoves(){
+  var out=[]; try{ var Q=S.quotes||{};
+    S.symbols.forEach(function(s){ var p=(Q[s.sym]||{}).pct; if(p==null||isNaN(p)) return; var lim=(s.sym==='BTC/USD'||s.sym==='MSTR')?8:6; if(Math.abs(p)>=lim) out.push(s.sym); });
+    var spy=(Q.SPY||{}).pct, qqq=(Q.QQQ||{}).pct;
+    if(spy!=null&&Math.abs(spy)>=1.5&&out.indexOf('SPY')<0) out.push('SPY');
+    if(qqq!=null&&Math.abs(qqq)>=2&&out.indexOf('QQQ')<0) out.push('QQQ');
+  }catch(e){} return out.sort();
+}
+function evKey(){ var m=bigMoves(); return m.length?day()+':'+m.join(','):''; }
+/* not sure what to think: no prices yet, or the market sends mixed signals */
+function unsure(){
+  try{ var Q=S.quotes||{}, spy=(Q.SPY||{}).pct, qqq=(Q.QQQ||{}).pct;
+    var anyPx=S.symbols.some(function(s){ return (Q[s.sym]||{}).price>0; });
+    if(!anyPx) return true;
+    if(spy!=null&&qqq!=null&&spy*qqq<0&&Math.abs(spy)>=0.4&&Math.abs(qqq)>=0.4) return true;
+    if(spy!=null&&Math.abs(spy)>=1&&Math.abs(spy)<1.5) return true;
+    var up=0,dn=0; (S.holdings||[]).forEach(function(h){ var p=(Q[h.sym]||{}).pct; if(p>=3) up++; if(p<=-3) dn++; }); if(up&&dn) return true;
+  }catch(e){ return true; }
+  return false;
+}
+function pose(){ if(isNew()) return 'talk'; var k=evKey(); if(k&&k!==st().ev) return 'talk'; return unsure()?'shy':'calm'; }
+function setPose(el,p){ ['talk','calm','shy'].forEach(function(x){ el.classList.toggle('pose-'+x,x===p); }); }
+var POSE_LBL={talk:'סבא ינשוף מרים יד – יש לו משהו לספר לך',calm:'סבא ינשוף – הכול רגוע',shy:'סבא ינשוף – הוא עוד לא בטוח מה לחשוב'};
+function markFab(){ var p=pose(); setPose(fab,p); fab.setAttribute('aria-label',POSE_LBL[p]); }
 function talk(on){ fab.classList.toggle('talk',!!on); var m=sheet&&sheet.querySelector('.owlmini'); if(m) m.classList.toggle('talk',!!on); }
 
 /* ---- reading aloud (the phone's own Hebrew voice, if it has one) ---- */
@@ -849,10 +910,10 @@ function setTab(t){
   sheet.querySelector('.owlpanel').scrollTop=0;
 }
 function openSheet(t){
-  if(sheet) return; hideTip(); put({seen:day()}); markFab(); viewIdx=null;
+  if(sheet) return; put({seen:day(),ev:evKey()}); markFab(); viewIdx=null;
   sheet=document.createElement('div'); sheet.className='owlsheet'; sheet.setAttribute('dir','rtl');
   sheet.innerHTML='<div class="owlbg"></div><div class="owlpanel" role="dialog" aria-modal="true" aria-label="סבא ינשוף">'+
-    '<div class="owlhead"><div class="owlmini">'+owlSvg()+'</div><div><h3>סבא ינשוף</h3><div class="sub">לומד ומלמד בדרך של באפט וגרהם</div></div><button type="button" class="x" id="owlClose">סגירה</button></div>'+
+    '<div class="owlhead"><div class="owlmini pose-talk">'+owlSvg()+'</div><div><h3>סבא ינשוף</h3><div class="sub">לומד ומלמד בדרך של באפט וגרהם</div></div><button type="button" class="x" id="owlClose">סגירה</button></div>'+
     '<div class="owltabs"><button type="button" data-t="lesson">📖 השיעור היומי</button><button type="button" data-t="check">🔍 בדיקת המניות</button><button type="button" data-t="all">📚 כל השיעורים</button></div>'+
     '<div id="owlBody"></div></div>';
   document.body.appendChild(sheet);
@@ -869,22 +930,10 @@ function removeSheet(){
 }
 window.owlBack=removeSheet; // called first by the app's "back" handler
 document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&sheet) closeSheet(); });
-fab.onclick=function(){ openSheet('lesson'); };
+fab.onclick=function(){ var k=evKey(), t=(!isNew()&&k&&k!==st().ev&&!moodLine())?'check':'lesson'; openSheet(t); };
 
-/* ---- once a day, a small hello next to the owl ---- */
-function hideTip(){ if(tip){ tip.remove(); tip=null; } }
-function hello(){
-  markFab();
-  if(!isNew()||st().tip===day()||!LESSONS.length) return;
-  var busy=document.querySelector('.modal:not(.hidden),.hold:not(.hidden)')||sheet;
-  if(document.documentElement.classList.contains('locked')||document.hidden||busy){ setTimeout(hello,2000); return; }
-  put({tip:day()});
-  tip=document.createElement('div'); tip.className='owltip'; tip.setAttribute('dir','rtl');
-  tip.textContent=greet()+' יש לי שיעור חדש בשבילך. לחץ עליי 🦉';
-  tip.onclick=function(){ openSheet('lesson'); };
-  document.body.appendChild(tip); fab.classList.add('talk'); setTimeout(function(){ fab.classList.remove('talk'); },1600);
-  setTimeout(hideTip,9000);
-}
-setTimeout(hello,2500);
-document.addEventListener('visibilitychange',function(){ if(!document.hidden) setTimeout(hello,1200); });
+/* ---- the owl's pose follows the market; no text, just body language ---- */
+setTimeout(markFab,1500);
+setInterval(function(){ if(!document.hidden&&!sheet) markFab(); },20000);
+document.addEventListener('visibilitychange',function(){ if(!document.hidden) setTimeout(markFab,800); });
 })();
