@@ -246,7 +246,7 @@ def symbols():
     syms = set(re.findall(r"\{sym:'([A-Z.]+)'", html)) | set(re.findall(r"\['([A-Z]{1,5})','", html))
     try: syms |= set(json.load(open(os.path.join(ROOT, 'fundamentals.json'), encoding='utf-8'))['stocks'])
     except Exception: pass
-    return sorted(s for s in syms if s not in ('SPY', 'QQQ', 'DIA', 'GLD', 'USO', 'EIS'))
+    return sorted(s for s in syms if s not in ('SPY', 'QQQ', 'DIA', 'GLD', 'USO', 'EIS') and not s.endswith('.TA'))  # Tel Aviv stocks: see tase_part
 
 CIK = {'NVDA': 1045810, 'MSFT': 789019, 'GOOGL': 1652044, 'AMD': 2488, 'AVGO': 1730168, 'QCOM': 804328, 'INTC': 50863,
        'MU': 723125, 'AMAT': 6951, 'LRCX': 707549, 'VRT': 1674101, 'ETN': 1551182, 'NVT': 1720635, 'ANET': 1596532,
@@ -327,6 +327,54 @@ def fmp_part(old):
     out['_t'] = time.time()
     return out, errs
 
+# ---------------- Tel Aviv stocks (the app's free price key does not cover Tel Aviv) ----------------
+def ta_symbols():
+    html = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+    return sorted(set(re.findall(r"'([A-Z0-9]{2,8}\.TA)'", html)))
+
+def yahoo_chart(sym, rng='5y'):
+    last = None
+    for host in ('query1', 'query2'):
+        try:
+            j = json.loads(get(f'https://{host}.finance.yahoo.com/v8/finance/chart/{sym}?range={rng}&interval=1d&includePrePost=false'))
+            r = j['chart']['result'][0]
+            return r
+        except Exception as e: last = e
+    raise RuntimeError(f'{sym}: {last}')
+
+def tase_part(old):
+    out, errs = dict(old or {}), []
+    for sym in ta_symbols():
+        try:
+            r = yahoo_chart(sym); m = r.get('meta', {})
+            div = 100.0 if m.get('currency') == 'ILA' else 1.0  # Tel Aviv prices come in agorot
+            off = m.get('gmtoffset') or 0
+            q = r['indicators']['quote'][0]; rows = []
+            for i, t in enumerate(r.get('timestamp') or []):
+                c, h, l = q['close'][i], q['high'][i], q['low'][i]
+                if c is None or c <= 0: continue
+                d = dt.datetime.fromtimestamp(t + off, dt.timezone.utc).strftime('%Y-%m-%d')
+                row = [d, round(c / div, 4), round((h or c) / div, 4), round((l or c) / div, 4)]
+                if rows and rows[-1][0] == d: rows[-1] = row
+                else: rows.append(row)
+            if len(rows) < 30: raise ValueError(f'too few rows ({len(rows)})')
+            last, prev = rows[-1], rows[-2]
+            mt = m.get('regularMarketTime')
+            out[sym] = {'cur': 'ILS', 'd': last[0], 'close': last[1], 'prev': prev[1], 'chg': round(last[1] - prev[1], 4),
+                        'pct': round(pct(prev[1], last[1]), 2), 'high': last[2], 'low': last[3],
+                        't': dt.datetime.fromtimestamp(mt, dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ') if mt else None,
+                        'hist': rows}
+        except Exception as e: errs.append(f'tase {sym}: {e}')
+    return out, errs
+
+def fx_part(old):
+    try:
+        r = yahoo_chart('ILS=X', '1mo'); q = r['indicators']['quote'][0]; ts = r.get('timestamp') or []
+        pts = [(t, c) for t, c in zip(ts, q['close']) if c]
+        t, c = pts[-1]
+        return {'usdils': round(c, 4), 'd': dt.datetime.fromtimestamp(t, dt.timezone.utc).strftime('%Y-%m-%d')}, []
+    except Exception as e: return old, [f'fx: {e}']
+
 # ---------------- main ----------------
 def main():
     try: old = json.load(open(OUT, encoding='utf-8'))
@@ -344,6 +392,12 @@ def main():
     try:
         s, e4 = fmp_part(old.get('fmp')); res['fmp'] = s; errors += e4
     except Exception as e: errors.append(f'fmp: {e}')
+    try:
+        s, e5 = tase_part(old.get('tase')); res['tase'] = s; errors += e5
+    except Exception as e: errors.append(f'tase: {e}')
+    try:
+        s, e6 = fx_part(old.get('fx')); res['fx'] = s; errors += e6
+    except Exception as e: errors.append(f'fx: {e}')
     res['run'] = now.strftime('%Y-%m-%dT%H:%MZ'); res['errors'] = errors
     with open(OUT, 'w', encoding='utf-8') as f: json.dump(res, f, ensure_ascii=False, indent=1)
     print('ok' if not errors else 'done with errors:\n' + '\n'.join(errors))

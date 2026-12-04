@@ -501,10 +501,10 @@ button.pri{background:linear-gradient(90deg,#60a5fa,#a855f7);border:none;color:#
     <div id="holdSum" class="holdsum"></div>
     <div id="holdEdit" class="holdedit hidden">
       <b id="heTitle">הוספת מניה</b>
-      <label>סימן המניה (באנגלית)<input id="heSym" placeholder="למשל NVDA" autocapitalize="characters" autocomplete="off"></label>
+      <label>סימן המניה (באנגלית)<input id="heSym" placeholder="למשל NVDA, או ELAL.TA לאל על" autocapitalize="characters" autocomplete="off"></label>
       <label>כמות מניות<input id="heQty" type="number" inputmode="decimal" step="any" min="0" placeholder="למשל 0.146"></label>
-      <label>או: השווי עכשיו בדולרים <span class="hint">(אם אין לך את הכמות – נחשב אותה לפי המחיר)</span><input id="heVal" type="number" inputmode="decimal" step="any" min="0"></label>
-      <label>מחיר קנייה ממוצע למניה, בדולרים<input id="heBuy" type="number" inputmode="decimal" step="any" min="0" placeholder="לא חובה"></label>
+      <label>או: השווי עכשיו <span class="heCur">בדולרים</span> <span class="hint">(אם אין לך את הכמות – נחשב אותה לפי המחיר)</span><input id="heVal" type="number" inputmode="decimal" step="any" min="0"></label>
+      <label>מחיר קנייה ממוצע למניה, <span class="heCur">בדולרים</span><input id="heBuy" type="number" inputmode="decimal" step="any" min="0" placeholder="לא חובה"></label>
       <div id="heErr" class="err"></div>
       <div class="row" style="margin-top:6px"><button class="pri" id="heSave">שמור</button><button id="heCancel">ביטול</button><button id="heDel" class="hidden">מחק מהרשימה</button></div>
     </div>
@@ -559,7 +559,8 @@ const DEFAULT_SYMS = [
 const LOOK = {
   'SPY':{c:'#3b82f6',i:'🏛️'}, 'GOOGL':{c:'#22c55e',i:'🔎'}, 'MSFT':{c:'#06b6d4',i:'💻'}, 'NVDA':{c:'#84cc16',i:'🧠'},
   'GLD':{c:'#eab308',i:'🥇'}, 'USO':{c:'#a16207',i:'🛢️'}, 'BTC/USD':{c:'#f97316',i:'₿'}, 'QQQ':{c:'#8b5cf6',i:'📊'}, 'DIA':{c:'#14b8a6',i:'🏦'},
-  'EIS':{c:'#0ea5e9',i:'✡️'}, 'ESLT':{c:'#ec4899',i:'🛩️'}, 'MSTR':{c:'#ef4444',i:'🪙'}, 'ANT':{c:'#d97757',i:'✳️'}
+  'EIS':{c:'#0ea5e9',i:'✡️'}, 'ESLT':{c:'#ec4899',i:'🛩️'}, 'MSTR':{c:'#ef4444',i:'🪙'}, 'ANT':{c:'#d97757',i:'✳️'},
+  'ELAL.TA':{c:'#2563eb',i:'✈️'}, 'ISRG.TA':{c:'#f43f5e',i:'🛫'}
 };
 const PAL=['#3b82f6','#22c55e','#06b6d4','#84cc16','#eab308','#f97316','#8b5cf6','#0ea5e9','#ec4899','#ef4444'];
 
@@ -578,6 +579,8 @@ const INFO={
  'ESLT':['התיק שלי','תעשייה ביטחונית ישראלית'],
  'MSTR':['התיק שלי','חברה שמחזיקה כמות עצומה של ביטקוין'],
  'ANT':['התיק שלי','החברה שבנתה את קלוד – בינה מלאכותית. נסחרת בבורסה רק מנובמבר 2026'],
+ 'ELAL.TA':['תעופה ישראלית','חברת התעופה הלאומית של ישראל. נסחרת בבורסה בתל אביב, המחיר בשקלים'],
+ 'ISRG.TA':['תעופה ישראלית','חברת תעופה ותיירות ישראלית, בשליטת רמי לוי. נסחרת בבורסה בתל אביב, המחיר בשקלים'],
  'AVGO':['מתכנני שבבים','שבבי תקשורת ושבבים בהזמנה לענקיות הענן'],
  'AMD':['מתכנני שבבים','מעבדים למחשבים ולשרתים, המתחרה של אנבידיה'],
  'QCOM':['מתכנני שבבים','שבבים לטלפונים חכמים'],
@@ -598,10 +601,22 @@ const INFO={
  'DLR':['חשמל ומבנים','בעלת מבני חוות שרתים להשכרה'],
  'EQIX':['חשמל ומבנים','רשת מבני חוות שרתים בכל העולם']
 };
-const GROUP_ORDER=['התיק שלי','מתכנני שבבים','ייצור שבבים וזיכרון','מכונות לייצור שבבים','קירור וחשמל בחוות שרתים','רשת ותקשורת','חשמל ומבנים','אחר'];
-const GROUP_ICON={'מתכנני שבבים':'🧩','ייצור שבבים וזיכרון':'🏭','מכונות לייצור שבבים':'⚙️','קירור וחשמל בחוות שרתים':'❄️','רשת ותקשורת':'🌐','חשמל ומבנים':'⚡'};
+const GROUP_ORDER=['התיק שלי','תעופה ישראלית','מתכנני שבבים','ייצור שבבים וזיכרון','מכונות לייצור שבבים','קירור וחשמל בחוות שרתים','רשת ותקשורת','חשמל ומבנים','אחר'];
+const GROUP_ICON={'תעופה ישראלית':'✈️','מתכנני שבבים':'🧩','ייצור שבבים וזיכרון':'🏭','מכונות לייצור שבבים':'⚙️','קירור וחשמל בחוות שרתים':'❄️','רשת ותקשורת':'🌐','חשמל ומבנים':'⚡'};
 const INFRA=[['AVGO','ברודקום'],['AMD','איי אם די'],['QCOM','קוואלקום'],['TSM','טי אס אם סי'],['INTC','אינטל'],['MU','מיקרון'],['ASML','אי אס אם אל'],['AMAT','אפלייד מטיריאלס'],['LRCX','לאם ריסרץ\''],['VRT','ורטיב'],['ETN','איטון'],['NVT','אנוונט'],['ANET','אריסטה'],['CIEN','סיינה'],['LITE','לומנטום'],['CLS','סלסטיקה'],['CEG','קונסטליישן אנרג\'י'],['DLR','דיגיטל ריאלטי'],['EQIX','אקוויניקס']];
 function grpOf(sym){ return (INFO[sym]||['אחר'])[0]; }
+/* Tel Aviv stocks (.TA): the free price key doesn't cover Tel Aviv, so their daily closes come from auto.json (GitHub Action, after each trading day) */
+function isTA(sym){ return /\.TA$/.test(sym||''); }
+function curOf(sym){ return isTA(sym)?'₪':'$'; }
+function applyTA(){
+  const T=AUTO&&AUTO.tase; if(!T) return false; let n=0;
+  S.symbols.forEach(s=>{ const x=T[s.sym]; if(!isTA(s.sym)||!x||!(x.close>0)||!Array.isArray(x.hist)) return;
+    const t=Date.parse(x.t||'')||Date.parse(AUTO.run||'')||Date.now(), q=S.quotes[s.sym];
+    if(!q||q.d!==x.d||q.price!==x.close){ S.quotes[s.sym]={d:x.d,price:x.close,change:x.chg,pct:x.pct,prev:x.prev,high:x.high,low:x.low,open_mkt:false,t,ta:true}; n++; }
+    const vals=x.hist.filter(v=>Array.isArray(v)&&/^\d{4}-\d{2}-\d{2}$/.test(v[0])&&v[1]>0);
+    S.hist[s.sym]={v:2,date:today(),values:vals}; S.full[s.sym]={v:2,date:today(),values:vals,note:'',ratio:null}; });
+  save('quotes','hist','full'); if(n){ renderGrid(); if(cur&&isTA(cur)) renderDetail(); } return true;
+}
 function descOf(sym){ return (INFO[sym]||['',''])[1]; }
 function look(sym,i){ return LOOK[sym] || {c:PAL[i%PAL.length], i:GROUP_ICON[grpOf(sym)]||'📈'}; }
 let lastPx={};
@@ -624,6 +639,7 @@ function load(){
   if(!(d.interval>=5)) d.interval=15;
   if(!d.addedMSTR){ if(!d.symbols.find(x=>x.sym==='MSTR')) d.symbols=d.symbols.concat([{sym:'MSTR', name:'סטרטג\'י (מיקרוסטרטג\'י)'}]); d.addedMSTR=true; }
   if(!d.addedANT){ const have=new Set(d.symbols.map(x=>x.sym)); if(!have.has('NVDA')) d.symbols=d.symbols.concat([{sym:'NVDA', name:'אנבידיה'}]); if(!have.has('ANT')) d.symbols=d.symbols.concat([{sym:'ANT', name:'אנתרופיק'}]); d.addedANT=true; }
+  if(!d.addedTA){ const have=new Set(d.symbols.map(x=>x.sym)); [['ELAL.TA','אל על'],['ISRG.TA','ישראייר']].forEach(([sym,name])=>{ if(!have.has(sym)) d.symbols=d.symbols.concat([{sym,name}]); }); d.addedTA=true; }
   if(!d.addedDIA){ if(!d.symbols.find(x=>x.sym==='DIA')){ const i=d.symbols.findIndex(x=>x.sym==='QQQ'); d.symbols.splice(i<0?d.symbols.length:i+1,0,{sym:'DIA', name:'דאו ג\'ונס'}); } d.addedDIA=true; }
   d.hist = d.hist || {}; d.full = d.full || {}; d.intra = d.intra || {}; d.ticks = d.ticks || {}; d.quotes = d.quotes || {}; d.notes = d.notes || {};
   d.credits = d.credits || {day:'', used:0};
@@ -714,6 +730,7 @@ function histBlocked(sym){ const f=histFail[sym]; return !!f&&(f===today()||(typ
 function markHistFail(sym,e){ if(e&&(e.code==='quota'||e.code===429)) return; histFail[sym]=e&&e.code?today():Date.now()+30*60000; } // API refusal: until tomorrow; no network: 30 minutes; limits: the queue waits anyway
 function needHist(sym){ const h=S.hist[sym]; return !(h && h.date===today()) && !histBlocked(sym); }
 async function loadHistory(sym){
+  if(isTA(sym)){ await getAuto(); if(applyTA()&&S.hist[sym]) return; throw new Error('המחירים של הבורסה בתל אביב עוד לא הגיעו (הם מתעדכנים אחרי כל יום מסחר)'); }
   const h=S.hist[sym];
   if(h && h.v===2 && h.date===today() && h.values && h.values.length) return;
   if(histBlocked(sym)) throw new Error('נכשל, ננסה שוב מאוחר יותר');
@@ -724,6 +741,7 @@ async function loadHistory(sym){
   S.hist[sym]={v:2, date:today(), values:old.filter(x=>Array.isArray(x)&&x[0]<first).concat(vals)}; save('hist');
 }
 async function loadIntra(sym){
+  if(isTA(sym)) throw new Error('לבורסה בתל אביב יש כאן רק מחירי סגירה יומיים, בלי מהלך של היום');
   const f=S.intra[sym];
   if(f && Date.now()-f.t < S.interval*60000) return;
   const j = await enqueue('/time_series?symbol='+encodeURIComponent(sym)+'&interval=5min&outputsize=300&timezone=UTC', 1, true);
@@ -735,6 +753,7 @@ async function loadIntra(sym){
   S.intra[sym]={t:Date.now(), values:vals}; save('intra');
 }
 async function loadFull(sym){
+  if(isTA(sym)){ await getAuto(); applyTA(); return; }
   const f=S.full[sym];
   if(f && f.v===2 && f.date && (Date.now()-new Date(f.date).getTime())<7*86400e3 && f.values.length && (!f.note||f.ratio)) return;
   let vals=[];
@@ -775,7 +794,8 @@ async function refreshQuotes(){
   try{ await refreshQuotesInner(); } finally { refreshing=false; }
 }
 async function refreshQuotesInner(){
-  const syms=S.symbols.map(s=>s.sym).filter(sym=>{ const q=S.quotes[sym]; return sym.includes('/') || !q || !q.t || hoursInfo(sym).open || q.open_mkt!==false; });
+  try{ await getAuto(); applyTA(); }catch(e){}
+  const syms=S.symbols.map(s=>s.sym).filter(sym=>!isTA(sym)).filter(sym=>{ const q=S.quotes[sym]; return sym.includes('/') || !q || !q.t || hoursInfo(sym).open || q.open_mkt!==false; });
   const chunks=[]; for(let i=0;i<syms.length;i+=7) chunks.push(syms.slice(i,i+7));
   let errs=[];
   for(const ch of chunks){
@@ -813,10 +833,12 @@ function tzParts(tz,d){
 }
 /* is this quote from today's trading session? (otherwise its % is from an earlier day: weekend, holiday, or before the open) */
 function nyDay(){ try{ return new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(new Date()); }catch(e){ return utcDay(); } }
-function qFresh(sym){ const q=S.quotes[sym]; if(!q||!q.price) return false; if(sym.includes('/')) return !!q.t&&Date.now()-q.t<26*3600e3; return q.d===nyDay(); }
+function qFresh(sym){ const q=S.quotes[sym]; if(!q||!q.price) return false; if(isTA(sym)) return q.d===today(); if(sym.includes('/')) return !!q.t&&Date.now()-q.t<26*3600e3; return q.d===nyDay(); }
 function hhmm(m){ m=((m%1440)+1440)%1440; return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'); }
 function hoursInfo(sym){
   if(sym.includes('/')) return {text:'מסחר עשרים וארבע שעות, כל השבוע', open:true};
+  if(isTA(sym)){ const il=tzParts('Asia/Jerusalem'), fri=il.wd==='Fri', wk=['Mon','Tue','Wed','Thu','Fri'].includes(il.wd);
+    return {text:'בורסת תל אביב: 10:00–17:25, ובשישי עד 13:45. המחיר כאן מתעדכן אחרי הסגירה', open:wk&&il.mins>=600&&il.mins<(fri?825:1045)}; }
   const now=new Date(), ny=tzParts('America/New_York',now), il=tzParts('Asia/Jerusalem',now);
   let diff=il.mins-ny.mins; if(diff<-720) diff+=1440; if(diff>720) diff-=1440;
   const o=570+diff, c=960+diff;
@@ -848,7 +870,7 @@ function renderGrid(){
     const cls=q.price==null||isNaN(q.pct)?'':q.pct>=0?'up':'down';
     c.innerHTML=`<div class="top"><span class="ttl"><span class="ic">${L.i}</span><span class="nm">${esc(s.name)}</span></span><span class="tk">${esc(s.sym)}</span></div>
       <div class="desc">${descOf(s.sym)}</div>
-      <div class="px ${flash(s.sym,q.price)}">${fmt(q.price)}</div>
+      <div class="px ${flash(s.sym,q.price)}">${fmt(q.price)}${isTA(s.sym)&&q.price!=null?' ₪':''}</div>
       <div class="chg ${cls}">${q.price!=null?(q.change>=0?'+':'')+fmt(q.change)+'  ('+pct(q.pct)+')':'ממתין לנתונים'}</div>
       ${xrHTML(s.sym)}
       <canvas></canvas>
@@ -2231,8 +2253,8 @@ function renderDetail(){
 }
 /* ---------- auto.json: written every day by a GitHub Action, without Claude (FRED closes, SEC reports, RSS headlines).
    Claude's news.json / fundamentals.json win when they are newer; auto.json fills the gaps when they are not. ---------- */
-let AUTO=null, autoP=null;
-function getAuto(){ return autoP || (autoP=fetch('auto.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{ if(j) AUTO=noTags(j); return AUTO; })); }
+let AUTO=null, autoP=null, autoT=0;
+function getAuto(){ if(autoP&&Date.now()-autoT>30*60000) autoP=null; if(!autoP) autoT=Date.now(); return autoP || (autoP=fetch('auto.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{ if(j) AUTO=noTags(j); return AUTO; })); }
 const aP=n=>n==null||isNaN(n)?'—':(n>=0?'+':'')+Number(n).toFixed(2)+'%';
 const HE_WD=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
 function heWhen(d){ const [y,m,dd]=d.split('-'); return 'יום '+HE_WD[new Date(d+'T12:00:00Z').getUTCDay()]+', '+dd+'/'+m+'/'+y; }
@@ -2310,13 +2332,14 @@ function renderData(){
     if(px) h+=fRow('שווי המסחר היום',fBig(q.vol*px),'היקף המסחר × המחיר – בקירוב');
     if(q.avgVol>0) h+=fRow('היקף מסחר ממוצע',fCnt(q.avgVol)+' '+un,'ממוצע יומי בתקופה האחרונה');
     if(r!=null) h+=fRow('היום לעומת הרגיל',`<span style="color:${r>=2?'#ef4444':r>=1.5?'#f59e0b':'inherit'}">פי <bdi dir="ltr">${r.toFixed(1)}</bdi></span>`,r>=1.5?'מסחר ער מהרגיל – הרבה אנשים קונים ומוכרים':'');
-  } else h+=`<p class="hint">עוד אין נתון היקף מסחר. הוא יופיע אחרי רענון המחירים הבא.</p>`;
+  } else h+=isTA(cur)?`<p class="hint">למניות של הבורסה בתל אביב אין כאן נתוני היקף מסחר – רק מחיר סגירה יומי (מתעדכן אחרי שהבורסה נסגרת).</p>`:`<p class="hint">עוד אין נתון היקף מסחר. הוא יופיע אחרי רענון המחירים הבא.</p>`;
   const w=q.wk52; if(w&&w.high){ const hi=parseFloat(w.high), lo=parseFloat(w.low);
     h+=fRow('טווח המחיר בשנה האחרונה',`<bdi dir="ltr">${fmt(lo)} – ${fmt(hi)}</bdi>`,'המחיר הכי נמוך והכי גבוה ב־52 השבועות האחרונים');
     if(px) h+=fRow('מרחק מהשיא של השנה',fSgn((px-hi)/hi*100)); }
   if(st){
-    const liveCap=st.shares&&px?st.shares*px:null, cap=liveCap||st.mcap, C=st.cur||{};
-    const pe=st.eps>0&&px?px/st.eps:st.pe;
+    const pxU=toUSD(px,cur); // Tel Aviv prices are in shekels; the reports are in dollars
+    const liveCap=st.shares&&pxU?st.shares*pxU:null, cap=liveCap||st.mcap, C=st.cur||{};
+    const pe=st.eps>0&&pxU?pxU/st.eps:st.pe;
     h+=`<div class="dsec">🏢 גודל החברה</div>`;
     h+=fRow('שווי שוק',fBig(cap),liveCap?'כמה שווה כל החברה בבורסה (מחיר × מספר המניות), לפי המחיר עכשיו':'כמה שווה כל החברה בבורסה, נכון ל־'+fDd(st.mcap_date));
     if(st.shares) h+=fRow('מספר המניות',fCnt(st.shares));
@@ -2739,44 +2762,51 @@ $('timeMin').value=S.timeMin||'0.15'; $('sonMin').value=S.sonMin||'0.15'; $('ang
 const SYM_RE=/^[A-Z0-9.\/^:-]{1,15}$/;
 function holdPrice(sym){ const q=S.quotes[sym]; if(q&&q.price>0) return {p:q.price,pct:isNaN(q.pct)?null:q.pct,chg:isNaN(q.change)?null:q.change,live:true}; const v=seriesFor(sym); if(v.length) return {p:v[v.length-1][1],pct:null,chg:null,live:false};
   const h=(S.holdings||[]).find(x=>x.sym===sym); return h&&h.px>0?{p:h.px,pct:null,chg:null,live:false,old:h.pxd||''}:null; } // last resort: the price from the import, until a live one arrives
-const usd=(n,d=2)=>n==null||isNaN(n)?'—':(n<0?'-':'')+'$'+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const usd=(n,d=2,c='$')=>n==null||isNaN(n)?'—':(n<0?'-':'')+c+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const fxILS=()=>{ const f=AUTO&&AUTO.fx; return f&&f.usdils>1&&f.usdils<10?f.usdils:null; }; // shekels per dollar (auto.json)
+const toUSD=(n,sym)=>n==null?null:isTA(sym)?(fxILS()?n/fxILS():null):n; // Tel Aviv values are in shekels
 const sUsd=n=>n==null||isNaN(n)?'—':(n>=0?'+':'-')+'$'+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const qtyTxt=q=>Number(q).toLocaleString('en-US',{maximumFractionDigits:q<1?5:q<100?3:0});
 function ensureSym(sym,name){ if(!S.symbols.some(x=>x.sym===sym)){ S.symbols=S.symbols.concat([{sym,name:String(name||sym).slice(0,40)}]); return true; } return false; }
 function renderHold(){
   const H=(S.holdings||[]).filter(h=>h&&SYM_RE.test(h.sym)&&h.qty>0);
-  let autoSet=false; H.forEach(h=>{ if(h.buy>0) return; const q=S.quotes[h.sym]; if(q&&q.price>0&&q.t>Date.now()-Math.max(30,S.interval*3)*60000){ h.buy=+q.price.toFixed(4); h.buyAuto=today(); autoSet=true; } }); // no buy price → the first FRESH live price becomes the starting point
+  let autoSet=false; H.forEach(h=>{ if(h.buy>0) return; const q=S.quotes[h.sym]; if(q&&q.price>0&&(isTA(h.sym)?q.t>Date.now()-4*86400e3:q.t>Date.now()-Math.max(30,S.interval*3)*60000)){ h.buy=+q.price.toFixed(4); h.buyAuto=today(); autoSet=true; } }); // no buy price → the first FRESH live price becomes the starting point
   if(autoSet) save();
   let tot=0, day=0, dayBase=0, cost=0, costVal=0, noBuy=0, wait=0; const waitN=[];
-  const rows=H.map(h=>{ const P=holdPrice(h.sym), val=P?P.p*h.qty:null; if(val!=null) tot+=val; else { wait++; waitN.push(h.sym); }
-    if(P&&P.chg!=null&&!isNaN(P.chg)&&qFresh(h.sym)){ day+=P.chg*h.qty; dayBase+=(P.p-P.chg)*h.qty; } // only today's session counts as "today"
-    if(h.buy>0&&val!=null){ cost+=h.buy*h.qty; costVal+=val; } else if(!(h.buy>0)) noBuy++;
-    return {h,P,val}; }).sort((a,b)=>(b.val||0)-(a.val||0));
+  let nIL=0;
+  const rows=H.map(h=>{ const P=holdPrice(h.sym), val=P?P.p*h.qty:null, vU=toUSD(val,h.sym); if(isTA(h.sym)) nIL++; // val: in the stock's own currency; vU: in dollars
+    if(vU!=null) tot+=vU; else { wait++; waitN.push(h.sym); }
+    if(vU!=null&&P.chg!=null&&!isNaN(P.chg)&&qFresh(h.sym)){ day+=toUSD(P.chg*h.qty,h.sym); dayBase+=toUSD((P.p-P.chg)*h.qty,h.sym); } // only today's session counts as "today"
+    if(h.buy>0&&vU!=null){ cost+=toUSD(h.buy*h.qty,h.sym); costVal+=vU; } else if(!(h.buy>0)) noBuy++;
+    return {h,P,val,vU}; }).sort((a,b)=>(b.vU||0)-(a.vU||0));
   const dayPct=dayBase?day/dayBase*100:null, pl=costVal-cost;
   $('holdSum').innerHTML=H.length?`<div>שווי כולל עכשיו</div><div class="big">${wait===H.length?'—':usd(tot)}</div>
     ${dayBase?`<div>היום: <b class="ltr ${day>=0?'up':'down'}">${sUsd(day)}${dayPct!=null?' ('+pct(dayPct)+')':''}</b></div>`:''}
     ${cost?`<div>רווח/הפסד מאז הקנייה (או ההתחלה): <b class="ltr ${pl>=0?'up':'down'}">${sUsd(pl)} (${pct(pl/cost*100)})</b>${noBuy?` <span class="hint">– רק על ${H.length-noBuy===1?'מניה אחת':(H.length-noBuy)+' מניות'} עם מחיר קנייה</span>`:''}</div>`:''}
     ${noBuy?`<div class="hint">ל־${noBuy} ${noBuy===1?'מניה':'מניות'} עוד אין מחיר התחלה. כשיגיע מחיר עדכני, הוא יישמר כנקודת ההתחלה.</div>`:''}
-    ${wait?`<div class="err">⚠️ השווי הכולל עוד לא כולל את: ${waitN.map(esc).join(', ')} – אין עדיין מחיר. הוא יגיע בדקות הקרובות (האפליקציה מורידה מחירים לאט, כדי לא לעבור את המכסה החינמית).</div>`:''}
+    ${wait?`<div class="err">⚠️ השווי הכולל עוד לא כולל את: ${waitN.map(esc).join(', ')} – אין עדיין מחיר${waitN.some(isTA)?' (או שער דולר לחישוב השקלים)':''}. הוא יגיע בקרוב${waitN.some(isTA)?' – מניות תל אביב מתעדכנות אחרי סגירת הבורסה':' (האפליקציה מורידה מחירים לאט, כדי לא לעבור את המכסה החינמית)'}.</div>`:''}
+    ${nIL&&fxILS()?`<div class="hint">מניות תל אביב מוצגות בשקלים, ונכנסות לסך הכול בדולרים לפי שער ${fxILS().toFixed(3)} ₪ לדולר.</div>`:''}
     ${tot?`<div class="hint">לפי המחירים של עכשיו${Object.values(S.quotes).some(q=>q&&q.t)?' (עודכנו ב־'+new Date(Math.max(...H.map(h=>(S.quotes[h.sym]||{}).t||0))).toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})+')':''}. כשהבורסה פתוחה הם זזים כל הזמן.</div>`:''}`
     :'<div class="hint">עוד אין כאן מניות. לחץ על "+ הוספת מניה".</div>';
   $('holdGrid').innerHTML=rows.map(({h,P,val})=>{ const idx=S.symbols.findIndex(x=>x.sym===h.sym), s=S.symbols[idx]||{name:h.sym}, L=look(h.sym,idx<0?0:idx);
     const pl=h.buy>0&&P?(P.p-h.buy)*h.qty:null, plp=h.buy>0&&P?(P.p/h.buy-1)*100:null;
     return `<div class="htile" data-sym="${esc(h.sym)}" style="--c:${esc(L.c)}">
       <div class="hn">${L.i} ${esc(s.name)}</div><div class="hint ltr" style="text-align:right">${esc(h.sym)}</div>
-      <div class="hv ltr" style="text-align:right">${val!=null?usd(val):'ממתין למחיר'}</div>
+      <div class="hv ltr" style="text-align:right">${val!=null?usd(val,2,curOf(h.sym)):'ממתין למחיר'}</div>
       ${P&&P.pct!=null&&!isNaN(P.pct)?`<div class="hr"><span>${qFresh(h.sym)?'היום':'ביום המסחר האחרון'}</span><b class="ltr ${P.pct>=0?'up':'down'}">${pct(P.pct)}</b></div>`:''}
       <div class="hr"><span>כמות</span><b class="ltr">${qtyTxt(h.qty)}</b></div>
-      <div class="hr"><span>${h.buyAuto?'מחיר התחלה':'מחיר קנייה'}</span><b class="ltr">${h.buy>0?usd(h.buy):'—'}</b></div>${h.buyAuto?`<div class="hint">המחיר מ־${fd(h.buyAuto)}. אפשר לשנות בלחיצה.</div>`:''}
-      ${P?`<div class="hr"><span>${P.old!=null?'מחיר אחרון ידוע':'מחיר עכשיו'}</span><b class="ltr">${usd(P.p)}</b></div>${P.old?`<div class="hint">מ־${fd(P.old)}, עד שיגיע מחיר עדכני</div>`:''}`:''}
-      ${pl!=null?`<div class="hr"><span>רווח/הפסד</span><b class="ltr ${pl>=0?'up':'down'}">${sUsd(pl)} (${pct(plp)})</b></div>`:''}</div>`; }).join('');
+      <div class="hr"><span>${h.buyAuto?'מחיר התחלה':'מחיר קנייה'}</span><b class="ltr">${h.buy>0?usd(h.buy,2,curOf(h.sym)):'—'}</b></div>${h.buyAuto?`<div class="hint">המחיר מ־${fd(h.buyAuto)}. אפשר לשנות בלחיצה.</div>`:''}
+      ${P?`<div class="hr"><span>${P.old!=null?'מחיר אחרון ידוע':isTA(h.sym)?'מחיר סגירה אחרון':'מחיר עכשיו'}</span><b class="ltr">${usd(P.p,2,curOf(h.sym))}</b></div>${P.old?`<div class="hint">מ־${fd(P.old)}, עד שיגיע מחיר עדכני</div>`:''}`:''}
+      ${pl!=null?`<div class="hr"><span>רווח/הפסד</span><b class="ltr ${pl>=0?'up':'down'}">${isTA(h.sym)?(pl>=0?'+':'-')+usd(Math.abs(pl),2,'₪'):sUsd(pl)} (${pct(plp)})</b></div>`:''}</div>`; }).join('');
   $('holdGrid').querySelectorAll('.htile').forEach(t=>t.onclick=()=>editHold(t.dataset.sym));
 }
 let heSym=null;
-function editHold(sym){ heSym=sym||null; const h=sym?(S.holdings||[]).find(x=>x.sym===sym):null; delete $('heDel').dataset.c; $('heDel').textContent='מחק מהרשימה';
+function heCurSet(){ const sym=(heSym||$('heSym').value.trim().toUpperCase()); document.querySelectorAll('.heCur').forEach(e=>e.textContent=isTA(sym)?'בשקלים':'בדולרים'); }
+function editHold(sym){ heSym=sym||null; const h=sym?(S.holdings||[]).find(x=>x.sym===sym):null; delete $('heDel').dataset.c; $('heDel').textContent='מחק מהרשימה'; setTimeout(heCurSet,0);
   $('heTitle').textContent=h?'עריכה: '+((S.symbols.find(x=>x.sym===sym)||{}).name||sym):'הוספת מניה';
   $('heSym').value=h?h.sym:''; $('heSym').disabled=!!h; $('heQty').value=h?h.qty:''; $('heVal').value=''; $('heBuy').value=h&&h.buy>0?h.buy:''; $('heErr').textContent='';
   $('heDel').classList.toggle('hidden',!h); $('holdEdit').classList.remove('hidden'); $('holdEdit').scrollIntoView({block:'nearest'}); }
+$('heSym').addEventListener('input',heCurSet);
 $('heCancel').onclick=()=>{ $('holdEdit').classList.add('hidden'); heSym=null; };
 $('heDel').onclick=()=>{ const b=$('heDel'); if(!b.dataset.c){ b.dataset.c=1; b.textContent='בטוח?'; return; } delete b.dataset.c; b.textContent='מחק מהרשימה';
   S.holdings=(S.holdings||[]).filter(x=>x.sym!==heSym); save(); $('holdEdit').classList.add('hidden'); heSym=null; renderHold(); };

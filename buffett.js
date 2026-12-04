@@ -803,8 +803,10 @@ function greet(){ var h=new Date().getHours(); return h<5?'לילה טוב!':h<1
 /* ---- the stock-check tab: simple Graham/Buffett-style tests over fundamentals.json ---- */
 function big(n){ if(n==null||isNaN(n)) return '—'; var a=Math.abs(n), s=n<0?'-':'';
   return a>=1e12?s+(a/1e12).toFixed(2)+' טריליון $':a>=1e9?s+(a/1e9).toFixed(a>=1e11?0:1)+' מיליארד $':a>=1e6?s+(a/1e6).toFixed(a>=1e8?0:1)+' מיליון $':s+Math.round(a).toLocaleString('en-US')+' $'; }
+function pxUSD(sym){ var p=q(sym).price; if(!(p>0)) return null; try{ return toUSD(p,sym); }catch(e){ return p; } } // Tel Aviv prices are in shekels
+function withPE(f,sym){ var p=pxUSD(sym); return f.pe==null&&f.eps>0&&p>0?Object.assign({},f,{pe:p/f.eps}):f; }
 function tests(f,sym){
-  var T=[]; if(f.pe==null&&f.eps>0&&q(sym).price>0) f=Object.assign({},f,{pe:q(sym).price/f.eps});
+  var T=[]; f=withPE(f,sym);
   function add(ok,name,val,why){ T.push({ok:ok,name:name,val:val,why:why}); }
   // 1 size
   if(f.mcap!=null) add(f.mcap>=1e10?'ok':f.mcap>=2e9?'mid':'no','חברה גדולה ומבוססת','שווי שוק '+big(f.mcap),'גרהם העדיף חברות גדולות, שקשה להן להיעלם בשנה רעה');
@@ -883,7 +885,7 @@ function renderCheck(body){
     var score='<div class="owlhint">עומדת ב־'+ok+' מתוך '+T.length+' מבחנים'+(md?', ועוד '+md+' בחלקיות':'')+(known<T.length?' (חסרים נתונים ל־'+(T.length-known)+')':'')+'</div>';
     var det='<details><summary>פירוט המבחנים</summary>'+T.map(function(t){ return '<div class="row2">'+(MARK[t.ok]||'➖')+' <b>'+E(t.name)+'</b>: '+E(t.val)+(t.why?' <span class="owlhint">('+E(t.why)+')</span>':'')+'</div>'; }).join('')+
       '<div class="owlhint" style="margin-top:6px">הנתונים מהדוחות, נכון ל־'+E(f.mcap_date||f.q_date||F.updated||'')+'.</div></details>';
-    html+='<div class="owlcard" style="--c:'+E(L.c)+'">'+head+bar+score+'<div class="v">'+E(verdict(f.pe==null&&f.eps>0&&q(sym).price>0?Object.assign({},f,{pe:q(sym).price/f.eps}):f,T))+'</div>'+(sp&&sp.note?'<div class="v" style="margin-top:6px">'+E(sp.note)+'</div>':'')+lines+det+qline+
+    html+='<div class="owlcard" style="--c:'+E(L.c)+'">'+head+bar+score+'<div class="v">'+E(verdict(withPE(f,sym),T))+'</div>'+(sp&&sp.note?'<div class="v" style="margin-top:6px">'+E(sp.note)+'</div>':'')+lines+det+qline+
       '<button type="button" class="go" data-sym="'+E(sym)+'">לגרף ולנתונים המלאים</button></div>';
   });
   html+='<p class="owlhint">המבחנים פשוטים ומבוססים על הדוחות האחרונים בלבד. גרהם בדק גם עשר שנים של רווחים ועשרים שנה של דיבידנדים, ואת זה אין כאן. הינשוף לא אומר מה לקנות או למכור – ההחלטה שלך.</p>';
