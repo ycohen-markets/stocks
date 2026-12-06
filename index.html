@@ -670,11 +670,13 @@ const CACHE_KEYS=['hist','full','intra','ticks','quotes'];
 let idb=null, saveTimer=null; const dirty=new Set(CACHE_KEYS);
 function idbOpen(){ return new Promise(res=>{ try{ const r=indexedDB.open('stocktracker',1); r.onupgradeneeded=()=>r.result.createObjectStore('kv'); r.onsuccess=()=>res(r.result); r.onerror=()=>res(null); }catch(e){ res(null); } }); }
 function idbGet(k){ return new Promise(res=>{ try{ const q=idb.transaction('kv').objectStore('kv').get(k); q.onsuccess=()=>res(q.result); q.onerror=()=>res(undefined); }catch(e){ res(undefined); } }); }
-function idbPut(k,v){ try{ idb.transaction('kv','readwrite').objectStore('kv').put(v,k); }catch(e){} }
+let idbReady=false;
+function idbPut(k,v){ if(!idbReady) return; try{ idb.transaction('kv','readwrite').objectStore('kv').put(v,k); }catch(e){} }
 async function initCache(){
-  idb=await idbOpen(); if(!idb) return;
-  for(const k of CACHE_KEYS){ const v=await idbGet(k); if(isObj(v) && Object.keys(v).length) S[k]=Object.assign({},S[k],v); }
-  fixS(S); save(...CACHE_KEYS);
+  const db=await idbOpen(); if(!db) return;
+  idb=db; const got={}; for(const k of CACHE_KEYS) got[k]=await idbGet(k); // read everything first…
+  for(const k of CACHE_KEYS){ const v=got[k]; if(isObj(v) && Object.keys(v).length) S[k]=Object.assign({},S[k],v); }
+  idbReady=true; fixS(S); save(...CACHE_KEYS); // …and only then allow writes, so a quick early save can never overwrite the stored history with empty data
   askPersist();
 }
 /* Ask the browser not to clear this app's storage when the phone is short on space. */
@@ -683,7 +685,7 @@ function askPersist(){ try{ if(!(navigator.storage&&navigator.storage.persist)) 
 function save(...keys){ keys.forEach(k=>dirty.add(k)); clearTimeout(saveTimer); saveTimer=setTimeout(()=>{
   const core={}; Object.keys(S).forEach(k=>{ if(!CACHE_KEYS.includes(k)) core[k]=S[k]; });
   try{ localStorage.setItem(LS_KEY, JSON.stringify(core)); }catch(e){ setStatus('לא הצלחתי לשמור את ההגדרות והסימונים בדפדפן'); }
-  if(idb){ dirty.forEach(k=>idbPut(k,S[k])); dirty.clear(); }
+  if(idb&&idbReady){ dirty.forEach(k=>idbPut(k,S[k])); dirty.clear(); }
 },300); }
 
 const $ = id => document.getElementById(id);
@@ -715,7 +717,8 @@ async function runQueue(){
     S.credits.used+=job.cost; save(); let reached=false;
     try{
       const sep = job.path.includes('?')?'&':'?';
-      const r = await fetch(API+job.path+sep+'apikey='+encodeURIComponent(S.apiKey)); reached=true;
+      const ac=new AbortController(), tm=setTimeout(()=>ac.abort(),25000); // a request that hangs must not freeze all updates
+      let r; try{ r = await fetch(API+job.path+sep+'apikey='+encodeURIComponent(S.apiKey),{signal:ac.signal}); } finally { clearTimeout(tm); } reached=true;
       const j = await r.json();
       if(j && j.status==='error'){ const er=new Error(j.message||'שגיאה'); er.code=j.code;
         if(j.code===429){ if(/day|daily/i.test(j.message||'')){ S.credits.used=800; save(); } else sent.push({t:Date.now(),c:8}); } // over the limit: stop for the day, or wait a minute
