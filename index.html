@@ -504,12 +504,13 @@ button.pri{background:linear-gradient(90deg,#60a5fa,#a855f7);border:none;color:#
       <label>סימן המניה (באנגלית)<input id="heSym" placeholder="למשל NVDA, או ELAL.TA לאל על" autocapitalize="characters" autocomplete="off"></label>
       <label>כמות מניות<input id="heQty" type="number" inputmode="decimal" step="any" min="0" placeholder="למשל 0.146"></label>
       <label>או: השווי עכשיו <span class="heCur">בדולרים</span> <span class="hint">(אם אין לך את הכמות – נחשב אותה לפי המחיר)</span><input id="heVal" type="number" inputmode="decimal" step="any" min="0"></label>
-      <label>מחיר קנייה ממוצע למניה, <span class="heCur">בדולרים</span><input id="heBuy" type="number" inputmode="decimal" step="any" min="0" placeholder="לא חובה"></label>
+      <label>כמה שילמתי בסך הכול, <span class="heCur">בדולרים</span> <span class="hint">(הסכום מההוראה בבלינק)</span><input id="hePaid" type="number" inputmode="decimal" step="any" min="0" placeholder="למשל 22.98"></label>
+      <label>או: מחיר קנייה ממוצע למניה, <span class="heCur">בדולרים</span><input id="heBuy" type="number" inputmode="decimal" step="any" min="0" placeholder="לא חובה"></label>
       <div id="heErr" class="err"></div>
       <div class="row" style="margin-top:6px"><button class="pri" id="heSave">שמור</button><button id="heCancel">ביטול</button><button id="heDel" class="hidden">מחק מהרשימה</button></div>
     </div>
     <div id="holdGrid" class="holdgrid"></div>
-    <div class="row" style="margin-top:10px"><button id="holdAdd">+ הוספת מניה</button></div>
+    <div class="row" style="margin-top:10px"><button id="holdAdd">+ הוספת מניה</button><button id="holdCode">📋 הדבקת קוד</button></div>
     <p class="hint">לחיצה על מניה – עריכת הכמות ומחיר הקנייה. הרשימה נשמרת רק בטלפון הזה (לא באינטרנט), ונכנסת לגיבוי לקובץ.</p>
   </aside>
 </div>
@@ -2808,7 +2809,7 @@ let heSym=null;
 function heCurSet(){ const sym=(heSym||$('heSym').value.trim().toUpperCase()); document.querySelectorAll('.heCur').forEach(e=>e.textContent=isTA(sym)?'בשקלים':'בדולרים'); }
 function editHold(sym){ heSym=sym||null; const h=sym?(S.holdings||[]).find(x=>x.sym===sym):null; delete $('heDel').dataset.c; $('heDel').textContent='מחק מהרשימה'; setTimeout(heCurSet,0);
   $('heTitle').textContent=h?'עריכה: '+((S.symbols.find(x=>x.sym===sym)||{}).name||sym):'הוספת מניה';
-  $('heSym').value=h?h.sym:''; $('heSym').disabled=!!h; $('heQty').value=h?h.qty:''; $('heVal').value=''; $('heBuy').value=h&&h.buy>0?h.buy:''; $('heErr').textContent='';
+  $('heSym').value=h?h.sym:''; $('heSym').disabled=!!h; $('heQty').value=h?h.qty:''; $('heVal').value=''; $('heBuy').value=h&&h.buy>0?h.buy:''; $('hePaid').value=h&&h.buy>0&&!h.buyAuto?+(h.buy*h.qty).toFixed(2):''; $('heErr').textContent='';
   $('heDel').classList.toggle('hidden',!h); $('holdEdit').classList.remove('hidden'); $('holdEdit').scrollIntoView({block:'nearest'}); }
 $('heSym').addEventListener('input',heCurSet);
 $('heCancel').onclick=()=>{ $('holdEdit').classList.add('hidden'); heSym=null; };
@@ -2816,9 +2817,11 @@ $('heDel').onclick=()=>{ const b=$('heDel'); if(!b.dataset.c){ b.dataset.c=1; b.
   S.holdings=(S.holdings||[]).filter(x=>x.sym!==heSym); save(); $('holdEdit').classList.add('hidden'); heSym=null; renderHold(); };
 $('heSave').onclick=()=>{
   const sym=(heSym||$('heSym').value.trim().toUpperCase()); if(!SYM_RE.test(sym)){ $('heErr').textContent='סימן לא תקין. כותבים באנגלית, למשל NVDA.'; return; }
-  let qty=parseFloat($('heQty').value); const val=parseFloat($('heVal').value), buy=parseFloat($('heBuy').value);
+  let qty=parseFloat($('heQty').value); const val=parseFloat($('heVal').value), paid=parseFloat($('hePaid').value); let buy=parseFloat($('heBuy').value);
   if(!(qty>0)&&val>0){ const P=holdPrice(sym); if(!P){ $('heErr').textContent='אין עדיין מחיר למניה הזו, אז אי אפשר לחשב כמות מהשווי. כתוב את הכמות.'; return; } qty=+(val/P.p).toFixed(6); }
   if(!(qty>0)){ $('heErr').textContent='צריך כמות (או שווי בדולרים).'; return; }
+  const prevH=(S.holdings||[]).find(x=>x.sym===sym)||{}, oldPaid=prevH.buy>0&&!prevH.buyAuto?+(prevH.buy*prevH.qty).toFixed(2):null;
+  if(paid>0&&(paid!==oldPaid||!(buy>0)||buy===prevH.buy)) buy=+(paid/qty).toFixed(4); // the total paid wins, unless only the per-share price was changed
   const added=ensureSym(sym);
   const list=(S.holdings||[]).filter(x=>x.sym!==sym); const prev=(S.holdings||[]).find(x=>x.sym===sym)||{}; list.push({sym,qty,buy:buy>0?buy:null,px:prev.px||null,pxd:prev.pxd||null,...(prev.buyAuto&&buy>0&&buy===prev.buy?{buyAuto:prev.buyAuto}:{})}); S.holdings=list; save();
   $('holdEdit').classList.add('hidden'); heSym=null; renderHold();
@@ -2829,15 +2832,28 @@ $('holdBtn').onclick=openHold;
 $('holdClose').onclick=()=>history.back();
 $('holdBg').onclick=()=>history.back();
 $('holdAdd').onclick=()=>editHold(null);
-/* A private link (#h=...) can fill the list in one tap. It is read only on this phone, and asks before changing anything. */
+/* A private link (#h=...) can fill the list in one tap. It is read only on this phone, and asks before changing anything.
+   The same code can also be pasted with the "📋 הדבקת קוד" button – for when the link opens in another browser (its storage is not this app's). */
+function holdRowsFrom(code){
+  let d; try{ const b=atob(code.replace(/-/g,'+').replace(/_/g,'/')); d=noTags(JSON.parse(new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0))))); }catch(e){ return null; }
+  return (d&&d.v===1&&Array.isArray(d.h)?d.h:[]).filter(r=>Array.isArray(r)&&typeof r[0]==='string'&&SYM_RE.test(r[0])&&r[1]>0&&r[1]<1e9).slice(0,200);
+}
+$('holdCode').onclick=()=>{
+  const t=prompt('הדבק כאן את הקוד או את הקישור ששלחו לך:'); if(!t) return;
+  const c=t.replace(/\s+/g,''), m=/^(?:.*#h=)?([A-Za-z0-9_-]{4,20000})$/.exec(c); const rows=m&&holdRowsFrom(m[1]);
+  if(!rows||!rows.length){ alert('הקוד לא תקין. צריך להעתיק את כל הקישור, מההתחלה ועד הסוף.'); return; }
+  applyHoldRows(rows);
+};
 function holdLink(){
   const m=/^#h=([A-Za-z0-9_-]{4,20000})$/.exec(location.hash||''); if(!m) return;
   history.replaceState(history.state,'',location.pathname+location.search);
-  let d; try{ const b=atob(m[1].replace(/-/g,'+').replace(/_/g,'/')); d=noTags(JSON.parse(new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0))))); }catch(e){ setStatus('הקישור לרשימת המניות לא תקין'); return; }
-  const rows=(d&&d.v===1&&Array.isArray(d.h)?d.h:[]).filter(r=>Array.isArray(r)&&typeof r[0]==='string'&&SYM_RE.test(r[0])&&r[1]>0&&r[1]<1e9).slice(0,200);
-  if(!rows.length) return;
+  const rows=holdRowsFrom(m[1]); if(rows===null){ setStatus('הקישור לרשימת המניות לא תקין'); return; }
+  if(rows.length) applyHoldRows(rows);
+}
+function applyHoldRows(rows){
   const go=()=>{ if(document.documentElement.classList.contains('locked')){ setTimeout(go,700); return; }
-    if(!confirm(`לעדכן את "המניות שלי" עם ${rows.length} מניות?\n\n${rows.map(r=>r[0]+': '+qtyTxt(r[1])).join('\n')}\n\nהכמויות יתעדכנו. מחירי קנייה שכבר הזנת יישארו.`)) return;
+    const hasBuy=rows.some(r=>r[2]>0);
+    if(!confirm(`לעדכן את "המניות שלי" עם ${rows.length} מניות?\n\n${rows.map(r=>r[0]+': '+qtyTxt(r[1])+(r[2]>0?' · קנייה $'+(+r[2]*r[1]).toFixed(2):'')).join('\n')}\n\nהכמויות יתעדכנו.${hasBuy?' מחירי הקנייה יוחלפו במחירים שבקוד.':' מחירי קנייה שכבר הזנת יישארו.'}`)) return;
     const list=(S.holdings||[]).slice(); let added=false;
     rows.forEach(r=>{ const sym=r[0], old=list.find(x=>x.sym===sym), buy=r[2]>0?+r[2]:null; if(ensureSym(sym,r[3])) added=true;
       const px=r[4]>0&&r[4]<1e7?+r[4]:null, pxd=typeof r[5]==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(r[5])?r[5]:null;
