@@ -109,10 +109,11 @@ def market_part(old):
             rows = [r for r in rows if r[0] <= on]
             if len(rows) < 2 or rows[-1][0] != on: return None
         return {'date': rows[-1][0], 'close': rows[-1][1], 'chg': round(pct(rows[-2][1], rows[-1][1]), 2)}
+    oil = lastof(S['OIL'])
     return {
         'date': last,
         'sp': lastof(sp), 'nq': lastof(S['NASDAQ'], last), 'dw': lastof(S['DOW'], last), 'vix': lastof(S['VIX'], last),
-        'oil': lastof(S['OIL'], last), 'btc': lastof(S['BTC'], last),  # same day as the S&P, or nothing
+        'oil': oil if oil and oil['date'] >= (dt.date.fromisoformat(last) - dt.timedelta(days=7)).isoformat() else None, 'btc': lastof(S['BTC'], last),  # FRED oil lags a few days: keep it (with its own date) if under a week old
         'dramatic': dramatic(lm), 'past': past, 'history': hist[-40:],
     }
 

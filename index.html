@@ -611,7 +611,7 @@ function isTA(sym){ return /\.TA$/.test(sym||''); }
 function curOf(sym){ return isTA(sym)?'₪':'$'; }
 function applyTA(){
   const T=AUTO&&AUTO.tase; if(!T) return false; let n=0;
-  S.symbols.forEach(s=>{ const x=T[s.sym]; if(!isTA(s.sym)||!x||!(x.close>0)||!Array.isArray(x.hist)) return;
+  [...new Set(S.symbols.map(s=>s.sym).concat((S.holdings||[]).map(h=>h&&h.sym)))].map(sym=>({sym})).forEach(s=>{ const x=T[s.sym]; if(typeof s.sym!=='string'||!isTA(s.sym)||!x||!(x.close>0)||!Array.isArray(x.hist)) return; // held Tel Aviv stocks too
     const t=Date.parse(x.t||'')||Date.parse(AUTO.run||'')||Date.now(), q=S.quotes[s.sym];
     if(q&&q.d&&x.d&&q.d>x.d) return; // never go back to an older day (the source sometimes drops the last session for a while)
     if(!q||q.d!==x.d||q.price!==x.close){ S.quotes[s.sym]={d:x.d,price:x.close,change:x.chg,pct:x.pct,prev:x.prev,high:x.high,low:x.low,open_mkt:false,t,ta:true}; n++; }
@@ -2024,7 +2024,7 @@ function gannWatchUpdate(half){
     else if(w.last!==td||w.broke){ if(w.broke||(w.logged&&w.last<addDays(td,-3))){ w.broke=null; w.logged=0; w.d=td; } w.last=td; changed=true; } // a new touch after an outcome = a new case
   }));
   const keep=addDays(td,-60);
-  Object.keys(W).forEach(sym=>{ if(!Array.isArray(W[sym])){ delete W[sym]; changed=true; return; } const v=seriesFor(sym)||[];
+  Object.keys(W).forEach(sym=>{ if(!Array.isArray(W[sym])){ delete W[sym]; changed=true; return; } const q0=S.quotes[sym]; let v=seriesFor(sym)||[]; if(q0&&q0.d&&hoursInfo(sym).open) v=v.filter(x=>x[0]!==q0.d); // only finished days count as closes
     W[sym]=W[sym].filter(w=>{
       if(!w||typeof w!=='object'||!WATCH_K.has(w.k)||!(w.lvl>0)){ changed=true; return false; }
       if(String((w.broke&&w.broke.d)||w.last)<keep){ changed=true; return false; }
@@ -2281,7 +2281,7 @@ function mergeAutoNews(){
     const heads=(AUTO.headlines||[]).slice(0,6);
     NEWS.items.push({id:A.date,date:A.date,when:heWhen(A.date),level:big?'big':'normal',auto:true,
       title:big?`${up?'עלייה חריגה':'נפילה חריגה'} בשוק: האס אנד פי 500 ${aP(A.sp.chg)}`:`יום מסחר ${Math.abs(A.sp.chg)<0.5?'שקט':up?'של עליות':'של ירידות'}: האס אנד פי 500 ${aP(A.sp.chg)}`,
-      what:`בסגירה: האס אנד פי 500 ${aP(A.sp.chg)}, הנאסדק ${A.nq?aP(A.nq.chg):'—'}, הדאו ג'ונס ${A.dw?aP(A.dw.chg):'—'}.`+(A.vix?` מדד הפחד VIX: ${Number(A.vix.close).toFixed(2)} (${aP(A.vix.chg)}).`:'')+(A.oil?` נפט: ${aP(A.oil.chg)}.`:'')+(A.btc?` ביטקוין: ${aP(A.btc.chg)}.`:''),
+      what:`בסגירה: האס אנד פי 500 ${aP(A.sp.chg)}, הנאסדק ${A.nq?aP(A.nq.chg):'—'}, הדאו ג'ונס ${A.dw?aP(A.dw.chg):'—'}.`+(A.vix?` מדד הפחד VIX: ${Number(A.vix.close).toFixed(2)} (${aP(A.vix.chg)}).`:'')+(A.oil?` נפט: ${aP(A.oil.chg)}${A.oil.date&&A.oil.date!==A.date?' (נכון ל־'+fd(A.oil.date)+')':''}.`:'')+(A.btc?` ביטקוין: ${aP(A.btc.chg)}.`:''),
       why:[],past:big?pastTxt(A.past):'',
       unsure:'זה עדכון אוטומטי: המספרים נלקחו ממקור רשמי (הבנק הפדרלי של סנט לואיס), אבל הסיבות לא נבדקו. הכותרות למטה (באנגלית) מראות על מה דיברו בעולם.',
       srcLabel:'כותרות מהעולם (באנגלית)',sources:heads.map(h=>({t:h.src+': '+h.t,u:h.u}))});
@@ -2568,6 +2568,7 @@ $('importFile').onchange=async e=>{ const f=e.target.files[0]; e.target.value=''
     const glog=(Array.isArray(S.gannLog)?S.gannLog:[]).slice(); (Array.isArray(d.gannLog)?d.gannLog:[]).forEach(e=>{ if(e&&!glog.some(x=>x.sym===e.sym&&x.k===e.k&&x.lvl===e.lvl&&x.d===e.d)) glog.push(e); });
     const holdings=(S.holdings||[]).slice(); (Array.isArray(d.holdings)?d.holdings:[]).forEach(h=>{ if(h&&typeof h.sym==='string'&&!holdings.some(x=>x.sym===h.sym)) holdings.push(h); }); // the backup only ADDS stocks – it never erases the current list
     const symbols=(Array.isArray(d.symbols)&&d.symbols.length?d.symbols:S.symbols).slice(); (S.symbols||[]).forEach(x=>{ if(x&&!symbols.some(y=>y&&y.sym===x.sym)) symbols.push(x); });
+    ['credits','quotes','ticks','intra','full'].forEach(k=>delete d[k]); // keep today's request counter and the newest prices
     S=fixS({...S,...d,symbols,holdings,notes,hist,gannLog:glog,gannWatch:{...(isObj(d.gannWatch)?d.gannWatch:{}),...(S.gannWatch||{})}}); S.apiKey=k||(typeof d.apiKey==='string'?d.apiKey:'');
     save(...CACHE_KEYS); renderGrid(); setStatus('השחזור הצליח. הסימונים מהגיבוי חוברו לסימונים הקיימים.'); history.back();
   }catch(err){ setStatus('הקובץ הזה לא נראה כמו גיבוי של האפליקציה'); } };
@@ -2779,17 +2780,18 @@ function renderHold(){
   const H=(S.holdings||[]).filter(h=>h&&SYM_RE.test(h.sym)&&h.qty>0);
   let autoSet=false; H.forEach(h=>{ if(h.buy>0) return; const q=S.quotes[h.sym]; if(q&&q.price>0&&(isTA(h.sym)?q.t>Date.now()-4*86400e3:q.t>Date.now()-Math.max(30,S.interval*3)*60000)){ h.buy=+q.price.toFixed(4); h.buyAuto=today(); autoSet=true; } }); // no buy price → the first FRESH live price becomes the starting point
   if(autoSet) save();
-  let tot=0, day=0, dayBase=0, cost=0, costVal=0, noBuy=0, wait=0; const waitN=[];
+  let tot=0, day=0, dayBase=0, cost=0, costVal=0, noBuy=0, wait=0, paid=0, paidN=0; const waitN=[];
   let nIL=0;
   const rows=H.map(h=>{ const P=holdPrice(h.sym), val=P?P.p*h.qty:null, vU=toUSD(val,h.sym); if(isTA(h.sym)) nIL++; // val: in the stock's own currency; vU: in dollars
     if(vU!=null) tot+=vU; else { wait++; waitN.push(h.sym); }
     if(vU!=null&&P.chg!=null&&!isNaN(P.chg)&&qFresh(h.sym)){ day+=toUSD(P.chg*h.qty,h.sym); dayBase+=toUSD((P.p-P.chg)*h.qty,h.sym); } // only today's session counts as "today"
     if(h.buy>0&&vU!=null){ cost+=toUSD(h.buy*h.qty,h.sym); costVal+=vU; } else if(!(h.buy>0)) noBuy++;
+    if(h.buy>0&&!h.buyAuto){ const pU=toUSD(h.buy*h.qty,h.sym); if(pU!=null){ paid+=pU; paidN++; } } // real purchases only (not automatic start prices)
     return {h,P,val,vU}; }).sort((a,b)=>(b.vU||0)-(a.vU||0));
   const dayPct=dayBase?day/dayBase*100:null, pl=costVal-cost;
   $('holdSum').innerHTML=H.length?`<div>שווי כולל עכשיו</div><div class="big">${wait===H.length?'—':usd(tot)}</div>
     ${dayBase?`<div>היום: <b class="ltr ${day>=0?'up':'down'}">${sUsd(day)}${dayPct!=null?' ('+pct(dayPct)+')':''}</b></div>`:''}
-    ${cost?`<div>סך הכול קניתי ב־<b class="ltr">${usd(cost)}</b></div>`:''}
+    ${paid?`<div>סך הכול קניתי ב־<b class="ltr">${usd(paid)}</b>${paidN<H.length?` <span class="hint">– רק ${paidN===1?'מניה אחת':paidN+' מניות'} עם מחיר קנייה אמיתי</span>`:''}</div>`:''}
     ${cost?`<div>רווח/הפסד מאז הקנייה (או ההתחלה): <b class="ltr ${pl>=0?'up':'down'}">${sUsd(pl)} (${pct(pl/cost*100)})</b>${noBuy?` <span class="hint">– רק על ${H.length-noBuy===1?'מניה אחת':(H.length-noBuy)+' מניות'} עם מחיר קנייה</span>`:''}</div>`:''}
     ${noBuy?`<div class="hint">ל־${noBuy} ${noBuy===1?'מניה':'מניות'} עוד אין מחיר התחלה. כשיגיע מחיר עדכני, הוא יישמר כנקודת ההתחלה.</div>`:''}
     ${wait?`<div class="err">⚠️ השווי הכולל עוד לא כולל את: ${waitN.map(esc).join(', ')} – אין עדיין מחיר${waitN.some(isTA)?' (או שער דולר לחישוב השקלים)':''}. הוא יגיע בקרוב${waitN.some(isTA)?' – מניות תל אביב מתעדכנות אחרי סגירת הבורסה':' (האפליקציה מורידה מחירים לאט, כדי לא לעבור את המכסה החינמית)'}.</div>`:''}
@@ -2825,7 +2827,7 @@ $('heSave').onclick=()=>{
   if(!(qty>0)&&val>0){ const P=holdPrice(sym); if(!P){ $('heErr').textContent='אין עדיין מחיר למניה הזו, אז אי אפשר לחשב כמות מהשווי. כתוב את הכמות.'; return; } qty=+(val/P.p).toFixed(6); }
   if(!(qty>0)){ $('heErr').textContent='צריך כמות (או שווי בדולרים).'; return; }
   const prevH=(S.holdings||[]).find(x=>x.sym===sym)||{}, oldPaid=prevH.buy>0&&!prevH.buyAuto?+(prevH.buy*prevH.qty).toFixed(2):null;
-  if(paid>0&&(paid!==oldPaid||!(buy>0))) buy=+(paid/qty).toFixed(4); // a newly typed total wins; untouched total → the per-share price stays
+  if(paid>0&&(paid!==oldPaid||!(buy>0))) buy=+(paid/qty).toPrecision(10); // a newly typed total wins; untouched total → the per-share price stays
   const added=ensureSym(sym);
   const list=(S.holdings||[]).filter(x=>x.sym!==sym); const prev=(S.holdings||[]).find(x=>x.sym===sym)||{}; list.push({sym,qty,buy:buy>0?buy:null,px:prev.px||null,pxd:prev.pxd||null,...(prev.buyAuto&&buy>0&&buy===prev.buy?{buyAuto:prev.buyAuto}:{})}); S.holdings=list; save();
   $('holdEdit').classList.add('hidden'); heSym=null; renderHold();
@@ -2844,7 +2846,7 @@ function holdRowsFrom(code){
 }
 $('holdCode').onclick=()=>{
   const t=prompt('הדבק כאן את הקוד או את הקישור ששלחו לך:'); if(!t) return;
-  const c=t.replace(/\s+/g,''), m=/^(?:.*#h=)?([A-Za-z0-9_-]{4,20000})$/.exec(c); const rows=m&&holdRowsFrom(m[1]);
+  const c=t.replace(/\s+/g,'').replace(/[^A-Za-z0-9_-]+$/,''), m=/^(?:.*#h=)?([A-Za-z0-9_-]{4,20000})$/.exec(c); const rows=m&&holdRowsFrom(m[1]);
   if(!rows||!rows.length){ alert('הקוד לא תקין. צריך להעתיק את כל הקישור, מההתחלה ועד הסוף.'); return; }
   applyHoldRows(rows);
 };
@@ -2857,7 +2859,7 @@ function holdLink(){
 function applyHoldRows(rows){
   const go=()=>{ if(document.documentElement.classList.contains('locked')){ setTimeout(go,700); return; }
     const hasBuy=rows.some(r=>r[2]>0);
-    if(!confirm(`לעדכן את "המניות שלי" עם ${rows.length} מניות?\n\n${rows.map(r=>r[0]+': '+qtyTxt(r[1])+(r[2]>0?' · קנייה $'+(+r[2]*r[1]).toFixed(2):'')).join('\n')}\n\nהכמויות יתעדכנו.${hasBuy?' מחירי הקנייה יוחלפו במחירים שבקוד.':' מחירי קנייה שכבר הזנת יישארו.'}`)) return;
+    if(!confirm(`לעדכן את "המניות שלי" עם ${rows.length} מניות?\n\n${rows.map(r=>r[0]+': '+qtyTxt(r[1])+(r[2]>0?' · קנייה '+curOf(r[0])+(+r[2]*r[1]).toFixed(2):'')).join('\n')}\n\nהכמויות יתעדכנו.${hasBuy?' מחירי הקנייה יוחלפו במחירים שבקוד.':' מחירי קנייה שכבר הזנת יישארו.'}`)) return;
     const list=(S.holdings||[]).slice(); let added=false;
     rows.forEach(r=>{ const sym=r[0], old=list.find(x=>x.sym===sym), buy=r[2]>0?+r[2]:null; if(ensureSym(sym,r[3])) added=true;
       const px=r[4]>0&&r[4]<1e7?+r[4]:null, pxd=typeof r[5]==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(r[5])?r[5]:null;
