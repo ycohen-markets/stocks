@@ -795,7 +795,7 @@ async function refreshQuotes(){
 }
 async function refreshQuotesInner(){
   try{ await getAuto(); applyTA(); }catch(e){}
-  const syms=S.symbols.map(s=>s.sym).filter(sym=>!isTA(sym)).filter(sym=>{ const q=S.quotes[sym]; return sym.includes('/') || !q || !q.t || hoursInfo(sym).open || q.open_mkt!==false; });
+  const syms=S.symbols.map(s=>s.sym).filter(sym=>!isTA(sym)).filter(sym=>{ const q=S.quotes[sym]; return sym.includes('/') || !q || !q.t || hoursInfo(sym).open || q.open_mkt!==false || q.t<lastUSClose()+15*60000; }); // closed now: skip only if the saved price was taken after the last close (a price from before the open is not final)
   const chunks=[]; for(let i=0;i<syms.length;i+=7) chunks.push(syms.slice(i,i+7));
   let errs=[];
   for(const ch of chunks){
@@ -834,6 +834,8 @@ function tzParts(tz,d){
 /* is this quote from today's trading session? (otherwise its % is from an earlier day: weekend, holiday, or before the open) */
 function nyDay(){ try{ return new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(new Date()); }catch(e){ return utcDay(); } }
 function qFresh(sym){ const q=S.quotes[sym]; if(!q||!q.price) return false; if(isTA(sym)) return q.d===today(); if(sym.includes('/')) return !!q.t&&Date.now()-q.t<26*3600e3; return q.d===nyDay(); }
+/* when did the US market last close (16:00 New York, Monday–Friday)? holidays are ignored – they only cost one extra request */
+function lastUSClose(){ const W=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], ny=tzParts('America/New_York'); let wi=W.indexOf(ny.wd), t=Date.now()-(ny.mins-960)*60000; if(ny.mins<960){ t-=86400e3; wi=(wi+6)%7; } while(wi===0||wi===6){ t-=86400e3; wi=(wi+6)%7; } return t; }
 function hhmm(m){ m=((m%1440)+1440)%1440; return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'); }
 function hoursInfo(sym){
   if(sym.includes('/')) return {text:'מסחר עשרים וארבע שעות, כל השבוע', open:true};
