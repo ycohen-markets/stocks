@@ -2784,6 +2784,7 @@ function renderHold(){
   const dayPct=dayBase?day/dayBase*100:null, pl=costVal-cost;
   $('holdSum').innerHTML=H.length?`<div>שווי כולל עכשיו</div><div class="big">${wait===H.length?'—':usd(tot)}</div>
     ${dayBase?`<div>היום: <b class="ltr ${day>=0?'up':'down'}">${sUsd(day)}${dayPct!=null?' ('+pct(dayPct)+')':''}</b></div>`:''}
+    ${cost?`<div>סך הכול קניתי ב־<b class="ltr">${usd(cost)}</b></div>`:''}
     ${cost?`<div>רווח/הפסד מאז הקנייה (או ההתחלה): <b class="ltr ${pl>=0?'up':'down'}">${sUsd(pl)} (${pct(pl/cost*100)})</b>${noBuy?` <span class="hint">– רק על ${H.length-noBuy===1?'מניה אחת':(H.length-noBuy)+' מניות'} עם מחיר קנייה</span>`:''}</div>`:''}
     ${noBuy?`<div class="hint">ל־${noBuy} ${noBuy===1?'מניה':'מניות'} עוד אין מחיר התחלה. כשיגיע מחיר עדכני, הוא יישמר כנקודת ההתחלה.</div>`:''}
     ${wait?`<div class="err">⚠️ השווי הכולל עוד לא כולל את: ${waitN.map(esc).join(', ')} – אין עדיין מחיר${waitN.some(isTA)?' (או שער דולר לחישוב השקלים)':''}. הוא יגיע בקרוב${waitN.some(isTA)?' – מניות תל אביב מתעדכנות אחרי סגירת הבורסה':' (האפליקציה מורידה מחירים לאט, כדי לא לעבור את המכסה החינמית)'}.</div>`:''}
@@ -2797,9 +2798,10 @@ function renderHold(){
       <div class="hv ltr" style="text-align:right">${val!=null?usd(val,2,curOf(h.sym)):'ממתין למחיר'}</div>
       ${P&&P.pct!=null&&!isNaN(P.pct)?`<div class="hr"><span>${qFresh(h.sym)?'היום':'ביום המסחר האחרון'}</span><b class="ltr ${P.pct>=0?'up':'down'}">${pct(P.pct)}</b></div>`:''}
       <div class="hr"><span>כמות</span><b class="ltr">${qtyTxt(h.qty)}</b></div>
-      <div class="hr"><span>${h.buyAuto?'מחיר התחלה':'מחיר קנייה'}</span><b class="ltr">${h.buy>0?usd(h.buy,2,curOf(h.sym)):'—'}</b></div>${h.buyAuto?`<div class="hint">המחיר מ־${fd(h.buyAuto)}. אפשר לשנות בלחיצה.</div>`:''}
+      <div class="hr"><span>${h.buyAuto?'שווי בהתחלה':'קניתי ב־'}</span><b class="ltr">${h.buy>0?usd(h.buy*h.qty,2,curOf(h.sym)):'—'}</b></div>
+      <div class="hr"><span>${h.buyAuto?'מחיר התחלה למניה':'מחיר קנייה למניה'}</span><b class="ltr">${h.buy>0?usd(h.buy,2,curOf(h.sym)):'—'}</b></div>${h.buyAuto?`<div class="hint">המחיר מ־${fd(h.buyAuto)}. אפשר לשנות בלחיצה.</div>`:''}
       ${P?`<div class="hr"><span>${P.old!=null?'מחיר אחרון ידוע':isTA(h.sym)?'מחיר סגירה אחרון':'מחיר עכשיו'}</span><b class="ltr">${usd(P.p,2,curOf(h.sym))}</b></div>${P.old?`<div class="hint">מ־${fd(P.old)}, עד שיגיע מחיר עדכני</div>`:''}`:''}
-      ${pl!=null?`<div class="hr"><span>רווח/הפסד</span><b class="ltr ${pl>=0?'up':'down'}">${isTA(h.sym)?(pl>=0?'+':'-')+usd(Math.abs(pl),2,'₪'):sUsd(pl)} (${pct(plp)})</b></div>`:''}</div>`; }).join('');
+      ${pl!=null?`<div class="hr"><span>${pl>=0?'רווחתי':'הפסדתי'}</span><b class="ltr ${pl>=0?'up':'down'}">${isTA(h.sym)?(pl>=0?'+':'-')+usd(Math.abs(pl),2,'₪'):sUsd(pl)} (${pct(plp)})</b></div>`:''}</div>`; }).join('');
   $('holdGrid').querySelectorAll('.htile').forEach(t=>t.onclick=()=>editHold(t.dataset.sym));
 }
 let heSym=null;
