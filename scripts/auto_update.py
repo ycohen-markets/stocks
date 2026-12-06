@@ -112,7 +112,7 @@ def market_part(old):
     return {
         'date': last,
         'sp': lastof(sp), 'nq': lastof(S['NASDAQ'], last), 'dw': lastof(S['DOW'], last), 'vix': lastof(S['VIX'], last),
-        'oil': lastof(S['OIL']), 'btc': lastof(S['BTC']),
+        'oil': lastof(S['OIL'], last), 'btc': lastof(S['BTC'], last),  # same day as the S&P, or nothing
         'dramatic': dramatic(lm), 'past': past, 'history': hist[-40:],
     }
 
@@ -358,6 +358,8 @@ def tase_part(old):
                 if rows and rows[-1][0] == d: rows[-1] = row
                 else: rows.append(row)
             if len(rows) < 30: raise ValueError(f'too few rows ({len(rows)})')
+            oldh = ((old or {}).get(sym) or {}).get('hist') or []
+            rows += [r for r in oldh if isinstance(r, list) and len(r) >= 2 and r[0] > rows[-1][0]]  # Yahoo sometimes drops the last session for a while – keep it, never go back a day
             last, prev = rows[-1], rows[-2]
             mt = m.get('regularMarketTime')
             out[sym] = {'cur': 'ILS', 'd': last[0], 'close': last[1], 'prev': prev[1], 'chg': round(last[1] - prev[1], 4),

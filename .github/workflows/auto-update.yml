@@ -7,6 +7,7 @@ on:
     - cron: '47 22 * * 1-5'  # 22:47 UTC Mon–Fri (right after the close – headlines and anything already posted)
     - cron: '41 15 * * 1-4'  # 15:41 UTC Mon–Thu (after the Tel Aviv close at 17:25 Israel time)
     - cron: '56 11 * * 5'    # 11:56 UTC Fri (after the Tel Aviv Friday close at 13:45)
+    - cron: '23 14 * * 6'    # 14:23 UTC Sat (Friday's US close is usually on FRED by then – otherwise it waits until Monday)
   workflow_dispatch: {}
 permissions:
   contents: write

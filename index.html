@@ -613,6 +613,7 @@ function applyTA(){
   const T=AUTO&&AUTO.tase; if(!T) return false; let n=0;
   S.symbols.forEach(s=>{ const x=T[s.sym]; if(!isTA(s.sym)||!x||!(x.close>0)||!Array.isArray(x.hist)) return;
     const t=Date.parse(x.t||'')||Date.parse(AUTO.run||'')||Date.now(), q=S.quotes[s.sym];
+    if(q&&q.d&&x.d&&q.d>x.d) return; // never go back to an older day (the source sometimes drops the last session for a while)
     if(!q||q.d!==x.d||q.price!==x.close){ S.quotes[s.sym]={d:x.d,price:x.close,change:x.chg,pct:x.pct,prev:x.prev,high:x.high,low:x.low,open_mkt:false,t,ta:true}; n++; }
     const vals=x.hist.filter(v=>Array.isArray(v)&&/^\d{4}-\d{2}-\d{2}$/.test(v[0])&&v[1]>0);
     S.hist[s.sym]={v:2,date:today(),values:vals}; S.full[s.sym]={v:2,date:today(),values:vals,note:'',ratio:null}; });
@@ -796,7 +797,8 @@ async function refreshQuotes(){
 }
 async function refreshQuotesInner(){
   try{ await getAuto(); applyTA(); }catch(e){}
-  const syms=S.symbols.map(s=>s.sym).filter(sym=>!isTA(sym)).filter(sym=>{ const q=S.quotes[sym]; return sym.includes('/') || !q || !q.t || hoursInfo(sym).open || q.open_mkt!==false || q.t<lastUSClose()+15*60000; }); // closed now: skip only if the saved price was taken after the last close (a price from before the open is not final)
+  // stocks I hold are always priced, even if they were removed from the list
+  const syms=[...new Set(S.symbols.map(s=>s.sym).concat((S.holdings||[]).map(h=>h&&h.sym).filter(x=>typeof x==='string'&&/^[A-Z0-9.\/^:-]{1,15}$/.test(x))))].filter(sym=>!isTA(sym)).filter(sym=>{ const q=S.quotes[sym]; return sym.includes('/') || !q || !q.t || hoursInfo(sym).open || q.open_mkt!==false || q.t<lastUSClose()+15*60000; }); // closed now: skip only if the saved price was taken after the last close (a price from before the open is not final)
   const chunks=[]; for(let i=0;i<syms.length;i+=7) chunks.push(syms.slice(i,i+7));
   let errs=[];
   for(const ch of chunks){
@@ -1879,7 +1881,7 @@ function maEvents(v){
   }
   return {ev,ma,side};
 }
-function dailyOf(sym){ return (S.hist[sym]&&S.hist[sym].values||[]).concat((()=>{ const q=S.quotes[sym], h=S.hist[sym]&&S.hist[sym].values||[]; return q&&q.price&&q.d&&(!h.length||q.d>h[h.length-1][0])?[[q.d,q.price]]:[]; })()); }
+function dailyOf(sym){ return (S.hist[sym]&&S.hist[sym].values||[]).concat((()=>{ const q=S.quotes[sym], h=S.hist[sym]&&S.hist[sym].values||[]; return q&&q.price&&q.d&&(!h.length||q.d>h[h.length-1][0])?[[q.d,q.price]]:[]; })()).map((r,i,a)=>{ const q=S.quotes[sym]; return i===a.length-1&&q&&q.price&&q.d===r[0]?[r[0],q.price]:r; }); } // today's row always uses the newest price
 function evalEvents(perSym){
   // after each signal: was the price 3 months later on the side the signal pointed to? compared with ordinary days of the same asset
   const r=rng(123), res={};
@@ -2564,7 +2566,9 @@ $('importFile').onchange=async e=>{ const f=e.target.files[0]; e.target.value=''
     const hist={...(S.hist||{})}; Object.entries((d.hist&&typeof d.hist==='object')?d.hist:{}).forEach(([sym,bh])=>{ if(!bh||!Array.isArray(bh.values)) return; const mine=hist[sym];
       if(!mine||!Array.isArray(mine.values)){ hist[sym]=bh; return; } const m=new Map(); bh.values.forEach(x=>{ if(Array.isArray(x)&&x[1]>0) m.set(x[0],x); }); mine.values.forEach(x=>m.set(x[0],x)); hist[sym]={...mine,values:[...m.values()].sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0)}; });
     const glog=(Array.isArray(S.gannLog)?S.gannLog:[]).slice(); (Array.isArray(d.gannLog)?d.gannLog:[]).forEach(e=>{ if(e&&!glog.some(x=>x.sym===e.sym&&x.k===e.k&&x.lvl===e.lvl&&x.d===e.d)) glog.push(e); });
-    S=fixS({...S,...d,notes,hist,gannLog:glog,gannWatch:{...(isObj(d.gannWatch)?d.gannWatch:{}),...(S.gannWatch||{})}}); S.apiKey=k||(typeof d.apiKey==='string'?d.apiKey:'');
+    const holdings=(S.holdings||[]).slice(); (Array.isArray(d.holdings)?d.holdings:[]).forEach(h=>{ if(h&&typeof h.sym==='string'&&!holdings.some(x=>x.sym===h.sym)) holdings.push(h); }); // the backup only ADDS stocks – it never erases the current list
+    const symbols=(Array.isArray(d.symbols)&&d.symbols.length?d.symbols:S.symbols).slice(); (S.symbols||[]).forEach(x=>{ if(x&&!symbols.some(y=>y&&y.sym===x.sym)) symbols.push(x); });
+    S=fixS({...S,...d,symbols,holdings,notes,hist,gannLog:glog,gannWatch:{...(isObj(d.gannWatch)?d.gannWatch:{}),...(S.gannWatch||{})}}); S.apiKey=k||(typeof d.apiKey==='string'?d.apiKey:'');
     save(...CACHE_KEYS); renderGrid(); setStatus('השחזור הצליח. הסימונים מהגיבוי חוברו לסימונים הקיימים.'); history.back();
   }catch(err){ setStatus('הקובץ הזה לא נראה כמו גיבוי של האפליקציה'); } };
 
@@ -2821,12 +2825,12 @@ $('heSave').onclick=()=>{
   if(!(qty>0)&&val>0){ const P=holdPrice(sym); if(!P){ $('heErr').textContent='אין עדיין מחיר למניה הזו, אז אי אפשר לחשב כמות מהשווי. כתוב את הכמות.'; return; } qty=+(val/P.p).toFixed(6); }
   if(!(qty>0)){ $('heErr').textContent='צריך כמות (או שווי בדולרים).'; return; }
   const prevH=(S.holdings||[]).find(x=>x.sym===sym)||{}, oldPaid=prevH.buy>0&&!prevH.buyAuto?+(prevH.buy*prevH.qty).toFixed(2):null;
-  if(paid>0&&(paid!==oldPaid||!(buy>0)||buy===prevH.buy)) buy=+(paid/qty).toFixed(4); // the total paid wins, unless only the per-share price was changed
+  if(paid>0&&(paid!==oldPaid||!(buy>0))) buy=+(paid/qty).toFixed(4); // a newly typed total wins; untouched total → the per-share price stays
   const added=ensureSym(sym);
   const list=(S.holdings||[]).filter(x=>x.sym!==sym); const prev=(S.holdings||[]).find(x=>x.sym===sym)||{}; list.push({sym,qty,buy:buy>0?buy:null,px:prev.px||null,pxd:prev.pxd||null,...(prev.buyAuto&&buy>0&&buy===prev.buy?{buyAuto:prev.buyAuto}:{})}); S.holdings=list; save();
   $('holdEdit').classList.add('hidden'); heSym=null; renderHold();
   if(added){ renderGrid(); try{ refreshQuotes(); loadAllHistory(); }catch(e){} } };
-function openHold(){ renderHold(); $('hold').classList.remove('hidden'); requestAnimationFrame(()=>$('hold').classList.add('open')); history.pushState({...(history.state||{}),hold:1},''); }
+function openHold(){ renderHold(); $('hold').classList.remove('hidden'); requestAnimationFrame(()=>$('hold').classList.add('open')); if(!(history.state&&history.state.hold)) history.pushState({...(history.state||{}),hold:1},''); }
 function closeHold(){ $('hold').classList.remove('open'); $('holdEdit').classList.add('hidden'); setTimeout(()=>$('hold').classList.add('hidden'),250); }
 $('holdBtn').onclick=openHold;
 $('holdClose').onclick=()=>history.back();
