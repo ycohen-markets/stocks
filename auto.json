@@ -16,7 +16,11 @@
    "close": 50420.61,
    "chg": -0.67
   },
-  "vix": null,
+  "vix": {
+   "date": "2026-12-07",
+   "close": 23.26,
+   "chg": 7.34
+  },
   "oil": {
    "date": "2026-12-01",
    "close": 86.72,
@@ -696,7 +700,7 @@
     "sp": 1.6,
     "nq": 2.31,
     "dw": 1.18,
-    "vix": 23.81,
+    "vix": 23.76,
     "why": [
      "sp",
      "nq"
@@ -724,97 +728,97 @@
  },
  "headlines": [
   {
-   "t": "Taiwan weighs tighter export controls on advanced chips",
-   "u": "https://www.intellinews.com/taiwan-weighs-tighter-export-controls-on-advanced-chips/?.tsrc=rss",
+   "t": "US intelligence is investigating whether Megaspeed is a Chinese government front",
+   "u": "https://finance.yahoo.com/markets/stocks/article/us-intelligence-is-investigating-whether-megaspeed-is-a-chinese-government-front-162122237.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 08 Dec 2026 07:36:18 +0000"
+   "d": "Tue, 08 Dec 2026 16:21:11 +0000"
   },
   {
-   "t": "Asian stocks mostly rise after two-day drop but AI worries linger",
-   "u": "https://finance.yahoo.com/markets/world-indices/articles/asian-stocks-mostly-rise-two-025642471.html?.tsrc=rss",
+   "t": "UK Tax Concerns and Brazil Online Gaming Ban Pulled Back Inspired Entertainment (INSE) in Q3",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/uk-tax-concerns-brazil-online-163736563.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 08 Dec 2026 07:12:24 +0000"
+   "d": "Tue, 08 Dec 2026 16:37:36 +0000"
   },
   {
-   "t": "Cathie Wood Goes Bargain Hunting: 2 Growth Stocks Ark Bought Last Quarter",
-   "u": "https://www.fool.com/investing/2026/12/08/cathie-wood-goes-bargain-hunting-2-growth-stocks-ark-bought-last-quarter/?.tsrc=rss",
+   "t": "Do You Believe in the Growth Prospectus of Artesian Resources Corp. (ARTNA)?",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/believe-growth-prospectus-artesian-resources-163550790.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 08 Dec 2026 06:55:02 +0000"
+   "d": "Tue, 08 Dec 2026 16:35:50 +0000"
   },
   {
-   "t": "Where Will Nvidia Stock Be in 5 Years?",
-   "u": "https://www.fool.com/investing/2026/12/08/where-will-nvidia-stock-be-in-5-years/?.tsrc=rss",
+   "t": "GRAIL (GRAL): Positive FDA Advisory Committee Vote Brings GRAIL Galleri Test Closer to Approval",
+   "u": "https://finance.yahoo.com/healthcare/articles/grail-gral-positive-fda-advisory-163316612.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 08 Dec 2026 06:20:02 +0000"
+   "d": "Tue, 08 Dec 2026 16:33:16 +0000"
   },
   {
-   "t": "Nvidia Faces Wednesday Filing Deadline as Some Directors Push for More Time: Report",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/nvidia-faces-wednesday-filing-deadline-055118725.html?.tsrc=rss",
+   "t": "Scott Galloway makes a grim prediction about Nvidia's leadership",
+   "u": "https://www.thestreet.com/investing/galloway-nvidia-jensen-huang-prediction?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 08 Dec 2026 05:51:18 +0000"
+   "d": "Tue, 08 Dec 2026 16:33:00 +0000"
   },
   {
-   "t": "Nvidia 10-Q Delay: Some Board Members Reportedly Seek More Time Ahead Of Wednesday Deadline Amid Investor Lawsuit",
-   "u": "https://stocktwits.com/news-articles/markets/equity/nvidia-10-q-delay-some-board-members-reportedly-seek-more-time-ahead-of-wednesday-deadline-amid-investor-lawsuit/cN50XwSR9uk?.tsrc=rss",
+   "t": "Here’s What Pulled Back Anterix (ATEX) in Q3",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/pulled-back-anterix-atex-q3-163105721.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 08 Dec 2026 05:26:03 +0000"
+   "d": "Tue, 08 Dec 2026 16:31:05 +0000"
   },
   {
-   "t": "Asian stocks advance after Nvidia and other AI stocks drag Wall St lower",
-   "u": "https://finance.yahoo.com/markets/world-indices/articles/asian-stocks-mixed-nvidia-other-051009080.html?.tsrc=rss",
+   "t": "Super Micro Sinks 7% as Nvidia Lawyer Testifies It Was Able to “Block Several Super Micro Opportunities”",
+   "u": "https://www.tikr.com/blog/super-micro-sinks-7-as-nvidia-lawyer-testifies-it-was-able-to-block-several-super-micro-opportunities?ref=yahoofinance&tlnk=yf-261208-3pxxv6p7&.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 08 Dec 2026 05:10:09 +0000"
+   "d": "Tue, 08 Dec 2026 16:29:22 +0000"
   },
   {
-   "t": "Is AMD Stock Facing a China Problem Like Nvidia? Analysts Say No",
-   "u": "https://beincrypto.com/amd-stock-china-risk-nvidia/?.tsrc=rss",
+   "t": "Bezos’ Blue Origin Is Now Worth Over $140 Billion, and Amazon and Nvidia Just Bought In",
+   "u": "https://247wallst.com/investing/2026/12/08/bezos-blue-origin-is-now-worth-over-140-billion-and-amazon-and-nvidia-just-bought-in/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 08 Dec 2026 05:04:00 +0000"
+   "d": "Tue, 08 Dec 2026 16:27:14 +0000"
   },
   {
-   "t": "Nvidia Board Sued Over Jensen Huang’s Return as Investor Says CEO’s ‘Word Is Now in Question’",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/nvidia-board-sued-over-jensen-045109515.html?.tsrc=rss",
+   "t": "‘I don’t want to be presiding over a Financial Collapse’: Trump defends pushing for Huang reinstatement. Was he right?",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/don-t-want-presiding-over-162500751.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 08 Dec 2026 04:51:09 +0000"
+   "d": "Tue, 08 Dec 2026 16:25:00 +0000"
   },
   {
-   "t": "Prediction: Dec. 9 Will Be a Huge Day for Nvidia Investors",
-   "u": "https://www.fool.com/investing/2026/12/07/prediction-dec-9-could-be-a-huge-day-for-nvidia-investors/?.tsrc=rss",
+   "t": "A Trump Admin Stake in Nvidia Would Cost Far More Than Intel’s. But There Is a Cheaper Route",
+   "u": "https://www.tikr.com/blog/a-trump-admin-stake-in-nvidia-would-cost-far-more-than-intels-but-there-is-a-cheaper-route?ref=yahoofinance&tlnk=yf-261208-63p344xp&.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 08 Dec 2026 04:35:02 +0000"
+   "d": "Tue, 08 Dec 2026 16:23:45 +0000"
   },
   {
-   "t": "Dow Jones Futures: Nasdaq Nears Bearish Signal; Tesla, Nvidia, Anthropic, CrowdStrike Lead Big Losers",
-   "u": "https://finance.yahoo.com/m/0e6c2df4-708f-335d-98a2-48117c99fe09/dow-jones-futures%3A-nasdaq.html?.tsrc=rss",
+   "t": "Europe Is Pulling the Kill Switch on Chinese Imports",
+   "u": "https://app.moby.co/home/news/news-europe-is-pulling-the-kill-switch-on-chinese-imports?utm_source=yahoo_finance&utm_medium=rss&.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 08 Dec 2026 04:16:20 +0000"
+   "d": "Tue, 08 Dec 2026 16:23:12 +0000"
   },
   {
-   "t": "Nasdaq Futures Struggle To Rebound After Tech Rout On AI Jitters, Fed Rate Hike Concerns: TSLA, OKLO, COGT, SOXX In Focus",
-   "u": "https://stocktwits.com/news-articles/markets/equity/nasdaq-futures-struggle-to-rebound-after-tech-rout-on-ai-jitters-fed-rate-hike-concerns-tsla-oklo-cogt-soxx-in-focus/cN50ak1R9uW?.tsrc=rss",
+   "t": "GATX Corporation (GATX) Nearly Doubles North American Railcar Fleet via Wells Fargo Portfolio Deal",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/gatx-corporation-gatx-nearly-doubles-162118070.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 08 Dec 2026 03:59:24 +0000"
+   "d": "Tue, 08 Dec 2026 16:21:18 +0000"
   },
   {
-   "t": "Nvidia Lawyer Saw ‘No Red Flags’ On Megaspeed, Where Alleged Chinese Intelligence-Linked Alice Huang Worked",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/nvidia-lawyer-saw-no-red-032923851.html?.tsrc=rss",
+   "t": "Genuine Parts Company (GPC) On Track for Q1 2027 Separation of Automotive and Industrial Businesses",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/genuine-parts-company-gpc-track-161713598.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 08 Dec 2026 03:29:23 +0000"
+   "d": "Tue, 08 Dec 2026 16:17:13 +0000"
   },
   {
-   "t": "Some Nvidia directors want more time to submit delayed 10-Q, Semafor reports",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/nvidia-directors-want-more-time-032745864.html?.tsrc=rss",
+   "t": "$1,000 in Taiwan Semiconductor 10 Years Ago Is Worth $12,444 Today. $1,000 in the S&P 500? Just $3,324",
+   "u": "https://www.tikr.com/blog/1000-in-taiwan-semiconductor-10-years-ago-is-worth-12444-today-1000-in-the-sp-500-just-3324?ref=yahoofinance&tlnk=yf-261208-9hqc7fxq&.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 08 Dec 2026 03:27:45 +0000"
+   "d": "Tue, 08 Dec 2026 16:16:17 +0000"
   },
   {
-   "t": "Proposal for adoption of resolutions of shareholders’ general meeting of AS PRFoods without convening a meeting",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/proposal-adoption-resolutions-shareholders-general-071900974.html?.tsrc=rss",
+   "t": "Nestlé’s Cyber Scare Comes With an $80 Million Question",
+   "u": "https://app.moby.co/home/news/news-nestls-cyber-scare-comes-with-an-80-million-question?utm_source=yahoo_finance&utm_medium=rss&.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 08 Dec 2026 07:19:00 +0000"
+   "d": "Tue, 08 Dec 2026 16:10:20 +0000"
   }
  ],
- "run": "2026-12-08T07:43Z",
+ "run": "2026-12-08T16:43Z",
  "errors": [
   "sec tickers: HTTP Error 403: Forbidden (https://www.sec.gov/files/company_tickers.json)",
   "sec AMAT: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0000006951.json)",
@@ -843,21 +847,15 @@
  "tase": {
   "ELAL.TA": {
    "cur": "ILS",
-   "d": "2026-12-07",
-   "close": 20.57,
+   "d": "2026-12-08",
+   "close": 20.76,
    "prev": 20.57,
-   "chg": 0.0,
-   "pct": 0.0,
-   "high": 20.84,
-   "low": 20.24,
-   "t": "2026-12-07T15:27Z",
+   "chg": 0.19,
+   "pct": 0.92,
+   "high": 21.0,
+   "low": 20.38,
+   "t": "2026-12-08T15:24Z",
    "hist": [
-    [
-     "2021-12-07",
-     2.2615,
-     2.2875,
-     2.2417
-    ],
     [
      "2021-12-08",
      2.2165,
@@ -7019,19 +7017,25 @@
      20.57,
      20.84,
      20.24
+    ],
+    [
+     "2026-12-08",
+     20.76,
+     21.0,
+     20.38
     ]
    ]
   },
   "ISRG.TA": {
    "cur": "ILS",
-   "d": "2026-12-07",
-   "close": 1.647,
-   "prev": 1.706,
-   "chg": -0.059,
-   "pct": -3.46,
-   "high": 1.739,
-   "low": 1.631,
-   "t": "2026-12-07T15:24Z",
+   "d": "2026-12-08",
+   "close": 1.596,
+   "prev": 1.647,
+   "chg": -0.051,
+   "pct": -3.1,
+   "high": 1.65,
+   "low": 1.568,
+   "t": "2026-12-08T15:24Z",
    "hist": [
     [
      "2022-06-27",
@@ -12534,12 +12538,18 @@
      1.647,
      1.739,
      1.631
+    ],
+    [
+     "2026-12-08",
+     1.596,
+     1.65,
+     1.568
     ]
    ]
   }
  },
  "fx": {
-  "usdils": 3.2878,
+  "usdils": 3.2683,
   "d": "2026-12-08"
  }
 }
