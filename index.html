@@ -311,6 +311,7 @@ button.pri{background:linear-gradient(90deg,#60a5fa,#a855f7);border:none;color:#
       <div id="newsMoves"></div>
     </div>
     <div id="newsList"></div>
+    <div id="newsLock"></div>
     <div class="panel" id="newsAsk">
       <h3 style="margin:0 0 6px">💬 לשאול את Claude על החדשות</h3>
       <p class="hint">כתוב שאלה על החדשות (למשל: "מה זה אומר למניות השבבים שלי?"). כשתלחץ על שליחה, ייפתח צ'אט חדש עם Claude, ותקציר החדשות האחרונות והרשימה שלך יצורפו לשאלה אוטומטית.</p>
@@ -2600,9 +2601,8 @@ async function loadNews(){
   try{ const r=await fetch('news.json?t='+Date.now(),{cache:'no-store'}); NEWS=r.ok?noTags(await r.json()):{}; }catch(e){ NEWS={}; }
   await getAuto(); mergeAutoNews();
   updateNewsBtn(); updateMoodBtn();
-  // only today's dramatic news opens by itself: an item about an older day (written late) shows in the list, but does not pop up as if it were new
-  const newest=(NEWS.items||[]).reduce((m,x)=>(x.date||'')>m?x.date:m,''), since=newest?new Date(Date.parse(newest)-86400000).toISOString().slice(0,10):'';
-  const seen=new Set(seenNews()), fresh=(NEWS.items||[]).filter(x=>x.level==='big'&&!seen.has(x.id)&&(x.date||'')>=since);
+  // every dramatic item the owner has not seen opens by itself (also one written late), and so does a lock-up release that is 2 days away or less
+  const seen=new Set(seenNews()), fresh=(NEWS.items||[]).filter(x=>x.level==='big'&&!seen.has(x.id)).concat(lockAlerts().filter(x=>!seen.has(x.id)));
   if(fresh.length&&$('settings').classList.contains('hidden')&&$('setup').classList.contains('hidden')&&$('newsModal').classList.contains('hidden')) openNewsModal(fresh);
   if(!$('news').classList.contains('hidden')) renderNews();
   if(!$('insights').classList.contains('hidden')) renderInsights();
@@ -2654,7 +2654,33 @@ function renderNews(){
   $('newsMoves').querySelectorAll('[data-sym]').forEach(el=>el.onclick=()=>openDetail(el.dataset.sym));
   const items=((NEWS&&NEWS.items)||[]).slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
   $('newsList').innerHTML=items.length?`<div class="panel">${NEWS.updated?`<p class="hint">עודכן: ${esc(NEWS.updated)}${AUTO&&AUTO.run?` · 🤖 בדיקה אוטומטית אחרונה: ${esc(new Date(AUTO.run.replace('Z',':00Z')).toLocaleString('he-IL',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}))}`:''}</p>`:''}${items.map(x=>newsItemHtml(x,true)).join('')}</div>`:'<div class="panel"><p class="hint">עוד אין חדשות. העדכון הראשון יגיע אחרי סגירת המסחר הבאה.</p></div>';
-  markSeen(items.map(x=>x.id)); updateNewsBtn(); updateNewsAskLink();
+  markSeen(items.map(x=>x.id)); updateNewsBtn(); renderLockups(); updateNewsAskLink();
+}
+/* ---------- lock-ups: dates when shares held from before an IPO may start to be sold (news.json "lockups", kept by Claude).
+   The list shows every date; 2 days before a dated release it opens by itself like dramatic news. ---------- */
+const lockSh=n=>n>=1e9?'כ־'+(n/1e9).toFixed(1).replace(/\.0$/,'')+' מיליארד':'כ־'+Math.round(n/1e6)+' מיליון';
+const daysTo=d=>Math.round((Date.parse(d+'T12:00:00Z')-Date.parse(today()+'T12:00:00Z'))/86400000);
+function lockValue(e){ const q=S.quotes[e.sym]; return q&&q.price?` (שווי בערך ${(e.shares*q.price/1e9).toFixed(0)} מיליארד $ במחיר של היום)`:''; }
+function lockName(sym){ const s=S.symbols.find(y=>y.sym===sym); return s?s.name:sym; }
+function lockAlerts(){
+  const L=(NEWS&&NEWS.lockups)||{};
+  return (L.events||[]).filter(e=>e.date&&daysTo(e.date)>=0&&daysTo(e.date)<=2).map(e=>{ const n=daysTo(e.date), nm=lockName(e.sym);
+    return {id:'lock-'+e.sym+'-'+e.date,date:e.date,when:heWhen(e.date),level:'big',
+      title:`🔓 ${n===0?'היום':n===1?'מחר':'בעוד יומיים'}: נפתחת חסימה במניות של ${nm} – ${lockSh(e.shares)} מניות`,
+      what:`ב־${fd(e.date)} (${e.when}) מותר יהיה למכור עד ${lockSh(e.shares)} מניות של ${nm}${lockValue(e)}, שהיו חסומות מאז ההנפקה. מי: ${e.who}.`,
+      why:[L.about||''].filter(Boolean),assets:[{sym:e.sym,note:`עד ${lockSh(e.shares)} מניות יכולות להימכר מ־${fd(e.date)}.`}],
+      unsure:L.unsure||'',sources:L.src||[]}; });
+}
+function renderLockups(){
+  const L=(NEWS&&NEWS.lockups)||{}, E=L.events||[];
+  if(!E.length){ $('newsLock').innerHTML=''; return; }
+  const row=e=>{ const n=e.date?daysTo(e.date):null, past=n!=null&&n<0;
+    return `<div class="hrow" style="border-right-color:${past?'#64748b':n!=null&&n<=7?'#f59e0b':'#a78bfa'};${past?'opacity:.55':''}">
+      <div class="hd">${esc(lockName(e.sym))} · ${e.date?`${fd(e.date)}${past?' · עבר':n===0?' · היום':` · בעוד ${n} ימים`}`:'תאריך משוער'}</div>
+      <b class="t">עד ${lockSh(e.shares)} מניות${esc(lockValue(e))}</b><div>🗓️ ${esc(e.when)}</div><div>👥 ${esc(e.who)}</div></div>`; };
+  $('newsLock').innerHTML=`<div class="panel"><h3 style="margin:0 0 6px">🔓 מתי מותר למכור מניות חסומות (Lock-up)</h3>
+    ${L.about?`<p class="hint">${esc(L.about)}</p>`:''}<p class="hint">יומיים לפני כל תאריך תקפוץ לך הודעה.</p>${E.map(row).join('')}
+    ${L.unsure?`<p class="hint">❓ ${esc(L.unsure)}</p>`:''}${insSrc(L.src)}</div>`;
 }
 /* ---------- ask Claude about the news: like the stock question, a new Claude chat with the latest news summary attached.
    No key and nothing secret: it uses the owner's own Claude account. The summary is kept short so the link is not too long. ---------- */
