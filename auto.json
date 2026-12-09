@@ -22,11 +22,15 @@
    "chg": -6.15
   },
   "oil": {
-   "date": "2026-12-01",
-   "close": 86.72,
-   "chg": 4.77
+   "date": "2026-12-08",
+   "close": 84.21,
+   "chg": 0.75
   },
-  "btc": null,
+  "btc": {
+   "date": "2026-12-08",
+   "close": 50360.76,
+   "chg": 6.51
+  },
   "dramatic": [],
   "past": null,
   "history": [
@@ -724,97 +728,97 @@
  },
  "headlines": [
   {
-   "t": "Top Midday Stories: Nvidia Reportedly on Track to File 10-Q by Wednesday Deadline; Apollo Shuffles Asset Management Leadership",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/top-midday-stories-nvidia-reportedly-170342937.html?.tsrc=rss",
+   "t": "Nvidia lists losing Jensen Huang, investigations as new risk factors in delayed 10-Q filing",
+   "u": "https://finance.yahoo.com/technology/article/nvidia-lists-losing-jensen-huang-investigations-as-new-risk-factors-in-delayed-10-q-filing-224819578.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 09 Dec 2026 17:03:42 +0000"
+   "d": "Wed, 09 Dec 2026 22:48:19 +0000"
   },
   {
-   "t": "Is Nvidia a Millionaire-Maker Stock After Its 43% Pullback?",
-   "u": "https://www.fool.com/investing/2026/12/09/is-nvidia-a-millionaire-maker-stock-after-its-43-pullback/?.tsrc=rss",
+   "t": "Dow Jones Futures: Nvidia Files 10-Q, Broadcom Earnings Strong After Stocks Erase Fed Losses",
+   "u": "https://finance.yahoo.com/m/e3fd8bc8-e33d-354f-938b-0eb574867919/dow-jones-futures%3A-nvidia.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 09 Dec 2026 16:35:02 +0000"
+   "d": "Wed, 09 Dec 2026 23:36:26 +0000"
   },
   {
-   "t": "“80 Percent of It Is Tech”: The S&P 500’s 2027 Earnings Hinge on Nvidia and Micron",
-   "u": "https://www.tikr.com/blog/80-percent-of-it-is-tech-the-sp-500s-2027-earnings-hinge-on-nvidia-and-micron?ref=yahoofinance&tlnk=yf-261209-rx8xvqp4&.tsrc=rss",
+   "t": "Jensen Huang to be paid $1 a year, Nvidia says in delayed filing",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/jensen-huang-paid-1-nvidia-231414073.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 09 Dec 2026 16:31:57 +0000"
+   "d": "Wed, 09 Dec 2026 23:14:14 +0000"
   },
   {
-   "t": "President Trump Made a Big Demand of the Federal Reserve. Wall Street Expects the Exact Opposite.",
-   "u": "https://www.fool.com/investing/2026/12/09/president-trump-demand-federal-reserve-wall-street-expects-opposite/?.tsrc=rss",
+   "t": "Nvidia Investors Scour Delayed 10-Q Report For Scandal Impact",
+   "u": "https://finance.yahoo.com/m/3d48863e-8202-35cb-af5f-c64ad1af4073/nvidia-investors-scour.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 09 Dec 2026 16:30:02 +0000"
+   "d": "Wed, 09 Dec 2026 23:11:27 +0000"
   },
   {
-   "t": "Intercontinental Exchange (ICE) Positioned to Benefit from Increased Market Volatility",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/intercontinental-exchange-ice-positioned-benefit-162227675.html?.tsrc=rss",
+   "t": "Michael Burry's Model Says Nvidia Stock Is Worth $52. Did Nvidia's Delayed Quarterly Report Just Make His Case Stronger?",
+   "u": "https://www.fool.com/investing/2026/12/09/michael-burry-s-model-says-nvidia-stock-is-worth-usd52-did-nvidia-s-delayed-quarterly-report-just-make-his-case-stronger/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 09 Dec 2026 16:22:27 +0000"
+   "d": "Wed, 09 Dec 2026 23:00:52 +0000"
   },
   {
-   "t": "Move Over, AI: This Healthcare ETF Has Dwarfed the S&P 500's Return in 2026",
-   "u": "https://www.fool.com/investing/2026/12/09/move-over-ai-this-healthcare-etf-has-dwarfed-the-s-and-p-500s-return-in-2026/?.tsrc=rss",
+   "t": "Update: Nvidia Files Delayed 10-Q Quarterly Report",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/nvidia-files-delayed-10-q-225844637.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 09 Dec 2026 16:05:02 +0000"
+   "d": "Wed, 09 Dec 2026 22:58:44 +0000"
   },
   {
-   "t": "Planned Industrial Segment Spinoff/Sale Transforms Textron (TXT) into Pure-Play Aerospace and Defense Leader",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/planned-industrial-segment-spinoff-sale-160102495.html?.tsrc=rss",
+   "t": "Here Are My Top ETFs to Buy in 2027 and Hold for Decades",
+   "u": "https://www.fool.com/investing/2026/12/09/top-etfs-to-buy-in-2027-and-hold-for-decades/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 09 Dec 2026 16:01:02 +0000"
+   "d": "Wed, 09 Dec 2026 22:43:01 +0000"
   },
   {
-   "t": "Jensen Huang Thought He Could Dodge Tough Questions on Nvidia’s China Chip Exports? Elizabeth Warren Says ‘That’s Not Going to Cut It’",
-   "u": "https://finance.yahoo.com/technology/ai/articles/jensen-huang-thought-could-dodge-160006121.html?.tsrc=rss",
+   "t": "Warren Buffett Wrote That \"Widespread Fear Is Your Friend as an Investor.\" History Says What the Stock Market Did After Its Other 24 Corrections Since 1950.",
+   "u": "https://www.fool.com/investing/2026/12/09/warren-buffett-wrote-that-widespread-fear-is-your-friend-as-an-investor-history-says-what-the-stock-market-did-after-its-other-24-corrections-since-1950/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 09 Dec 2026 16:00:06 +0000"
+   "d": "Wed, 09 Dec 2026 22:43:01 +0000"
   },
   {
-   "t": "Strong Construction Equipment Growth Protects Deere & Company’s (DE) Earnings Amid Agricultural Softness",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/strong-construction-equipment-growth-protects-155620114.html?.tsrc=rss",
+   "t": "Prediction: Nvidia Stock Could Be Worth as Much as $475 in 2030. Here's What Has to Happen.",
+   "u": "https://www.fool.com/investing/2026/12/09/prediction-nvidia-stock-could-be-worth-as-much-as-usd475-in-2030-here-s-what-has-to-happen/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 09 Dec 2026 15:56:20 +0000"
+   "d": "Wed, 09 Dec 2026 22:43:01 +0000"
   },
   {
-   "t": "Why Did Datadog Stock Jump?",
-   "u": "https://www.trefis.com/stock/ddog/articles/632545/why-did-datadog-stock-jump/2026-12-09?.tsrc=rss",
+   "t": "Nvidia Files Delayed 10-Q Ahead of Final Deadline, Warns of 'Material' Fines",
+   "u": "https://finance.yahoo.com/video/nvidia-files-delayed-10-q-223217485.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 09 Dec 2026 16:24:14 +0000"
+   "d": "Wed, 09 Dec 2026 22:32:17 +0000"
   },
   {
-   "t": "Astera Labs Rises 4% as Canaccord Starts It at Buy, Says “Fear Is a Poor Appraiser”",
-   "u": "https://www.tikr.com/blog/astera-labs-rises-4-as-canaccord-starts-it-at-buy-says-fear-is-a-poor-appraiser?ref=yahoofinance&tlnk=yf-261209-2jqq9mvf&.tsrc=rss",
+   "t": "BC-Select Stock Indices",
+   "u": "https://finance.yahoo.com/markets/world-indices/articles/bc-select-stock-indices-223013103.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 09 Dec 2026 16:21:07 +0000"
+   "d": "Wed, 09 Dec 2026 22:30:13 +0000"
   },
   {
-   "t": "Server Utilization Demand and Strong Earnings Strengthen Nutanix (NTNX)",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/server-utilization-demand-strong-earnings-161949540.html?.tsrc=rss",
+   "t": "Broadcom Inc. Q4 2026 Earnings Call: Recap of $AVGO Earnings, Stock Forecast",
+   "u": "https://www.thestreet.com/latest-news/broadcom-inc-avgo-q4-2026-earnings-call-stock-updates?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 09 Dec 2026 16:19:49 +0000"
+   "d": "Wed, 09 Dec 2026 23:29:40 +0000"
   },
   {
-   "t": "What Makes Honeywell Aerospace (HONA) a Bullish Bet?",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/makes-honeywell-aerospace-hona-bullish-161636227.html?.tsrc=rss",
+   "t": "Why Micron Stock Just Jumped",
+   "u": "https://www.fool.com/investing/2026/12/09/why-micron-stock-just-jumped/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 09 Dec 2026 16:16:36 +0000"
+   "d": "Wed, 09 Dec 2026 23:28:02 +0000"
   },
   {
-   "t": "Old Dominion, J.B. Hunt Seen Doing Better in 2027 Amid In-Line Outlook for Freight Transportation, Morgan Stanley Says",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/old-dominion-j-b-hunt-161527422.html?.tsrc=rss",
+   "t": "Why Bitcoin Is Gaining Again",
+   "u": "https://www.fool.com/investing/2026/12/09/why-bitcoin-is-gaining-again/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 09 Dec 2026 16:15:27 +0000"
+   "d": "Wed, 09 Dec 2026 23:28:02 +0000"
   },
   {
-   "t": "Micron stock surges as lockup for stock repurchases expires",
-   "u": "https://finance.yahoo.com/markets/article/micron-stock-surges-8-as-lockup-for-stock-repurchases-expires-160651211.html?.tsrc=rss",
+   "t": "Barnes & Noble Education Stock Jumped Today. Here's Why It's Still a Buy.",
+   "u": "https://www.fool.com/investing/2026/12/09/barnes-and-noble-education-stock-jumped-today-why-it-is-still-a-buy/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 09 Dec 2026 16:06:51 +0000"
+   "d": "Wed, 09 Dec 2026 23:15:12 +0000"
   }
  ],
- "run": "2026-12-09T17:12Z",
+ "run": "2026-12-09T23:43Z",
  "errors": [
   "sec tickers: HTTP Error 403: Forbidden (https://www.sec.gov/files/company_tickers.json)",
   "sec AMAT: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0000006951.json)",
@@ -12551,7 +12555,7 @@
   }
  },
  "fx": {
-  "usdils": 3.2733,
+  "usdils": 3.2707,
   "d": "2026-12-09"
  }
 }
