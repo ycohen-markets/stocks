@@ -311,6 +311,13 @@ button.pri{background:linear-gradient(90deg,#60a5fa,#a855f7);border:none;color:#
       <div id="newsMoves"></div>
     </div>
     <div id="newsList"></div>
+    <div class="panel" id="newsAsk">
+      <h3 style="margin:0 0 6px">💬 לשאול את Claude על החדשות</h3>
+      <p class="hint">כתוב שאלה על החדשות (למשל: "מה זה אומר למניות השבבים שלי?"). כשתלחץ על שליחה, ייפתח צ'אט חדש עם Claude, ותקציר החדשות האחרונות והרשימה שלך יצורפו לשאלה אוטומטית.</p>
+      <textarea id="newsAskText" rows="3" style="width:100%;margin:8px 0" placeholder="למשל: למה אנבידיה ירדה השבוע, ומה זה אומר לי?"></textarea>
+      <div class="row"><a id="newsAskGo" class="btnlink pri" target="_blank" rel="noopener">שליחה ל־Claude</a></div>
+      <p class="hint" id="newsAskHint"></p>
+    </div>
   </section>
   <section id="anom" class="hidden">
     <div class="panel">
@@ -2593,7 +2600,9 @@ async function loadNews(){
   try{ const r=await fetch('news.json?t='+Date.now(),{cache:'no-store'}); NEWS=r.ok?noTags(await r.json()):{}; }catch(e){ NEWS={}; }
   await getAuto(); mergeAutoNews();
   updateNewsBtn(); updateMoodBtn();
-  const seen=new Set(seenNews()), fresh=(NEWS.items||[]).filter(x=>x.level==='big'&&!seen.has(x.id));
+  // only today's dramatic news opens by itself: an item about an older day (written late) shows in the list, but does not pop up as if it were new
+  const newest=(NEWS.items||[]).reduce((m,x)=>(x.date||'')>m?x.date:m,''), since=newest?new Date(Date.parse(newest)-86400000).toISOString().slice(0,10):'';
+  const seen=new Set(seenNews()), fresh=(NEWS.items||[]).filter(x=>x.level==='big'&&!seen.has(x.id)&&(x.date||'')>=since);
   if(fresh.length&&$('settings').classList.contains('hidden')&&$('setup').classList.contains('hidden')&&$('newsModal').classList.contains('hidden')) openNewsModal(fresh);
   if(!$('news').classList.contains('hidden')) renderNews();
   if(!$('insights').classList.contains('hidden')) renderInsights();
@@ -2645,8 +2654,27 @@ function renderNews(){
   $('newsMoves').querySelectorAll('[data-sym]').forEach(el=>el.onclick=()=>openDetail(el.dataset.sym));
   const items=((NEWS&&NEWS.items)||[]).slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
   $('newsList').innerHTML=items.length?`<div class="panel">${NEWS.updated?`<p class="hint">עודכן: ${esc(NEWS.updated)}${AUTO&&AUTO.run?` · 🤖 בדיקה אוטומטית אחרונה: ${esc(new Date(AUTO.run.replace('Z',':00Z')).toLocaleString('he-IL',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}))}`:''}</p>`:''}${items.map(x=>newsItemHtml(x,true)).join('')}</div>`:'<div class="panel"><p class="hint">עוד אין חדשות. העדכון הראשון יגיע אחרי סגירת המסחר הבאה.</p></div>';
-  markSeen(items.map(x=>x.id)); updateNewsBtn();
+  markSeen(items.map(x=>x.id)); updateNewsBtn(); updateNewsAskLink();
 }
+/* ---------- ask Claude about the news: like the stock question, a new Claude chat with the latest news summary attached.
+   No key and nothing secret: it uses the owner's own Claude account. The summary is kept short so the link is not too long. ---------- */
+function newsBrief(){
+  const cut=(t,n)=>{ t=String(t||'').replace(/\s+/g,' ').trim(); return t.length>n?t.slice(0,n)+'…':t; };
+  const items=((NEWS&&NEWS.items)||[]).slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,3);
+  const L=['אני עוקב אחרי מניות באפליקציה שלי, ויש בה עדכון חדשות יומי. זה תקציר החדשות האחרונות:'];
+  items.forEach(x=>L.push(`- ${x.when||x.date}: ${cut(x.title,140)}. ${cut(x.what,220)}`));
+  L.push('החדשות המלאות, עם הסיבות והמקורות: '+location.origin+location.pathname.replace(/[^/]*$/,'')+'news.json');
+  L.push('הנכסים שלי: '+S.symbols.map(s=>s.sym).slice(0,40).join(', '));
+  return L.join('\n');
+}
+function updateNewsAskLink(){
+  const text=newsBrief()+'\n\nהשאלה שלי: '+($('newsAskText').value.trim()||'מה הכי חשוב לי לדעת מהחדשות האלה?')+'\n\nבבקשה לענות בעברית, בקצרה ובשפה פשוטה. לבדוק עובדות עדכניות, להבחין בין מה שמאומת למה שרק דווח, ובלי המלצות לקנות או למכור.';
+  $('newsAskGo').href='https://claude.ai/new?q='+encodeURIComponent(text);
+  $('newsAskGo').dataset.text=text;
+}
+$('newsAskText').oninput=updateNewsAskLink;
+$('newsAskGo').onclick=()=>{ updateNewsAskLink(); try{ navigator.clipboard.writeText($('newsAskGo').dataset.text).catch(()=>{}); }catch(e){}
+  $('newsAskHint').textContent='נפתח צ\'אט חדש. אם השאלה לא מופיעה שם, היא כבר מועתקת – פשוט מדביקים אותה ושולחים.'; };
 const insNums=t=>esc(t).replace(/([+-])(\d[\d.,]*%)/g,(m,sg,n)=>`<b dir="ltr" class="${sg==='+'?'up':'down'}">${sg}${n}</b>`);
 const insSrc=a=>(a||[]).length?`<div class="src">${a.map(c=>`<a dir="auto" href="${esc(safeU(c.u))}" target="_blank" rel="noopener">${esc(c.t)}</a>`).join(' · ')}</div>`:'';
 function renderInsights(){
