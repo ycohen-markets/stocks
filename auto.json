@@ -1,36 +1,32 @@
 {
  "market": {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "sp": {
-   "date": "2026-12-07",
-   "close": 7222.54,
-   "chg": -1.02
+   "date": "2026-12-08",
+   "close": 7257.08,
+   "chg": 0.48
   },
   "nq": {
-   "date": "2026-12-07",
-   "close": 23826.04,
-   "chg": -1.49
+   "date": "2026-12-08",
+   "close": 24026.1,
+   "chg": 0.84
   },
   "dw": {
-   "date": "2026-12-07",
-   "close": 50420.61,
-   "chg": -0.67
+   "date": "2026-12-08",
+   "close": 50738.8,
+   "chg": 0.63
   },
   "vix": {
-   "date": "2026-12-07",
-   "close": 23.26,
-   "chg": 7.34
+   "date": "2026-12-08",
+   "close": 21.83,
+   "chg": -6.15
   },
   "oil": {
    "date": "2026-12-01",
    "close": 86.72,
    "chg": 4.77
   },
-  "btc": {
-   "date": "2026-12-07",
-   "close": 46775.25,
-   "chg": 1.9
-  },
+  "btc": null,
   "dramatic": [],
   "past": null,
   "history": [
@@ -728,97 +724,97 @@
  },
  "headlines": [
   {
-   "t": "Nokia and SK Telecom collaborate on RAN Digital Twin using NVIDIA technology to advance AI-native networks",
-   "u": "https://finance.yahoo.com/technology/ai/articles/nokia-sk-telecom-collaborate-ran-080000942.html?.tsrc=rss",
+   "t": "Top Midday Stories: Nvidia Reportedly on Track to File 10-Q by Wednesday Deadline; Apollo Shuffles Asset Management Leadership",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/top-midday-stories-nvidia-reportedly-170342937.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 09 Dec 2026 08:00:00 +0000"
+   "d": "Wed, 09 Dec 2026 17:03:42 +0000"
   },
   {
-   "t": "NVDA Stock Could Follow Apple’s Playbook, Gene Munster Says — Even 85% Sales Growth May Not Ease 2028 Fears",
-   "u": "https://stocktwits.com/news-articles/markets/equity/nvda-stock-apple-playbook-gene-munster-2028-fears/cN5jF7vR9vY?.tsrc=rss",
+   "t": "Is Nvidia a Millionaire-Maker Stock After Its 43% Pullback?",
+   "u": "https://www.fool.com/investing/2026/12/09/is-nvidia-a-millionaire-maker-stock-after-its-43-pullback/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 09 Dec 2026 07:26:49 +0000"
+   "d": "Wed, 09 Dec 2026 16:35:02 +0000"
   },
   {
-   "t": "‘Months Of Scrutiny And Headline Risks’: JPMorgan Reportedly Maintains Underweight On NVDA Stock — Analyst Flags Financial Risks Building",
-   "u": "https://stocktwits.com/news-articles/markets/equity/months-of-scrutiny-and-headline-risks-jp-morgan-reportedly-maintains-underweight-on-nvda-stock-analyst-flags-financial-risks-building/cN5jVJyR9vF?.tsrc=rss",
+   "t": "“80 Percent of It Is Tech”: The S&P 500’s 2027 Earnings Hinge on Nvidia and Micron",
+   "u": "https://www.tikr.com/blog/80-percent-of-it-is-tech-the-sp-500s-2027-earnings-hinge-on-nvidia-and-micron?ref=yahoofinance&tlnk=yf-261209-rx8xvqp4&.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 09 Dec 2026 06:50:28 +0000"
+   "d": "Wed, 09 Dec 2026 16:31:57 +0000"
   },
   {
-   "t": "If You'd Invested $10,000 in SpaceX at Its IPO, Here's How Much You'd Have Today",
-   "u": "https://www.fool.com/investing/2026/12/09/if-you-d-invested-10000-in-spacex-at-its-ipo-heres-how-much-youd-have-today/?.tsrc=rss",
+   "t": "President Trump Made a Big Demand of the Federal Reserve. Wall Street Expects the Exact Opposite.",
+   "u": "https://www.fool.com/investing/2026/12/09/president-trump-demand-federal-reserve-wall-street-expects-opposite/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 09 Dec 2026 06:50:02 +0000"
+   "d": "Wed, 09 Dec 2026 16:30:02 +0000"
   },
   {
-   "t": "Jensen Huang Is Back at Nvidia. These Stocks Could Be Surprise Winners.",
-   "u": "https://www.fool.com/investing/2026/12/09/jensen-huang-is-back-at-nvidia-these-stocks-could-be-surprise-winners/?.tsrc=rss",
+   "t": "Intercontinental Exchange (ICE) Positioned to Benefit from Increased Market Volatility",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/intercontinental-exchange-ice-positioned-benefit-162227675.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 09 Dec 2026 06:50:02 +0000"
+   "d": "Wed, 09 Dec 2026 16:22:27 +0000"
   },
   {
-   "t": "Chip Stocks Plunged in November. Is It Time to Buy Semiconductor Stocks for 2027?",
-   "u": "https://www.fool.com/investing/2026/12/09/chip-stocks-plunged-in-november-is-it-time-to-buy-semiconductor-stocks-for-2027/?.tsrc=rss",
+   "t": "Move Over, AI: This Healthcare ETF Has Dwarfed the S&P 500's Return in 2026",
+   "u": "https://www.fool.com/investing/2026/12/09/move-over-ai-this-healthcare-etf-has-dwarfed-the-s-and-p-500s-return-in-2026/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 09 Dec 2026 06:27:16 +0000"
+   "d": "Wed, 09 Dec 2026 16:05:02 +0000"
   },
   {
-   "t": "Cathie Wood’s ARK Invest Loads Up On This Nuclear Energy Stock Even As It Offloads NVDA, META, CRWD, NET, PLTR",
-   "u": "https://stocktwits.com/news-articles/markets/equity/cathie-wood-s-ark-invest-loads-up-on-this-nuclear-energy-stock-offloads-technology-shares/cN5jmv6R9vj?.tsrc=rss",
+   "t": "Planned Industrial Segment Spinoff/Sale Transforms Textron (TXT) into Pure-Play Aerospace and Defense Leader",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/planned-industrial-segment-spinoff-sale-160102495.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 09 Dec 2026 05:58:55 +0000"
+   "d": "Wed, 09 Dec 2026 16:01:02 +0000"
   },
   {
-   "t": "Stock Market: Will S&P 500 Open Up or Down Today?",
-   "u": "https://www.benzinga.com/markets/prediction-markets/26/12/63982008/stock-market-will-sp-500-open-up-or-down-today-91?utm_source=yahooFinance&utm_campaign=partner_feed&utm_medium=referral&.tsrc=rss",
+   "t": "Jensen Huang Thought He Could Dodge Tough Questions on Nvidia’s China Chip Exports? Elizabeth Warren Says ‘That’s Not Going to Cut It’",
+   "u": "https://finance.yahoo.com/technology/ai/articles/jensen-huang-thought-could-dodge-160006121.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 09 Dec 2026 05:58:20 +0000"
+   "d": "Wed, 09 Dec 2026 16:00:06 +0000"
   },
   {
-   "t": "GRRR Stock In Focus: Gorilla Technology Reportedly Seeks $1.7B For Nvidia Chips, India AI Rollout",
-   "u": "https://stocktwits.com/news-articles/markets/equity/grrr-stock-gorilla-technology-nvidia-chips-india-ai-rollout-funding/cN5jmqPR9vS?.tsrc=rss",
+   "t": "Strong Construction Equipment Growth Protects Deere & Company’s (DE) Earnings Amid Agricultural Softness",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/strong-construction-equipment-growth-protects-155620114.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 09 Dec 2026 05:53:04 +0000"
+   "d": "Wed, 09 Dec 2026 15:56:20 +0000"
   },
   {
-   "t": "The Stock Market Just Flashed a Warning for Only the 6th Time in 156 Years, and History Is Clear About Where the S&P 500 Is Headed Next",
-   "u": "https://www.fool.com/investing/2026/12/08/the-stock-market-just-flashed-a-warning-for-only-the-6th-time-in-156-years-and-history-is-clear-about-where-the-s-and-p-500-is-headed-next/?.tsrc=rss",
+   "t": "Why Did Datadog Stock Jump?",
+   "u": "https://www.trefis.com/stock/ddog/articles/632545/why-did-datadog-stock-jump/2026-12-09?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 09 Dec 2026 04:35:01 +0000"
+   "d": "Wed, 09 Dec 2026 16:24:14 +0000"
   },
   {
-   "t": "Nvidia 10-Q filing risks: delay, disclosure, and governance concerns",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/nvidia-10-q-filing-risks-042559803.html?.tsrc=rss",
+   "t": "Astera Labs Rises 4% as Canaccord Starts It at Buy, Says “Fear Is a Poor Appraiser”",
+   "u": "https://www.tikr.com/blog/astera-labs-rises-4-as-canaccord-starts-it-at-buy-says-fear-is-a-poor-appraiser?ref=yahoofinance&tlnk=yf-261209-2jqq9mvf&.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 09 Dec 2026 04:25:59 +0000"
+   "d": "Wed, 09 Dec 2026 16:21:07 +0000"
   },
   {
-   "t": "INTC Stock Slides Overnight: Intel Sees Nvidia Taking AI Server CPU Share — But Bets AI Agents Could Double Its Opportunity",
-   "u": "https://stocktwits.com/news-articles/markets/equity/intc-stock-intel-nvidia-ai-server-cpu-share-ai-agents-double-opportunity/cN5jjaBR9vO?.tsrc=rss",
+   "t": "Server Utilization Demand and Strong Earnings Strengthen Nutanix (NTNX)",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/server-utilization-demand-strong-earnings-161949540.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 09 Dec 2026 04:21:08 +0000"
+   "d": "Wed, 09 Dec 2026 16:19:49 +0000"
   },
   {
-   "t": "Blue Origin Raises Over $10 Billion at a $140 Billion-Plus Valuation. SpaceX Is Worth About $1.8 Trillion",
-   "u": "https://www.tikr.com/blog/blue-origin-raises-over-10-billion-at-a-140-billion-plus-valuation-spacex-is-worth-about-1-8-trillion?ref=yahoofinance&tlnk=yf-261209-mj9xwvfx&.tsrc=rss",
+   "t": "What Makes Honeywell Aerospace (HONA) a Bullish Bet?",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/makes-honeywell-aerospace-hona-bullish-161636227.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 09 Dec 2026 07:50:16 +0000"
+   "d": "Wed, 09 Dec 2026 16:16:36 +0000"
   },
   {
-   "t": "Our Twilio Stock Pick Keeps Rising—and Is Now in the S&P 500. Hold It.",
-   "u": "https://finance.yahoo.com/m/4529aa67-63e8-330c-91f2-2a3d8f635a73/our-twilio-stock-pick-keeps.html?.tsrc=rss",
+   "t": "Old Dominion, J.B. Hunt Seen Doing Better in 2027 Amid In-Line Outlook for Freight Transportation, Morgan Stanley Says",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/old-dominion-j-b-hunt-161527422.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 09 Dec 2026 06:17:00 +0000"
+   "d": "Wed, 09 Dec 2026 16:15:27 +0000"
   },
   {
-   "t": "AI Token Use Skyrocketed This Year. Here's What It Means for Anthropic in 2027",
-   "u": "https://www.fool.com/investing/2026/12/09/ai-token-use-skyrocketed-this-year-here-s-what-it-means-for-anthropic-in-2027/?.tsrc=rss",
+   "t": "Micron stock surges as lockup for stock repurchases expires",
+   "u": "https://finance.yahoo.com/markets/article/micron-stock-surges-8-as-lockup-for-stock-repurchases-expires-160651211.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 09 Dec 2026 05:27:45 +0000"
+   "d": "Wed, 09 Dec 2026 16:06:51 +0000"
   }
  ],
- "run": "2026-12-09T08:15Z",
+ "run": "2026-12-09T17:12Z",
  "errors": [
   "sec tickers: HTTP Error 403: Forbidden (https://www.sec.gov/files/company_tickers.json)",
   "sec AMAT: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0000006951.json)",
@@ -848,13 +844,13 @@
   "ELAL.TA": {
    "cur": "ILS",
    "d": "2026-12-09",
-   "close": 20.66,
-   "prev": 20.57,
-   "chg": 0.09,
-   "pct": 0.44,
-   "high": 20.66,
-   "low": 20.6,
-   "t": "2026-12-09T08:00Z",
+   "close": 20.35,
+   "prev": 20.76,
+   "chg": -0.41,
+   "pct": -1.97,
+   "high": 20.89,
+   "low": 20.35,
+   "t": "2026-12-09T15:26Z",
    "hist": [
     [
      "2021-12-09",
@@ -7013,23 +7009,29 @@
      20.24
     ],
     [
+     "2026-12-08",
+     20.76,
+     21.0,
+     20.38
+    ],
+    [
      "2026-12-09",
-     20.66,
-     20.66,
-     20.6
+     20.35,
+     20.89,
+     20.35
     ]
    ]
   },
   "ISRG.TA": {
    "cur": "ILS",
    "d": "2026-12-09",
-   "close": 1.596,
-   "prev": 1.647,
-   "chg": -0.051,
-   "pct": -3.1,
+   "close": 1.584,
+   "prev": 1.596,
+   "chg": -0.012,
+   "pct": -0.75,
    "high": 1.596,
-   "low": 1.596,
-   "t": "2026-12-09T07:59Z",
+   "low": 1.566,
+   "t": "2026-12-09T15:24Z",
    "hist": [
     [
      "2022-06-27",
@@ -12534,16 +12536,22 @@
      1.631
     ],
     [
+     "2026-12-08",
+     1.596,
+     1.65,
+     1.568
+    ],
+    [
      "2026-12-09",
+     1.584,
      1.596,
-     1.596,
-     1.596
+     1.566
     ]
    ]
   }
  },
  "fx": {
-  "usdils": 3.2736,
+  "usdils": 3.2733,
   "d": "2026-12-09"
  }
 }
