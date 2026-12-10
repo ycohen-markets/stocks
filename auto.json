@@ -1,25 +1,25 @@
 {
  "market": {
-  "date": "2026-12-08",
+  "date": "2026-12-09",
   "sp": {
-   "date": "2026-12-08",
-   "close": 7257.08,
-   "chg": 0.48
+   "date": "2026-12-09",
+   "close": 7258.07,
+   "chg": 0.01
   },
   "nq": {
-   "date": "2026-12-08",
-   "close": 24026.1,
-   "chg": 0.84
+   "date": "2026-12-09",
+   "close": 24063.38,
+   "chg": 0.16
   },
   "dw": {
-   "date": "2026-12-08",
-   "close": 50738.8,
-   "chg": 0.63
+   "date": "2026-12-09",
+   "close": 50735.17,
+   "chg": -0.01
   },
   "vix": {
-   "date": "2026-12-08",
-   "close": 21.83,
-   "chg": -6.15
+   "date": "2026-12-09",
+   "close": 20.73,
+   "chg": -5.04
   },
   "oil": {
    "date": "2026-12-08",
@@ -27,9 +27,9 @@
    "chg": 0.75
   },
   "btc": {
-   "date": "2026-12-08",
-   "close": 50438.99,
-   "chg": 6.67
+   "date": "2026-12-09",
+   "close": 49704.0,
+   "chg": -1.46
   },
   "dramatic": [],
   "past": null,
@@ -626,7 +626,8 @@
     ],
     "after": {
      "d1": -0.38,
-     "w1": -1.77
+     "w1": -1.77,
+     "m1": -3.87
     }
    },
    {
@@ -728,97 +729,97 @@
  },
  "headlines": [
   {
-   "t": "Dan Ives Cuts Jensen Huang’s Odds Of Staying Nvidia CEO To 70% — Sees A Decision Within 4 Weeks",
-   "u": "https://stocktwits.com/news-articles/markets/equity/dan-ives-cuts-jensen-huang-odds-nvidia-ceo-sees-decision-within-4-weeks/cN5ZwhSR9Dy?.tsrc=rss",
+   "t": "Nasdaq to launch tokenized stock trading in 2027",
+   "u": "https://finance.yahoo.com/video/nasdaq-to-launch-tokenized-stock-trading-in-2027-163224262.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Thu, 10 Dec 2026 08:04:37 +0000"
+   "d": "Thu, 10 Dec 2026 16:32:24 +0000"
   },
   {
-   "t": "2 Consumer Staples Stocks to Buy in December",
-   "u": "https://www.fool.com/investing/2026/12/10/2-consumer-staples-stocks-to-buy-in-december/?.tsrc=rss",
+   "t": "Nvidia Is Now Guaranteeing Up to $105 Billion of OpenAI’s Data-Center Leases",
+   "u": "https://www.tikr.com/blog/nvidia-is-now-guaranteeing-up-to-105-billion-of-openais-data-center-leases?ref=yahoofinance&tlnk=yf-261210-pcrrpjgq&.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Thu, 10 Dec 2026 07:31:02 +0000"
+   "d": "Thu, 10 Dec 2026 16:52:58 +0000"
   },
   {
-   "t": "Asian stocks lifted by Fed rate optimism after latest hike",
-   "u": "https://finance.yahoo.com/economy/policy/articles/asian-stocks-lifted-fed-rate-023304729.html?.tsrc=rss",
+   "t": "Billionaire Jensen Huang’s $2M Nvidia Salary Slashed to Just $1 Following His Return as CEO Amid Scandal",
+   "u": "https://firstformoney.com/billionaire-jensen-huangs-2m-nvidia-salary-slashed-to-just-1-following-his-return-as-ceo-amid-scandal/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Thu, 10 Dec 2026 07:20:12 +0000"
+   "d": "Thu, 10 Dec 2026 16:50:53 +0000"
   },
   {
-   "t": "Michael Burry Names His Suspect In Nvidia’s Pay-Later Mystery — Gene Munster Calls The 10-Q A ‘Material Positive’",
-   "u": "https://stocktwits.com/news-articles/markets/equity/michael-burry-suspect-nvidia-pay-later-mystery-gene-munster-10q-material-positive/cN5ZuD9R9Dt?.tsrc=rss",
+   "t": "Nvidia cuts Jensen Huang's pay to $1",
+   "u": "http://videos.coindesk.com/previews/S9ZntSlN?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Thu, 10 Dec 2026 07:07:51 +0000"
+   "d": "Thu, 10 Dec 2026 16:46:40 +0000"
   },
   {
-   "t": "Broadcom CEO Hock Tan Just Delivered Great News for AI Investors",
-   "u": "https://www.fool.com/investing/2026/12/10/broadcom-ceo-hock-tan-just-delivered-great-news-for-ai-investors/?.tsrc=rss",
+   "t": "Nvidia Just Committed $390 Billion to Suppliers, Mainly for Memory and Capacity. Here’s What That Means for Micron",
+   "u": "https://www.tikr.com/blog/nvidia-just-committed-390-billion-to-suppliers-mainly-for-memory-and-capacity-heres-what-that-means-for-micron?ref=yahoofinance&tlnk=yf-261210-hxh7c63j&.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Thu, 10 Dec 2026 06:51:02 +0000"
+   "d": "Thu, 10 Dec 2026 16:41:28 +0000"
   },
   {
-   "t": "Cathie Wood’s ARK Invest Doubles Down On XE, BEAM, CRSP, KTOS Stocks — Offloads AMD, NVDA, PLTR, SHOP",
-   "u": "https://stocktwits.com/news-articles/markets/equity/cathie-wood-s-ark-invest-doubles-down-on-xe-beam-crsp-ktos-stocks-offloads-amd-nvda-pltr-shop/cN5ZMh2R9Ds?.tsrc=rss",
+   "t": "Vanguard's star ETF holding Nvidia could be among the worst in a crash",
+   "u": "https://www.thestreet.com/investing/vanguard-vgt-etf-concentration-risk-2027?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Thu, 10 Dec 2026 06:50:35 +0000"
+   "d": "Thu, 10 Dec 2026 16:36:48 +0000"
   },
   {
-   "t": "Stock Market: Will S&P 500 Open Up or Down Today?",
-   "u": "https://www.benzinga.com/markets/equities/26/12/64022042/stock-market-will-sp-500-open-up-or-down-today-92?utm_source=yahooFinance&utm_campaign=partner_feed&utm_medium=referral&.tsrc=rss",
+   "t": "The Veiled Warning for Elon Musk and SpaceX Buried in Nvidia’s New 10-Q",
+   "u": "https://www.tikr.com/blog/the-veiled-warning-for-elon-musk-and-spacex-buried-in-nvidias-new-10-q?ref=yahoofinance&tlnk=yf-261210-xvqqwcrj&.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Thu, 10 Dec 2026 06:17:45 +0000"
+   "d": "Thu, 10 Dec 2026 16:36:08 +0000"
   },
   {
-   "t": "The race to smash Jensen Huang’s chip monopoly",
-   "u": "https://www.telegraph.co.uk/business/2026/12/10/the-race-to-smash-jensen-huangs-chip-monopoly/?.tsrc=rss",
+   "t": "Nvidia’s Private Investments Jumped From $8 Billion to $62 Billion in a Year",
+   "u": "https://247wallst.com/investing/2026/12/10/nvidias-private-investments-jumped-from-8-billion-to-62-billion-in-a-year/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Thu, 10 Dec 2026 06:00:00 +0000"
+   "d": "Thu, 10 Dec 2026 16:27:18 +0000"
   },
   {
-   "t": "Jim Cramer makes blunt call on Nvidia stock, doubles down on AMD",
-   "u": "https://www.thestreet.com/investing/stocks/jim-cramer-makes-blunt-call-on-nvidia-stock-doubles-down-on-amd?.tsrc=rss",
+   "t": "Stock Market Today: Dow Drops 1,100 Points On Inflation Data; Caterpillar Sinks (Live Coverage)",
+   "u": "https://finance.yahoo.com/m/776e7730-6ce1-3c7e-aa3f-9806f79ad674/stock-market-today%3A-dow-drops.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Thu, 10 Dec 2026 05:03:00 +0000"
+   "d": "Thu, 10 Dec 2026 16:59:16 +0000"
   },
   {
-   "t": "AP Top Financial News at 2:48 a.m. EST",
-   "u": "https://finance.yahoo.com/technology/articles/ap-top-financial-news-12-050000933.html?.tsrc=rss",
+   "t": "SpaceX Tried to Buy Tesla. If They Try Again, It Should Be the Other Way Around.",
+   "u": "https://www.fool.com/investing/2026/12/10/spacex-tried-to-buy-tesla-if-they-try-again-it-should-be-the-other-way-around/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Thu, 10 Dec 2026 05:00:00 +0000"
+   "d": "Thu, 10 Dec 2026 16:58:29 +0000"
   },
   {
-   "t": "GE Vernova Expects $250 Billion in Orders Waiting to Be Filled by the End of 2027. Here's What That Could Mean for the Stock.",
-   "u": "https://www.fool.com/investing/2026/12/10/ge-vernova-expects-250-billion-in-orders-waiting-to-be-filled-by-the-end-of-2027-heres-what-that-could-mean-for-the-stock/?.tsrc=rss",
+   "t": "Why Is Fervo Stock Going Up?",
+   "u": "https://www.trefis.com/stock/frvo/articles/633671/why-is-fervo-stock-going-up/2026-12-10?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Thu, 10 Dec 2026 07:50:01 +0000"
+   "d": "Thu, 10 Dec 2026 16:46:12 +0000"
   },
   {
-   "t": "Prediction: SpaceX Stock Will Be Worth This Much by the end of 2027",
-   "u": "https://www.fool.com/investing/2026/12/10/prediction-spacex-stock-will-be-worth-this-much-by-the-end-of-2027/?.tsrc=rss",
+   "t": "What Sent Cerebras Stock Higher?",
+   "u": "https://www.trefis.com/stock/cbrs/articles/633664/what-sent-cerebras-stock-higher/2026-12-10?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Thu, 10 Dec 2026 06:51:02 +0000"
+   "d": "Thu, 10 Dec 2026 16:43:46 +0000"
   },
   {
-   "t": "Tech stocks dented my pension – should I delay retirement?",
-   "u": "https://moneyweek.com/personal-finance/pensions/tech-stocks-dented-pension-should-i-delay-retirement?.tsrc=rss",
+   "t": "Does Beating The Market Prove Ralph Lauren Is Great?",
+   "u": "https://www.trefis.com/stock/rl/articles/633658/does-beating-the-market-prove-ralph-lauren-is-great/2026-12-10?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Thu, 10 Dec 2026 06:00:00 +0000"
+   "d": "Thu, 10 Dec 2026 16:41:40 +0000"
   },
   {
-   "t": "Zacks.com featured highlights include Western Digital, Keysight and Pebblebrook",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/zacks-com-featured-highlights-western-054000537.html?.tsrc=rss",
+   "t": "Was Regeneron Stock's Run Hiding In Plain Sight?",
+   "u": "https://www.trefis.com/stock/regn/articles/633565/was-regeneron-stock-s-run-hiding-in-plain-sight/2026-12-10?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Thu, 10 Dec 2026 05:40:00 +0000"
+   "d": "Thu, 10 Dec 2026 16:39:35 +0000"
   },
   {
-   "t": "TSMC November Sales Jumps 64%, But Stock Keeps Sliding",
-   "u": "https://stocktwits.com/news-articles/markets/equity/tsmc-november-sales-jumps-64-but-stock-keeps-sliding/cN5ZH3OR9Du?.tsrc=rss",
+   "t": "What Has The Market Missed In Eaton Stock's Drop?",
+   "u": "https://www.trefis.com/stock/etn/articles/633540/what-has-the-market-missed-in-eaton-stock-s-drop/2026-12-10?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Thu, 10 Dec 2026 07:17:45 +0000"
+   "d": "Thu, 10 Dec 2026 16:35:23 +0000"
   }
  ],
- "run": "2026-12-10T08:28Z",
+ "run": "2026-12-10T17:11Z",
  "errors": [
   "sec tickers: HTTP Error 403: Forbidden (https://www.sec.gov/files/company_tickers.json)",
   "sec AMAT: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0000006951.json)",
@@ -848,13 +849,13 @@
   "ELAL.TA": {
    "cur": "ILS",
    "d": "2026-12-10",
-   "close": 20.46,
-   "prev": 20.76,
-   "chg": -0.3,
-   "pct": -1.45,
-   "high": 20.49,
+   "close": 20.91,
+   "prev": 20.35,
+   "chg": 0.56,
+   "pct": 2.75,
+   "high": 20.95,
    "low": 20.17,
-   "t": "2026-12-10T08:12Z",
+   "t": "2026-12-10T15:27Z",
    "hist": [
     [
      "2021-12-13",
@@ -7013,9 +7014,15 @@
      20.38
     ],
     [
+     "2026-12-09",
+     20.35,
+     20.89,
+     20.35
+    ],
+    [
      "2026-12-10",
-     20.46,
-     20.49,
+     20.91,
+     20.95,
      20.17
     ]
    ]
@@ -7023,13 +7030,13 @@
   "ISRG.TA": {
    "cur": "ILS",
    "d": "2026-12-10",
-   "close": 1.614,
-   "prev": 1.596,
-   "chg": 0.018,
-   "pct": 1.13,
+   "close": 1.583,
+   "prev": 1.584,
+   "chg": -0.001,
+   "pct": -0.06,
    "high": 1.631,
-   "low": 1.584,
-   "t": "2026-12-10T08:08Z",
+   "low": 1.579,
+   "t": "2026-12-10T15:24Z",
    "hist": [
     [
      "2022-06-27",
@@ -12540,16 +12547,22 @@
      1.568
     ],
     [
+     "2026-12-09",
+     1.584,
+     1.596,
+     1.566
+    ],
+    [
      "2026-12-10",
-     1.614,
+     1.583,
      1.631,
-     1.584
+     1.579
     ]
    ]
   }
  },
  "fx": {
-  "usdils": 3.2985,
+  "usdils": 3.3072,
   "d": "2026-12-10"
  }
 }
