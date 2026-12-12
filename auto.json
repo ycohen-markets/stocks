@@ -1,66 +1,34 @@
 {
  "market": {
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "sp": {
-   "date": "2026-12-10",
-   "close": 7046.57,
-   "chg": -2.91
+   "date": "2026-12-11",
+   "close": 7066.17,
+   "chg": 0.28
   },
   "nq": {
-   "date": "2026-12-10",
-   "close": 23334.34,
-   "chg": -3.03
+   "date": "2026-12-11",
+   "close": 23587.96,
+   "chg": 1.09
   },
   "dw": {
-   "date": "2026-12-10",
-   "close": 49148.59,
-   "chg": -3.13
+   "date": "2026-12-11",
+   "close": 48993.88,
+   "chg": -0.31
   },
-  "vix": {
-   "date": "2026-12-10",
-   "close": 26.23,
-   "chg": 26.53
-  },
+  "vix": null,
   "oil": {
    "date": "2026-12-08",
    "close": 84.21,
    "chg": 0.75
   },
   "btc": {
-   "date": "2026-12-10",
-   "close": 47324.78,
-   "chg": 0.94
+   "date": "2026-12-11",
+   "close": 47242.56,
+   "chg": 0.66
   },
-  "dramatic": [
-   "sp",
-   "nq",
-   "vix"
-  ],
-  "past": {
-   "dir": "down",
-   "thr": 2.33,
-   "since": "2016-12-12",
-   "d1": {
-    "n": 67,
-    "pos": 63,
-    "med": 0.34
-   },
-   "w1": {
-    "n": 67,
-    "pos": 61,
-    "med": 0.84
-   },
-   "m1": {
-    "n": 66,
-    "pos": 68,
-    "med": 3.27
-   },
-   "m3": {
-    "n": 65,
-    "pos": 82,
-    "med": 6.94
-   }
-  },
+  "dramatic": [],
+  "past": null,
   "history": [
    {
     "date": "2025-11-13",
@@ -732,7 +700,8 @@
      "nq"
     ],
     "after": {
-     "d1": -1.02
+     "d1": -1.02,
+     "w1": -3.16
     }
    },
    {
@@ -747,11 +716,67 @@
      "nq",
      "vix"
     ],
-    "after": {}
+    "after": {
+     "d1": 0.28
+    }
    }
   ]
  },
  "headlines": [
+  {
+   "t": "Nvidia Bull Says Huang’s Return Could Cement Company’s AI Lead Despite ‘Lapses In Judgment’ — ‘Jensen 2.0’",
+   "u": "https://stocktwits.com/news-articles/markets/equity/nvidia-bull-jensen-huang-return-cemend-nvidia-ai-lead/cN5q77QR9z7?.tsrc=rss",
+   "src": "Yahoo Finance",
+   "d": "Sat, 12 Dec 2026 07:09:37 +0000"
+  },
+  {
+   "t": "Nvidia Is Still Down 42% From Its High After Jensen Huang's Testimony in Congress. Here's What I'm Doing Before 2027.",
+   "u": "https://www.fool.com/investing/2026/12/12/nvidia-is-still-down-42-from-its-high-after-jensen-huang-s-testimony-in-congress-here-s-what-i-m-doing-before-2027/?.tsrc=rss",
+   "src": "Yahoo Finance",
+   "d": "Sat, 12 Dec 2026 06:20:02 +0000"
+  },
+  {
+   "t": "Dan Ives Stock Picks 2027: Tech Bull Picks AMZN, MSFT, GOOGL And AAPL As AI Winners For 2027 — Says Nvidia Fears Are Creating A 'Perfect Storm' For AI Stocks",
+   "u": "https://stocktwits.com/news-articles/markets/equity/dan-ives-stock-picks-2027-amzn-msft-googl-aapl-nvidia-fears-ai-stocks/cN5qE9SR9zI?.tsrc=rss",
+   "src": "Yahoo Finance",
+   "d": "Sat, 12 Dec 2026 05:57:57 +0000"
+  },
+  {
+   "t": "Palantir CEO names two strongest AI stocks as Nvidia stock tumbles",
+   "u": "https://www.thestreet.com/investing/stocks/karp-two-strongest-ai-stocks-palantir-anthropic-nvidia-tumbles?.tsrc=rss",
+   "src": "Yahoo Finance",
+   "d": "Sat, 12 Dec 2026 04:33:00 +0000"
+  },
+  {
+   "t": "‘I Hope the Market Goes Down,’ Suze Orman Said 4 Days Before Stocks Fell Almost 3%. Here’s What Selling in the Last Panic Cost a 72-Year-Old With $600,000",
+   "u": "https://247wallst.com/investing/2026/12/11/i-hope-the-market-goes-down-suze-orman-said-4-days-before-stocks-fell-almost-3-heres-what-selling-in-the-last-panic-cost-a-72-year-old-with-600000/?.tsrc=rss",
+   "src": "Yahoo Finance",
+   "d": "Sat, 12 Dec 2026 01:17:00 +0000"
+  },
+  {
+   "t": "Review & Preview: Baby Bounce",
+   "u": "https://finance.yahoo.com/m/4ece2b20-e605-3106-be9d-2ddda54a8dc9/review-%26-preview%3A-baby-bounce.html?.tsrc=rss",
+   "src": "Yahoo Finance",
+   "d": "Sat, 12 Dec 2026 00:55:00 +0000"
+  },
+  {
+   "t": "Brad Gerstner Says Nvidia Is Trading at Under 10 Times Earnings After Its Latest Selloff",
+   "u": "https://247wallst.com/investing/2026/12/11/brad-gerstner-says-nvidia-is-trading-at-under-10-times-earnings-after-its-latest-selloff/?.tsrc=rss",
+   "src": "Yahoo Finance",
+   "d": "Sat, 12 Dec 2026 00:07:59 +0000"
+  },
+  {
+   "t": "A Nvidia-backed firm's stalled $1.65B deal to save a data center site",
+   "u": "https://www.thestreet.com/investing/nvidia-backed-nscale-anthropic-site-stalls?.tsrc=rss",
+   "src": "Yahoo Finance",
+   "d": "Sat, 12 Dec 2026 00:00:00 +0000"
+  },
+  {
+   "t": "Stock Market Ups and Downs — Plus 10 Black Friday Stock Picks",
+   "u": "https://www.fool.com/investing/2026/12/11/stock-market-ups-and-downs-plus-10-black-friday-stock-picks/?.tsrc=rss",
+   "src": "Yahoo Finance",
+   "d": "Fri, 11 Dec 2026 23:50:02 +0000"
+  },
   {
    "t": "Elon Musk says U.S. debt crisis is \"already here.\" Bitcoin miners feel the heat",
    "u": "https://www.thestreet.com/crypto/markets/elon-musk-says-u-s-debt-crisis-is-already-here-bitcoin-miners-feel-the-heat?.tsrc=rss",
@@ -759,91 +784,37 @@
    "d": "Fri, 11 Dec 2026 23:34:33 +0000"
   },
   {
-   "t": "Why Hair Dryers Were Key to a $2.5B Nvidia Chip-Smuggling Ring",
-   "u": "https://finance.yahoo.com/video/why-hair-dryers-were-key-230000830.html?.tsrc=rss",
+   "t": "MacKenzie Scott Vowed to Give ‘Until the Safe Is Empty’ as She Divorced Jeff Bezos. $26 Billion Later She Still Has $27 Billion. Here’s What Her Pace Would Have Done to a 67-Year-Old’s $1 Million",
+   "u": "https://247wallst.com/investing/2026/12/11/mackenzie-scott-vowed-to-give-until-the-safe-is-empty-as-she-divorced-jeff-bezos-26-billion-later-she-still-has-27-billion-heres-what-her-pace-would-have-done-to-a-67-ye/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Fri, 11 Dec 2026 23:00:00 +0000"
+   "d": "Sat, 12 Dec 2026 02:47:00 +0000"
   },
   {
-   "t": "Will Nvidia and OpenAI Pop the AI Bubble? Here's What History Suggests.",
-   "u": "https://www.fool.com/investing/2026/12/11/will-nvidia-and-openai-pop-the-ai-bubble-here-s-what-history-suggests/?.tsrc=rss",
+   "t": "4 Dividend Stocks You Can Buy and Hold Forever",
+   "u": "https://www.fool.com/investing/2026/12/12/4-dividend-stocks-you-can-buy-and-hold-forever/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Fri, 11 Dec 2026 22:50:02 +0000"
+   "d": "Sat, 12 Dec 2026 07:24:02 +0000"
   },
   {
-   "t": "Stock Market Today, Dec. 11: American Airlines Soars Nearly 10% as Oil Hits a Four-Month Low",
-   "u": "https://www.fool.com/coverage/stock-market-today/2026/12/11/stock-market-today-dec-11-american-airlines-soars-nearly-10-as-oil-hits-a-four-month-low/?.tsrc=rss",
+   "t": "Elon Musk Broke His Silence on the Failed Tesla-SpaceX Merger With a 9-Word Joke. Shareholders of Both Stocks Shouldn't Laugh It Off.",
+   "u": "https://www.fool.com/investing/2026/12/11/elon-musk-broke-his-silence-on-the-failed-tesla-spacex-merger-with-a-9-word-joke-shareholders-of-both-stocks-shouldn-t-laugh-it-off/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Fri, 11 Dec 2026 22:36:53 +0000"
+   "d": "Sat, 12 Dec 2026 03:35:02 +0000"
   },
   {
-   "t": "Got $2,000 to Invest Right Now? Here's the Exact ETF Portfolio I'd Build With It",
-   "u": "https://www.fool.com/investing/2026/12/11/got-2000-to-invest-right-now-heres-the-exact-etf-portfolio-id-build-with-it/?.tsrc=rss",
+   "t": "Jim Cramer gives Costco investors blunt advice after $30 payout",
+   "u": "https://www.thestreet.com/investing/stocks/jim-cramer-gives-costco-investors-blunt-advice-after-30-payout?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Fri, 11 Dec 2026 22:35:01 +0000"
+   "d": "Sat, 12 Dec 2026 02:03:00 +0000"
   },
   {
-   "t": "BC-Select Stock Indices",
-   "u": "https://finance.yahoo.com/markets/world-indices/articles/bc-select-stock-indices-223013936.html?.tsrc=rss",
+   "t": "Oil Will Slide But Gold Will Shine in 2027, Say These Commodities Pros",
+   "u": "https://finance.yahoo.com/m/ab59f5de-5bff-3357-a9d1-e7b2d893e000/oil-will-slide-but-gold-will.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Fri, 11 Dec 2026 22:30:13 +0000"
-  },
-  {
-   "t": "Could Nvidia Stock Fall Below $100 Before the End of 2026?",
-   "u": "https://www.fool.com/investing/2026/12/11/could-nvidia-stock-fall-below-usd100-before-the-end-of-2026/?.tsrc=rss",
-   "src": "Yahoo Finance",
-   "d": "Fri, 11 Dec 2026 22:20:02 +0000"
-  },
-  {
-   "t": "Ralph Lauren (RL) Beats Stock Market Upswing: What Investors Need to Know",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/ralph-lauren-rl-beats-stock-221503920.html?.tsrc=rss",
-   "src": "Yahoo Finance",
-   "d": "Fri, 11 Dec 2026 22:15:03 +0000"
-  },
-  {
-   "t": "Griffon (GFF) Outpaces Stock Market Gains: What You Should Know",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/griffon-gff-outpaces-stock-market-221503270.html?.tsrc=rss",
-   "src": "Yahoo Finance",
-   "d": "Fri, 11 Dec 2026 22:15:03 +0000"
-  },
-  {
-   "t": "Honeywell International Inc. (HON) Exceeds Market Returns: Some Facts to Consider",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/honeywell-international-inc-hon-exceeds-221502090.html?.tsrc=rss",
-   "src": "Yahoo Finance",
-   "d": "Fri, 11 Dec 2026 22:15:02 +0000"
-  },
-  {
-   "t": "Perimeter Group Set to Join S&P SmallCap 600",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/perimeter-group-set-join-p-231300484.html?.tsrc=rss",
-   "src": "Yahoo Finance",
-   "d": "Fri, 11 Dec 2026 23:13:00 +0000"
-  },
-  {
-   "t": "Why Micron Stock Was Up Today",
-   "u": "https://www.fool.com/investing/2026/12/11/why-micron-stock-was-up-today/?.tsrc=rss",
-   "src": "Yahoo Finance",
-   "d": "Fri, 11 Dec 2026 22:50:02 +0000"
-  },
-  {
-   "t": "Stock Market Today, Dec. 11: Broadcom Jumps on Better-Than-Expected Fiscal Q4 Results and Raised AI Guidance",
-   "u": "https://www.fool.com/coverage/stock-market-today/2026/12/11/stock-market-today-dec-11-broadcom-jumps-on-better-than-expected-fiscal-q4-results-and-raised-ai-guidance/?.tsrc=rss",
-   "src": "Yahoo Finance",
-   "d": "Fri, 11 Dec 2026 22:50:02 +0000"
-  },
-  {
-   "t": "Stock Market Today, Dec. 11: Broadcom Jumps Nearly 9% as Nasdaq Bounces, but Dow Slips",
-   "u": "https://www.fool.com/coverage/stock-market-today/2026/12/11/stock-market-today-dec-11-broadcom-jumps-nearly-9-as-nasdaq-bounces-but-dow-slips/?.tsrc=rss",
-   "src": "Yahoo Finance",
-   "d": "Fri, 11 Dec 2026 22:25:17 +0000"
-  },
-  {
-   "t": "Stock Market Today, Dec. 11: Nio Rises on Firefly Collector Edition Reveal",
-   "u": "https://www.fool.com/coverage/stock-market-today/2026/12/11/stock-market-today-dec-11-nio-rises-on-firefly-collector-edition-reveal/?.tsrc=rss",
-   "src": "Yahoo Finance",
-   "d": "Fri, 11 Dec 2026 22:18:48 +0000"
+   "d": "Sat, 12 Dec 2026 00:05:00 +0000"
   }
  ],
- "run": "2026-12-11T23:45Z",
+ "run": "2026-12-12T07:58Z",
  "errors": [
   "sec tickers: HTTP Error 403: Forbidden (https://www.sec.gov/files/company_tickers.json)",
   "sec AMAT: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0000006951.json)",
@@ -12598,7 +12569,7 @@
   }
  },
  "fx": {
-  "usdils": 3.3145,
+  "usdils": 3.3043,
   "d": "2026-12-11"
  }
 }
