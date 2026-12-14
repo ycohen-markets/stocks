@@ -16,7 +16,11 @@
    "close": 48993.88,
    "chg": -0.31
   },
-  "vix": null,
+  "vix": {
+   "date": "2026-12-11",
+   "close": 23.25,
+   "chg": -11.36
+  },
   "oil": {
    "date": "2026-12-08",
    "close": 84.21,
@@ -24,8 +28,8 @@
   },
   "btc": {
    "date": "2026-12-11",
-   "close": 47242.56,
-   "chg": 0.66
+   "close": 47606.49,
+   "chg": 1.43
   },
   "dramatic": [],
   "past": null,
@@ -724,97 +728,97 @@
  },
  "headlines": [
   {
-   "t": "BofA says 4 of 10 bear market warning signs are flashing red: Chart of the Day",
-   "u": "https://finance.yahoo.com/markets/article/bofa-says-4-of-10-bear-market-warning-signs-are-flashing-red-chart-of-the-day-140000241.html?.tsrc=rss",
+   "t": "NVIDIA Stocks Edge Higher as Its Own Filing Details a Widening Federal Inquiry",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/nvidia-stocks-edge-higher-own-170003268.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Sat, 12 Dec 2026 14:00:00 +0000"
+   "d": "Mon, 14 Dec 2026 17:00:03 +0000"
   },
   {
-   "t": "The stock market is losing its most important asset. Investors should be worried.",
-   "u": "https://finance.yahoo.com/markets/article/the-stock-market-is-losing-its-most-important-asset-investors-should-be-worried-130000824.html?.tsrc=rss",
+   "t": "Stocks start week firmer on tech boost",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/stocks-start-week-firmer-tech-144936863.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Sat, 12 Dec 2026 13:00:00 +0000"
+   "d": "Mon, 14 Dec 2026 16:59:27 +0000"
   },
   {
-   "t": "Jensen Huang takes drastic steps to repair Nvidia's reputation",
-   "u": "https://www.thestreet.com/investing/nvidia-ai-chip-ownership-plan-china-proposal-congress?.tsrc=rss",
+   "t": "2 Cybersecurity Stocks to Buy and 1 AI Software Stock to Avoid as Chip Stocks Slide",
+   "u": "https://www.marketbeat.com/articles/2-cybersecurity-stocks-to-buy-and-1-ai-software-stock-to-avoid-as-chip-stocks-slide/?utm_source=yahoofinance&utm_medium=yahoofinance&.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Sat, 12 Dec 2026 14:33:00 +0000"
+   "d": "Mon, 14 Dec 2026 16:50:00 +0000"
   },
   {
-   "t": "Prediction: This Artificial Intelligence (AI) Stock Will Beat Nvidia and AMD in 2027",
-   "u": "https://www.fool.com/investing/2026/12/12/prediction-this-artificial-intelligence-ai-stock-will-beat-nvidia-and-amd-in-2027/?.tsrc=rss",
+   "t": "Is a Stock Market Crash Coming in 2027? Here's What History Says.",
+   "u": "https://www.fool.com/investing/2026/12/14/is-a-stock-market-crash-coming-in-2027-heres-what-history-says/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Sat, 12 Dec 2026 14:26:01 +0000"
+   "d": "Mon, 14 Dec 2026 16:35:02 +0000"
   },
   {
-   "t": "This Unstoppable Cybersecurity ETF Has Obliterated the S&P 500 in 2026, but Is It Still a Buy Heading Into 2027?",
-   "u": "https://www.fool.com/investing/2026/12/12/this-unstoppable-cybersecurity-etf-obliterated-s-and-p-500-in-2026-buy-heading-2027/?.tsrc=rss",
+   "t": "Chip Stocks Have Lost More Than A Third Of Their Value Since June. Could A Nvidia Forecast Cut Be The Turning Point?",
+   "u": "https://www.ibtimes.com/chip-stocks-nvidia-forecast-cut-semiconductor-selloff-3810852?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Sat, 12 Dec 2026 14:26:01 +0000"
+   "d": "Mon, 14 Dec 2026 16:33:17 +0000"
   },
   {
-   "t": "“$1.6 Trillion in Hyperscaler Capex” in 2027, Up From About $1 Trillion, per Morgan Stanley’s Mike Gapen",
-   "u": "https://www.tikr.com/blog/1-6-trillion-in-hyperscaler-capex-in-2027-up-from-about-1-trillion-per-morgan-stanleys-mike-gapen?ref=yahoofinance&tlnk=yf-261212-5w5h77jc&.tsrc=rss",
+   "t": "Bank of America Sends a Chilling Warning to Nvidia Stock Investors",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/bank-america-sends-chilling-warning-162621427.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Sat, 12 Dec 2026 14:21:22 +0000"
+   "d": "Mon, 14 Dec 2026 16:26:21 +0000"
   },
   {
-   "t": "3 AI Chip Stocks Retail Investors May Watch as Funding Risks Hit Infrastructure",
-   "u": "https://finance.yahoo.com/technology/ai/articles/3-ai-chip-stocks-retail-141041730.html?.tsrc=rss",
+   "t": "Top Midday Stories: Nscale in Talks With Nvidia on Financial Guarantee for Data Center; Anthropic Shares Rise After Buy Ratings",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/top-midday-stories-nscale-talks-162135279.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Sat, 12 Dec 2026 14:10:41 +0000"
+   "d": "Mon, 14 Dec 2026 16:21:35 +0000"
   },
   {
-   "t": "19 stocks that were up at least 5% as the S&P 500 sank this week",
-   "u": "https://www.marketwatch.com/story/19-stocks-that-were-up-at-least-5-as-the-s-p-500-sank-this-week-db4f894e?.tsrc=rss",
+   "t": "‘Big Short’ Investor Steve Eisman Says ‘The Era of Cheap Money Is Over’ as Nvidia-Backed Nscale Pauses Anthropic Data Center",
+   "u": "https://www.benzinga.com/markets/prediction-markets/26/12/64125101/steve-eisman-ai-financing-credit-squeeze?utm_source=yahooFinance&utm_campaign=partner_feed&utm_medium=referral&.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Sat, 12 Dec 2026 13:17:00 +0000"
+   "d": "Mon, 14 Dec 2026 16:20:06 +0000"
   },
   {
-   "t": "1 Brilliant Growth ETF to Buy Before It Soars 31%, According to Wall Street Analysts",
-   "u": "https://www.fool.com/investing/2026/12/12/1-brilliant-growth-etf-to-buy-before-soars-according-to-wall-street-analysts/?.tsrc=rss",
+   "t": "The S&P 500 is Nearly 10% Below Its Peak. Analysts Said There Could be More Pain Ahead.",
+   "u": "https://www.ibtimes.com/wall-street-strategists-warn-more-sp500-selling-3810857?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Sat, 12 Dec 2026 13:12:02 +0000"
+   "d": "Mon, 14 Dec 2026 16:17:59 +0000"
   },
   {
-   "t": "Nvidia Scandal Puts Cisco Stock And AI Security Shares In Focus",
-   "u": "https://finance.yahoo.com/technology/ai/articles/nvidia-scandal-puts-cisco-stock-130907789.html?.tsrc=rss",
+   "t": "Here’s How NVIDIA Corporation (NVDA) Outperformed Multiple Contraction",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/nvidia-corporation-nvda-outperformed-multiple-161754547.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Sat, 12 Dec 2026 13:09:07 +0000"
+   "d": "Mon, 14 Dec 2026 16:17:54 +0000"
   },
   {
-   "t": "President Donald Trump's Tax Policy Lit a $7.5 Trillion Fire Under Wall Street, but an Unlikely Catalyst May Pull the Plug",
-   "u": "https://www.fool.com/investing/2026/12/12/donald-trump-tax-policy-lit-75-trillion-fire-under-wall-street-but-unlikely-catalyst-may-pull-the-plug/?.tsrc=rss",
+   "t": "High Throughput Screening Market Forecast to Grow from $8.6 Billion (2026) to $12.3 Billion by 2031, Profiling Danaher, Thermo Fisher Scientific, Revvity & 37 Other Key Players",
+   "u": "https://finance.yahoo.com/healthcare/articles/high-throughput-screening-market-forecast-161700269.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Sat, 12 Dec 2026 14:22:02 +0000"
+   "d": "Mon, 14 Dec 2026 16:17:00 +0000"
   },
   {
-   "t": "This Warren Buffett Quote From 1993 Explains Exactly Why Berkshire Hathaway Made Alphabet Its Biggest Investment of 2026",
-   "u": "https://www.fool.com/investing/2026/12/12/warren-buffett-quote-1993-explains-why-berkshire-hathaway-made-alphabet-biggest-investment-2026/?.tsrc=rss",
+   "t": "Harsh: “Nvidia Is a Heart Attack,” per Josh Brown. Is the Damage Priced In?",
+   "u": "https://www.tikr.com/blog/nvidia-stock-heart-attack-josh-brown-priced-in?ref=yahoofinance&tlnk=yf-261214-6xv6968m&.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Sat, 12 Dec 2026 14:10:02 +0000"
+   "d": "Mon, 14 Dec 2026 15:54:39 +0000"
   },
   {
-   "t": "Meta Stock Rose 10% in a Week the Market Fell. Time to Take Profits?",
-   "u": "https://247wallst.com/investing/2026/12/12/meta-stock-rose-10-in-a-week-the-market-fell-time-to-take-profits/?.tsrc=rss",
+   "t": "Rocket Lab Won't Set a Neutron Launch Date Until Testing Wraps Up in Early 2027. I'll Make the Prediction for It.",
+   "u": "https://www.fool.com/investing/2026/12/14/rocket-lab-wont-set-a-neutron-launch-date-until-testing-wraps-up-in-early-2027-ill-make-the-prediction-for-it/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Sat, 12 Dec 2026 13:33:33 +0000"
+   "d": "Mon, 14 Dec 2026 16:50:01 +0000"
   },
   {
-   "t": "OpenAI Could Be the Biggest IPO of 2027. Here's What the Anthropic and SpaceX IPOs Taught Me.",
-   "u": "https://www.fool.com/investing/2026/12/12/openai-could-be-the-biggest-ipo-of-2027-here-s-what-the-anthropic-and-spacex-ipos-taught-me/?.tsrc=rss",
+   "t": "CoreWeave Makes Major Move to Ease Wall Street's Biggest Fear",
+   "u": "https://finance.yahoo.com/technology/ai/articles/coreweave-makes-major-move-ease-164812552.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Sat, 12 Dec 2026 13:31:02 +0000"
+   "d": "Mon, 14 Dec 2026 16:48:12 +0000"
   },
   {
-   "t": "The Space Launch Deficit Is Getting Bad, and Satellite Customers Are Getting Desperate",
-   "u": "https://www.fool.com/investing/2026/12/12/the-space-launch-deficit-is-getting-bad-and-satellite-customers-are-getting-desperate/?.tsrc=rss",
+   "t": "Stock Market Today: Dow Up, Anthropic Reverses Higher; This 'Top Pick' Chip Stock Clears Entry (Live Coverage)",
+   "u": "https://finance.yahoo.com/m/32c1ddf2-7aa5-3449-a8c2-a2e159308967/stock-market-today%3A-dow-up%2C.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Sat, 12 Dec 2026 13:28:02 +0000"
+   "d": "Mon, 14 Dec 2026 16:27:39 +0000"
   }
  ],
- "run": "2026-12-12T15:25Z",
+ "run": "2026-12-14T17:15Z",
  "errors": [
   "sec tickers: HTTP Error 403: Forbidden (https://www.sec.gov/files/company_tickers.json)",
   "sec AMAT: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0000006951.json)",
@@ -843,21 +847,15 @@
  "tase": {
   "ELAL.TA": {
    "cur": "ILS",
-   "d": "2026-12-11",
-   "close": 21.8,
-   "prev": 20.91,
-   "chg": 0.89,
-   "pct": 4.26,
-   "high": 21.85,
-   "low": 21.11,
-   "t": "2026-12-11T11:49Z",
+   "d": "2026-12-14",
+   "close": 22.2,
+   "prev": 21.8,
+   "chg": 0.4,
+   "pct": 1.83,
+   "high": 22.31,
+   "low": 21.6,
+   "t": "2026-12-14T15:27Z",
    "hist": [
-    [
-     "2021-12-13",
-     2.0603,
-     2.1305,
-     2.0595
-    ],
     [
      "2021-12-14",
      1.9617,
@@ -7025,19 +7023,25 @@
      21.8,
      21.85,
      21.11
+    ],
+    [
+     "2026-12-14",
+     22.2,
+     22.31,
+     21.6
     ]
    ]
   },
   "ISRG.TA": {
    "cur": "ILS",
-   "d": "2026-12-11",
-   "close": 1.58,
-   "prev": 1.583,
-   "chg": -0.003,
-   "pct": -0.19,
-   "high": 1.6,
-   "low": 1.566,
-   "t": "2026-12-11T11:44Z",
+   "d": "2026-12-14",
+   "close": 1.7,
+   "prev": 1.58,
+   "chg": 0.12,
+   "pct": 7.59,
+   "high": 1.7,
+   "low": 1.58,
+   "t": "2026-12-14T15:27Z",
    "hist": [
     [
      "2022-06-27",
@@ -12564,12 +12568,18 @@
      1.58,
      1.6,
      1.566
+    ],
+    [
+     "2026-12-14",
+     1.7,
+     1.7,
+     1.58
     ]
    ]
   }
  },
  "fx": {
-  "usdils": 3.3043,
-  "d": "2026-12-11"
+  "usdils": 3.3406,
+  "d": "2026-12-14"
  }
 }
