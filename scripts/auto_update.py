@@ -370,6 +370,35 @@ def tase_part(old):
         except Exception as e: errs.append(f'tase {sym}: {e}')
     return out, errs
 
+# ---------------- backup prices for US stocks/funds the owner holds (in case the live price key has no data for them) ----------------
+US_BACKUP = ['COHR', 'BEC', 'BE']  # Coherent, the 2x Bloom Energy fund (new fund, may be missing from the live price service), Bloom Energy
+
+def usq_part(old):
+    out, errs = dict(old or {}), []
+    for sym in US_BACKUP:
+        try:
+            r = yahoo_chart(sym, '2y'); m = r.get('meta', {})
+            off = m.get('gmtoffset') or 0
+            q = r['indicators']['quote'][0]; rows = []
+            for i, t in enumerate(r.get('timestamp') or []):
+                c, h, l = q['close'][i], q['high'][i], q['low'][i]
+                if c is None or c <= 0: continue
+                d = dt.datetime.fromtimestamp(t + off, dt.timezone.utc).strftime('%Y-%m-%d')
+                row = [d, round(c, 4), round(h or c, 4), round(l or c, 4)]
+                if rows and rows[-1][0] == d: rows[-1] = row
+                else: rows.append(row)
+            if len(rows) < 2: raise ValueError(f'too few rows ({len(rows)})')
+            oldh = ((old or {}).get(sym) or {}).get('hist') or []
+            rows += [x for x in oldh if isinstance(x, list) and len(x) >= 2 and x[0] > rows[-1][0]]
+            last, prev = rows[-1], rows[-2]
+            mt = m.get('regularMarketTime')
+            out[sym] = {'d': last[0], 'close': last[1], 'prev': prev[1], 'chg': round(last[1] - prev[1], 4),
+                        'pct': round(pct(prev[1], last[1]), 2), 'high': last[2], 'low': last[3],
+                        't': dt.datetime.fromtimestamp(mt, dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ') if mt else None,
+                        'hist': rows}
+        except Exception as e: errs.append(f'usq {sym}: {e}')
+    return out, errs
+
 def fx_part(old):
     try:
         r = yahoo_chart('ILS=X', '1mo'); q = r['indicators']['quote'][0]; ts = r.get('timestamp') or []
@@ -401,6 +430,9 @@ def main():
     try:
         s, e6 = fx_part(old.get('fx')); res['fx'] = s; errors += e6
     except Exception as e: errors.append(f'fx: {e}')
+    try:
+        s, e7 = usq_part(old.get('usq')); res['usq'] = s; errors += e7
+    except Exception as e: errors.append(f'usq: {e}')
     res['run'] = now.strftime('%Y-%m-%dT%H:%MZ'); res['errors'] = errors
     with open(OUT, 'w', encoding='utf-8') as f: json.dump(res, f, ensure_ascii=False, indent=1)
     print('ok' if not errors else 'done with errors:\n' + '\n'.join(errors))
