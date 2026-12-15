@@ -535,6 +535,7 @@ button.pri{background:linear-gradient(90deg,#60a5fa,#a855f7);border:none;color:#
     </div>
     <div id="holdGrid" class="holdgrid"></div>
     <div class="row" style="margin-top:10px"><button id="holdAdd">+ הוספת מניה</button><button id="holdCode">📋 הדבקת קוד</button></div>
+    <button id="holdUndo" class="hidden" style="margin-top:8px;width:100%"></button>
     <p class="hint">לחיצה על מניה – עריכת הכמות ומחיר הקנייה. הרשימה נשמרת רק בטלפון הזה (לא באינטרנט), ונכנסת לגיבוי לקובץ.</p>
   </aside>
 </div>
@@ -603,8 +604,8 @@ const INFO={
  'EIS':['התיק שלי','קרן של מניות ישראליות שנסחרת בניו יורק'],
  'ESLT':['התיק שלי','תעשייה ביטחונית ישראלית'],
  'MSTR':['התיק שלי','חברה שמחזיקה כמות עצומה של ביטקוין'],
- 'COHR':['התיק שלי','קוהרנט (לשעבר II-VI): לייזרים ורכיבים אופטיים שמעבירים מידע באור בין השרתים במרכזי נתונים'],
- 'BEC':['התיק שלי','קרן ממונפת: זזה פי 2 מהתנועה היומית של בלום אנרג\'י (BE). המינוף מתאפס כל יום, ולכן לאורך זמן היא לא בדיוק פי 2'],
+ 'COHR':['רשת ותקשורת','קוהרנט (לשעבר II-VI): לייזרים ורכיבים אופטיים שמעבירים מידע באור בין השרתים במרכזי נתונים'],
+ 'BEC':['חשמל ומבנים','קרן ממונפת: זזה פי 2 מהתנועה היומית של בלום אנרג\'י (BE). המינוף מתאפס כל יום, ולכן לאורך זמן היא לא בדיוק פי 2'],
  'BE':['חשמל ומבנים','בלום אנרג\'י: תאי דלק שמייצרים חשמל במקום – גם למרכזי נתונים'],
  'ANT':['התיק שלי','החברה שבנתה את קלוד – בינה מלאכותית. נסחרת בבורסה רק מנובמבר 2026'],
  'ELAL.TA':['תעופה ישראלית','חברת התעופה הלאומית של ישראל. נסחרת בבורסה בתל אביב, המחיר בשקלים'],
@@ -699,6 +700,7 @@ function fixS(d){
   d.symbols=d.symbols.filter(x=>isObj(x)&&typeof x.sym==='string'&&/^[A-Z0-9.\/^:-]{1,15}$/.test(x.sym)).map(x=>({...x,name:String(x.name||x.sym).slice(0,40)}));
   if(!d.symbols.length) d.symbols=DEFAULT_SYMS.slice();
   if(!Array.isArray(d.gannLog)) d.gannLog=[];
+  if(!Array.isArray(d.holdUndo)) d.holdUndo=[]; d.holdUndo=d.holdUndo.filter(x=>isObj(x)&&Array.isArray(x.h)).slice(-10);
   if(!isObj(d.anomMem)) d.anomMem={}; // 🚨 memory: which stocks were "unusual", and when they left the list
   if(typeof d.apiKey!=='string') d.apiKey='';
   return d;
@@ -3010,7 +3012,11 @@ function renderHold(){
       ${P?`<div class="hr"><span>${P.old!=null?'מחיר אחרון ידוע':isTA(h.sym)?'מחיר סגירה אחרון':'מחיר עכשיו'}</span><b class="ltr">${usd(P.p,2,curOf(h.sym))}</b></div>${P.old?`<div class="hint">מ־${fd(P.old)}, עד שיגיע מחיר עדכני</div>`:''}`:''}
       ${pl!=null?`<div class="hr"><span>${pl>=0?'רווחתי':'הפסדתי'}</span><b class="ltr ${pl>=0?'up':'down'}">${isTA(h.sym)?(pl>=0?'+':'-')+usd(Math.abs(pl),2,'₪'):sUsd(pl)} (${pct(plp)})</b></div>`:''}</div>`; }).join('');
   $('holdGrid').querySelectorAll('.htile').forEach(t=>t.onclick=()=>editHold(t.dataset.sym));
+  holdUndoBtn();
 }
+$('holdUndo').onclick=()=>{ const u=S.holdUndo||[], last=u[u.length-1]; if(!last) return;
+  if(!confirm('להחזיר את "המניות שלי" למה שהיה לפני ה'+(last.why||'שינוי')+'?\n\n'+last.h.map(x=>x.sym+': '+qtyTxt(x.qty)).join('\n'))) return;
+  u.pop(); S.holdUndo=u; S.holdings=last.h; last.h.forEach(x=>ensureSym(x.sym)); save(); renderHold(); renderGrid(); try{ refreshQuotes(); }catch(e){} };
 let heSym=null;
 function heCurSet(){ const sym=(heSym||$('heSym').value.trim().toUpperCase()); document.querySelectorAll('.heCur').forEach(e=>e.textContent=isTA(sym)?'בשקלים':'בדולרים'); }
 function editHold(sym){ heSym=sym||null; const h=sym?(S.holdings||[]).find(x=>x.sym===sym):null; delete $('heDel').dataset.c; $('heDel').textContent='מחק מהרשימה'; setTimeout(heCurSet,0);
@@ -3020,7 +3026,7 @@ function editHold(sym){ heSym=sym||null; const h=sym?(S.holdings||[]).find(x=>x.
 $('heSym').addEventListener('input',heCurSet);
 $('heCancel').onclick=()=>{ $('holdEdit').classList.add('hidden'); heSym=null; };
 $('heDel').onclick=()=>{ const b=$('heDel'); if(!b.dataset.c){ b.dataset.c=1; b.textContent='בטוח?'; return; } delete b.dataset.c; b.textContent='מחק מהרשימה';
-  S.holdings=(S.holdings||[]).filter(x=>x.sym!==heSym); save(); $('holdEdit').classList.add('hidden'); heSym=null; renderHold(); };
+  holdSnap('מחיקה'); S.holdings=(S.holdings||[]).filter(x=>x.sym!==heSym); save(); $('holdEdit').classList.add('hidden'); heSym=null; renderHold(); };
 $('heSave').onclick=()=>{
   const sym=(heSym||$('heSym').value.trim().toUpperCase()); if(!SYM_RE.test(sym)){ $('heErr').textContent='סימן לא תקין. כותבים באנגלית, למשל NVDA.'; return; }
   let qty=parseFloat($('heQty').value); const val=parseFloat($('heVal').value), paid=parseFloat($('hePaid').value); let buy=parseFloat($('heBuy').value);
@@ -3029,7 +3035,7 @@ $('heSave').onclick=()=>{
   const prevH=(S.holdings||[]).find(x=>x.sym===sym)||{}, oldPaid=prevH.buy>0&&!prevH.buyAuto?+(prevH.buy*prevH.qty).toFixed(2):null;
   if(paid>0&&(paid!==oldPaid||!(buy>0))) buy=+(paid/qty).toPrecision(10); // a newly typed total wins; untouched total → the per-share price stays
   const added=ensureSym(sym);
-  const list=(S.holdings||[]).filter(x=>x.sym!==sym); const prev=(S.holdings||[]).find(x=>x.sym===sym)||{}; list.push({sym,qty,buy:buy>0?buy:null,px:prev.px||null,pxd:prev.pxd||null,...(prev.buyAuto&&buy>0&&buy===prev.buy?{buyAuto:prev.buyAuto}:{})}); S.holdings=list; save();
+  const list=(S.holdings||[]).filter(x=>x.sym!==sym); const prev=(S.holdings||[]).find(x=>x.sym===sym)||{}; list.push({sym,qty,buy:buy>0?buy:null,px:prev.px||null,pxd:prev.pxd||null,...(prev.buyAuto&&buy>0&&buy===prev.buy?{buyAuto:prev.buyAuto}:{})}); holdSnap('עריכה'); S.holdings=list; save();
   $('holdEdit').classList.add('hidden'); heSym=null; renderHold();
   if(added){ renderGrid(); try{ refreshQuotes(); loadAllHistory(); }catch(e){} } };
 function openHold(){ renderHold(); $('hold').classList.remove('hidden'); requestAnimationFrame(()=>$('hold').classList.add('open')); if(!(history.state&&history.state.hold)) history.pushState({...(history.state||{}),hold:1},''); }
@@ -3040,6 +3046,9 @@ $('holdBg').onclick=()=>history.back();
 $('holdAdd').onclick=()=>editHold(null);
 /* A private link (#h=...) can fill the list in one tap. It is read only on this phone, and asks before changing anything.
    The same code can also be pasted with the "📋 הדבקת קוד" button – for when the link opens in another browser (its storage is not this app's). */
+/* Every change to "המניות שלי" first keeps a copy of the list as it was (last 10), so any change can be undone */
+function holdSnap(why){ const H=(S.holdings||[]); if(!H.length) return; const u=Array.isArray(S.holdUndo)?S.holdUndo:[]; u.push({t:Date.now(),why:String(why||''),h:JSON.parse(JSON.stringify(H))}); S.holdUndo=u.slice(-10); }
+function holdUndoBtn(){ const u=S.holdUndo||[], last=u[u.length-1]; $('holdUndo').classList.toggle('hidden',!last); if(last) $('holdUndo').textContent=`↩️ להחזיר את הרשימה מלפני ה${last.why||'שינוי'} (${last.h.map(x=>x.sym).join(', ')})`; }
 function holdRowsFrom(code){
   let d; try{ const b=atob(code.replace(/-/g,'+').replace(/_/g,'/')); d=noTags(JSON.parse(new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0))))); }catch(e){ return null; }
   const rows=(d&&d.v===1&&Array.isArray(d.h)?d.h:[]).filter(r=>Array.isArray(r)&&typeof r[0]==='string'&&SYM_RE.test(r[0])&&r[1]>0&&r[1]<1e9).slice(0,200);
@@ -3066,7 +3075,7 @@ function applyHoldRows(rows){
     rows.forEach(r=>{ const sym=r[0], old=list.find(x=>x.sym===sym), buy=r[2]>0?+r[2]:null; if(ensureSym(sym,r[3])) added=true;
       const px=r[4]>0&&r[4]<1e7?+r[4]:null, pxd=typeof r[5]==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(r[5])?r[5]:null;
       if(old){ old.qty=+r[1]; if(buy){ old.buy=buy; delete old.buyAuto; } if(px){ old.px=px; old.pxd=pxd; } } else list.push({sym,qty:+r[1],buy,px,pxd}); });
-    S.holdings=list; save(); if(added){ renderGrid(); try{ refreshQuotes(); loadAllHistory(); }catch(e){} } openHold(); setStatus('הרשימה "המניות שלי" עודכנה'); };
+    holdSnap('קוד'); S.holdings=list; save(); if(added){ renderGrid(); try{ refreshQuotes(); loadAllHistory(); }catch(e){} } openHold(); setStatus('הרשימה "המניות שלי" עודכנה'); };
   go();
 }
 renderGrid();
