@@ -1,25 +1,25 @@
 {
  "market": {
-  "date": "2026-12-11",
+  "date": "2026-12-14",
   "sp": {
-   "date": "2026-12-11",
-   "close": 7066.17,
-   "chg": 0.28
+   "date": "2026-12-14",
+   "close": 6984.58,
+   "chg": -1.15
   },
   "nq": {
-   "date": "2026-12-11",
-   "close": 23587.96,
-   "chg": 1.09
+   "date": "2026-12-14",
+   "close": 23308.75,
+   "chg": -1.18
   },
   "dw": {
-   "date": "2026-12-11",
-   "close": 48993.88,
-   "chg": -0.31
+   "date": "2026-12-14",
+   "close": 48499.55,
+   "chg": -1.01
   },
   "vix": {
-   "date": "2026-12-11",
-   "close": 23.25,
-   "chg": -11.36
+   "date": "2026-12-14",
+   "close": 24.61,
+   "chg": 5.85
   },
   "oil": {
    "date": "2026-12-08",
@@ -27,9 +27,9 @@
    "chg": 0.75
   },
   "btc": {
-   "date": "2026-12-11",
-   "close": 47606.49,
-   "chg": 1.43
+   "date": "2026-12-14",
+   "close": 45515.04,
+   "chg": -0.41
   },
   "dramatic": [],
   "past": null,
@@ -728,97 +728,97 @@
  },
  "headlines": [
   {
-   "t": "SpaceX Just Borrowed $32 Billion, and It's Not for Rockets",
-   "u": "https://www.fool.com/investing/2026/12/15/spacex-just-borrowed-usd32-billion-and-it-s-not-for-rockets/?.tsrc=rss",
+   "t": "Nvidia stock sinks 2%, on pace for lowest close since May 2025",
+   "u": "https://finance.yahoo.com/markets/article/nvidia-stock-falls-2-stock-hits-new-2026-low-as-headwinds-mount-162034358.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 15 Dec 2026 07:50:02 +0000"
+   "d": "Tue, 15 Dec 2026 16:20:34 +0000"
   },
   {
-   "t": "Nvidia Reportedly Extends AI Chip Payment Terms For Top Customers – Stops Sale Of Approved Chips To Chinese Customers",
-   "u": "https://stocktwits.com/news-articles/markets/equity/nvidia-reportedly-extends-ai-chip-payment-terms-for-top-customers-stop-sale-of-approved-chips-to-chinese-customers/cN5UujcRaGF?.tsrc=rss",
+   "t": "The Year After a Midterm Election Has Historically Been Strong for Stocks. Here's What History Says to Expect in 2027.",
+   "u": "https://www.fool.com/investing/2026/12/15/the-year-after-a-midterm-election-has-historically-been-strong-for-stocks-heres-what-history-says-to-expect-in-2027/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 15 Dec 2026 07:42:00 +0000"
+   "d": "Tue, 15 Dec 2026 16:50:02 +0000"
   },
   {
-   "t": "Warren Buffett’s Wife Could Own Nearly 11 Times More Of NVDA, AAPL And MSFT Than Berkshire Through One Index Fund",
-   "u": "https://stocktwits.com/news-articles/markets/equity/warren-buffett-will-wife-nvidia-apple-microsoft-17-million/cN5Us6nRaGk?.tsrc=rss",
+   "t": "This ETF Is Crushing the S&P 500 by Nearly 5X in 2026. Dividend Investors Have Wall Street’s AI Obsession to Thank.",
+   "u": "https://247wallst.com/investing/etf/2026/12/15/this-etf-is-crushing-the-sp-500-by-nearly-5x-in-2026-dividend-investors-have-wall-streets-ai-obsession-to-thank/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 15 Dec 2026 06:45:01 +0000"
+   "d": "Tue, 15 Dec 2026 16:48:31 +0000"
   },
   {
-   "t": "SWI Compute Selects GIGABYTE as Primary OEM for Its NVIDIA-Accelerated AI Cloud in Europe",
-   "u": "https://finance.yahoo.com/technology/ai/articles/swi-compute-selects-gigabyte-primary-064500406.html?.tsrc=rss",
+   "t": "Top Midday Stories: Nvidia Halts Shipments of Lower-End Chips to China; Oracle Q2 Earnings, Guidance Top Estimates",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/top-midday-stories-nvidia-halts-164444039.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 15 Dec 2026 06:45:00 +0000"
+   "d": "Tue, 15 Dec 2026 16:44:44 +0000"
   },
   {
-   "t": "Nvidia offers Amazon one-year payment window for AI chips, FT reports",
-   "u": "https://finance.yahoo.com/technology/ai/articles/nvidia-offers-amazon-one-payment-062739572.html?.tsrc=rss",
+   "t": "The S&P 500 Fell 1.1% Monday. Here’s What That Cost a Retiree With $500,000 in an Index Fund",
+   "u": "https://247wallst.com/investing/etf/2026/12/15/the-sp-500-fell-1-1-monday-heres-what-that-cost-a-retiree-with-500000-in-an-index-fund/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 15 Dec 2026 06:27:39 +0000"
+   "d": "Tue, 15 Dec 2026 16:43:34 +0000"
   },
   {
-   "t": "Nscale Reportedly Eyes Arrangements With Google, Nvidia After Delaying IPO Amid Financing Strain",
-   "u": "https://stocktwits.com/news-articles/markets/equity/nscale-reportedly-eyes-arrangements-with-google-nvidia-after-delaying-ipo-amid-financing-strain/cN5UAqnRaGK?.tsrc=rss",
+   "t": "Nvidia Just Introduced Buy Now, Pay Later to the AI Boom. That’s Not a Good Sign for Wall Street.",
+   "u": "https://247wallst.com/investing/2026/12/15/nvidia-just-introduced-buy-now-pay-later-to-the-ai-boom-thats-not-a-good-sign-for-wall-street/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 15 Dec 2026 05:58:21 +0000"
+   "d": "Tue, 15 Dec 2026 16:41:09 +0000"
   },
   {
-   "t": "Nvidia halts China shipments of AI chips that comply with U.S. rules- Reuters",
-   "u": "https://finance.yahoo.com/technology/ai/articles/nvidia-halts-china-shipments-ai-055304261.html?.tsrc=rss",
+   "t": "The Top Stocks to Buy With $50,000 for 2027",
+   "u": "https://www.fool.com/investing/2026/12/15/the-top-stocks-to-buy-with-usd50-000-for-2027/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 15 Dec 2026 05:53:04 +0000"
+   "d": "Tue, 15 Dec 2026 16:35:02 +0000"
   },
   {
-   "t": "S&P 500 Echoes Tariff Tantrum and 2018 Sell-Off: Boom or Bust Next?",
-   "u": "https://beincrypto.com/sp-500-tariff-tantrum-2018-echo/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
+   "t": "Semiconductor earnings risk and the key level threatening a bear market",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/semiconductor-earnings-risk-key-level-162454010.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 15 Dec 2026 05:17:52 +0000"
+   "d": "Tue, 15 Dec 2026 16:24:54 +0000"
   },
   {
-   "t": "Prediction: Nvidia Stock Could Go Parabolic in 2027, but It Has Nothing to Do With Artificial Intelligence (AI). (Hint: Watch This Other Metric Instead)",
-   "u": "https://www.fool.com/investing/2026/12/14/prediction-nvidia-stock-could-go-parabolic-in-2027-but-it-has-nothing-to-do-with-artificial-intelligence-ai-hint-watch-this-other-metric-instead/?.tsrc=rss",
+   "t": "Bitcoin as a market sentiment indicator: what it signals and where it falls short",
+   "u": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-market-sentiment-indicator-signals-164409807.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 15 Dec 2026 04:20:02 +0000"
+   "d": "Tue, 15 Dec 2026 16:44:09 +0000"
   },
   {
-   "t": "Dow Jones Futures: S&P 500, Nasdaq, Nvidia Sell Off But Anthropic, SpaceX, Tesla Rally; Oracle Climbs On Earnings",
-   "u": "https://finance.yahoo.com/m/168e3edf-639c-3715-b2fe-d64f7a61200e/dow-jones-futures%3A-s%26p-500%2C.html?.tsrc=rss",
+   "t": "Rollins (ROL) Pulled Back on Weaker Residential Demand",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/rollins-rol-pulled-back-weaker-163824561.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 15 Dec 2026 03:26:11 +0000"
+   "d": "Tue, 15 Dec 2026 16:38:24 +0000"
   },
   {
-   "t": "Cathie Wood’s ARK Invest Trims NVDA Stock For Second Week, Doubles Down On This Gene-Editing Company",
-   "u": "https://stocktwits.com/news-articles/markets/equity/cathie-wood-s-ark-invest-trims-nvda-stock-for-second-week-doubles-down-on-this-gene-editing-company/cN5UF8lRaG4?.tsrc=rss",
+   "t": "The Obesity-Drug Boom Is Aging. Here's My Honest Take on Whether Investors Should Still Buy Eli Lilly and Novo Nordisk",
+   "u": "https://www.fool.com/investing/2026/12/15/the-obesity-drug-boom-is-aging-heres-my-honest-take-on-whether-investors-should-still-buy-eli-lilly-and-novo-nordisk/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 15 Dec 2026 03:25:04 +0000"
+   "d": "Tue, 15 Dec 2026 16:35:02 +0000"
   },
   {
-   "t": "Dow, S&P 500, Nasdaq Futures Climb Overnight As Oracle Results Lift Sentiment Ahead Of PPI Data — ORCL, NFLX, NVAX, USAR Stocks In Focus",
-   "u": "https://stocktwits.com/news-articles/markets/equity/dow-s-and-p-500-nasdaq-futures-climb-overnight-as-oracle-results-lift-sentiment-ahead-of-ppi-data-orcl-nflx-nvax-usar-stocks-in-focus/cN5UVsdRaG3?.tsrc=rss",
+   "t": "Why Micron Stock Popped Again on Tuesday",
+   "u": "https://www.fool.com/investing/2026/12/15/why-micron-stock-popped-again-on-tuesday/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 15 Dec 2026 02:52:24 +0000"
+   "d": "Tue, 15 Dec 2026 16:34:57 +0000"
   },
   {
-   "t": "Democrats Will Soon Reclaim Control of Congress, While President Donald Trump Holds Veto Power. History Says This Is How the S&P 500 Will Perform in This Scenario.",
-   "u": "https://www.fool.com/investing/2026/12/14/democrats-will-soon-reclaim-control-of-congress-while-president-donald-trump-holds-veto-power-history-says-this-is-how-the-s-and-p-500-will-perform-in-this-scenario/?.tsrc=rss",
+   "t": "Housing Turnover Slowdown Weighed on The Home Depot (HD)",
+   "u": "https://finance.yahoo.com/real-estate/articles/housing-turnover-slowdown-weighed-home-163346477.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 15 Dec 2026 01:50:02 +0000"
+   "d": "Tue, 15 Dec 2026 16:33:46 +0000"
   },
   {
-   "t": "A 64-Year-Old Retiree Went Into 2008 With 15% of Her $500,000 in Gold. Stocks Fell 37%, Her Gold Rose, and She Finished $31,298 Ahead of an All-Stock Portfolio",
-   "u": "https://247wallst.com/personal-finance/2026/12/14/a-64-year-old-retiree-went-into-2008-with-15-of-her-500000-in-gold-stocks-fell-37-her-gold-rose-and-she-finished-31298-ahead-of-an-all-stock-portfolio/?.tsrc=rss",
+   "t": "Comfort Systems (FIX) Moderates Despite Record Execution",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/comfort-systems-fix-moderates-despite-163116401.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 15 Dec 2026 04:23:00 +0000"
+   "d": "Tue, 15 Dec 2026 16:31:16 +0000"
   },
   {
-   "t": "Coca-Cola Has Raised Its Dividend 64 Years in a Row. Here's Where I Think the Payout Will Be in 5 Years.",
-   "u": "https://www.fool.com/investing/2026/12/14/coca-cola-has-raised-its-dividend-64-years-in-a-row-here-s-where-i-think-the-payout-will-be-in-5-years/?.tsrc=rss",
+   "t": "Apple (AAPL): Disciplined CapEx Strategy and Double-Digit Segment Growth Drive Rebound",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/apple-aapl-disciplined-capex-strategy-162831456.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 15 Dec 2026 03:33:01 +0000"
+   "d": "Tue, 15 Dec 2026 16:28:31 +0000"
   }
  ],
- "run": "2026-12-15T08:21Z",
+ "run": "2026-12-15T17:04Z",
  "errors": [
   "sec tickers: HTTP Error 403: Forbidden (https://www.sec.gov/files/company_tickers.json)",
   "sec AMAT: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0000006951.json)",
@@ -848,13 +848,13 @@
   "ELAL.TA": {
    "cur": "ILS",
    "d": "2026-12-15",
-   "close": 22.13,
-   "prev": 21.8,
-   "chg": 0.33,
-   "pct": 1.51,
-   "high": 22.2,
-   "low": 22.01,
-   "t": "2026-12-15T08:06Z",
+   "close": 21.59,
+   "prev": 22.2,
+   "chg": -0.61,
+   "pct": -2.75,
+   "high": 22.24,
+   "low": 21.32,
+   "t": "2026-12-15T15:29Z",
    "hist": [
     [
      "2021-12-15",
@@ -7019,23 +7019,29 @@
      21.11
     ],
     [
-     "2026-12-15",
-     22.13,
+     "2026-12-14",
      22.2,
-     22.01
+     22.31,
+     21.6
+    ],
+    [
+     "2026-12-15",
+     21.59,
+     22.24,
+     21.32
     ]
    ]
   },
   "ISRG.TA": {
    "cur": "ILS",
    "d": "2026-12-15",
-   "close": 1.748,
-   "prev": 1.58,
-   "chg": 0.168,
-   "pct": 10.63,
+   "close": 1.698,
+   "prev": 1.7,
+   "chg": -0.002,
+   "pct": -0.12,
    "high": 1.748,
-   "low": 1.696,
-   "t": "2026-12-15T08:04Z",
+   "low": 1.67,
+   "t": "2026-12-15T15:24Z",
    "hist": [
     [
      "2022-06-27",
@@ -12564,16 +12570,22 @@
      1.566
     ],
     [
+     "2026-12-14",
+     1.7,
+     1.7,
+     1.58
+    ],
+    [
      "2026-12-15",
+     1.698,
      1.748,
-     1.748,
-     1.696
+     1.67
     ]
    ]
   }
  },
  "fx": {
-  "usdils": 3.346,
+  "usdils": 3.3818,
   "d": "2026-12-15"
  }
 }
