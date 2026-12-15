@@ -138,6 +138,7 @@ button.pri{background:linear-gradient(90deg,#60a5fa,#a855f7);border:none;color:#
  header h1{font-size:19px}
 }
 .story h4{margin:12px 0 6px;font-size:16px}
+.texp{margin:8px 0}.texp summary{cursor:pointer;font-weight:700;color:#93c5fd;padding:6px 0}.fxbig{font-size:30px;font-weight:800;direction:ltr;unicode-bidi:isolate}
 .thr{border:1px solid var(--line);border-right:4px solid #a78bfa;border-radius:12px;padding:10px 12px;margin:10px 0;background:#ffffff06}.thr h4{margin:2px 0 6px;font-size:16px}
 .thr .tq{margin:6px 0;padding:6px 8px;border-radius:8px;background:#ffffff05;font-size:14px;line-height:1.55}
 .thr .tl{font-size:14px;line-height:1.5;margin:4px 0;padding-right:10px;border-right:2px solid var(--line)}.thr .tl .hd{color:var(--mut);font-size:12px}
@@ -213,6 +214,7 @@ button.pri{background:linear-gradient(90deg,#60a5fa,#a855f7);border:none;color:#
     <button id="gannBtn">📐 גאן</button>
     <button id="dowBtn">📊 דאו</button>
     <button id="moodBtn">🌡️ <span id="moodLbl">מצב השוק</span></button>
+    <button id="fxBtn">💱 <span id="fxLbl">ריבית ודולר</span></button>
     <button id="anomBtn" class="anomb">🚨 חריג <span class="cnt hidden" id="anomCnt"></span></button>
     <button id="newsBtn">📰 חדשות <span class="cnt hidden" id="newsCnt"></span></button>
     <button id="insBtn">💡 תובנות</button>
@@ -296,6 +298,14 @@ button.pri{background:linear-gradient(90deg,#60a5fa,#a855f7);border:none;color:#
     <div class="panel" id="diaNow"></div>
     <div class="panel" id="diaNear"></div>
     <div class="panel" id="diaHist"></div>
+  </section>
+  <section id="macro" class="hidden">
+    <div class="panel">
+      <div class="row" style="justify-content:space-between"><h2 style="margin:0">💱 הריבית והדולר–שקל</h2><button id="macroBack">→ חזרה</button></div>
+      <p class="hint">כאן רואים כמה עולה דולר בשקלים, ומה קורה עם הריבית בארה"ב ובישראל – ואיך זה משפיע על המניות שלך. ההסברים המלאים (מה זה ריבית ולמה היא מזיזה את הבורסה) – בתוך כל נושא, ב"📚 הסבר מההתחלה".</p>
+      <div id="fxBox"></div>
+    </div>
+    <div id="macroThreads"></div>
   </section>
   <section id="mood" class="hidden">
     <div class="panel">
@@ -2198,8 +2208,8 @@ $('askCancel').onclick=()=>history.back();
 
 /* ---------- detail ---------- */
 let cur=null, range='90', chart=null, series=[];
-const VIEWS=['anom','trend','risk','gann','dow','diamond','news','insights','alerts','mood'];
-const RENDER={anom:()=>renderAnom(), trend:()=>renderTrend(), risk:()=>renderRisk(), gann:()=>renderGann(), dow:()=>renderDow(), diamond:()=>renderDiamond(), news:()=>renderNews(), insights:()=>renderInsights(), alerts:()=>renderAlertsView(), mood:()=>renderMood()};
+const VIEWS=['macro','anom','trend','risk','gann','dow','diamond','news','insights','alerts','mood'];
+const RENDER={anom:()=>renderAnom(), trend:()=>renderTrend(), risk:()=>renderRisk(), gann:()=>renderGann(), dow:()=>renderDow(), diamond:()=>renderDiamond(), news:()=>renderNews(), insights:()=>renderInsights(), alerts:()=>renderAlertsView(), mood:()=>renderMood(), macro:()=>renderMacro()};
 let pendingView=null;
 function openView(v){
   if(!$('noteModal').classList.contains('hidden')||!$('askModal').classList.contains('hidden')) return;
@@ -2236,8 +2246,9 @@ $('newsBtn').onclick=()=>openView('news');
 $('insBtn').onclick=()=>openView('insights');
 $('anomBtn').onclick=()=>openView('anom');
 $('moodBtn').onclick=()=>openView('mood');
+$('fxBtn').onclick=()=>openView('macro');
 $('alertBtn').onclick=()=>openView('alerts');
-['anomBack','moodBack','riskBack','trendBack','gannBack','dowBack','diaBack','newsBack','insBack','alertsBack'].forEach(id=>$(id).onclick=()=>history.back());
+['macroBack','anomBack','moodBack','riskBack','trendBack','gannBack','dowBack','diaBack','newsBack','insBack','alertsBack'].forEach(id=>$(id).onclick=()=>history.back());
 $('backBtn').onclick=()=>history.back();
 /* phone back button: close the top layer instead of leaving the app */
 window.addEventListener('popstate',()=>{
@@ -2666,7 +2677,7 @@ function markSeen(ids){ try{ const s=new Set(seenNews()); ids.forEach(i=>s.add(i
 async function loadNews(){
   autoP=null; loadFund();
   try{ const r=await fetch('news.json?t='+Date.now(),{cache:'no-store'}); NEWS=r.ok?noTags(await r.json()):{}; }catch(e){ NEWS={}; }
-  await getAuto(); mergeAutoNews();
+  await getAuto(); mergeAutoNews(); try{ updateFxLbl(); if(!$('macro').classList.contains('hidden')) renderMacro(); }catch(e){}
   updateNewsBtn(); updateMoodBtn();
   // every dramatic item the owner has not seen opens by itself (also one written late), and so does a lock-up release that is 2 days away or less
   const seen=new Set(seenNews()), fresh=(NEWS.items||[]).filter(x=>x.level==='big'&&!seen.has(x.id)).concat(lockAlerts().filter(x=>!seen.has(x.id)));
@@ -2725,6 +2736,7 @@ function threadHtml(t,full){
     <h4>${esc(t.title)}</h4>
     ${t.summary?`<div><b>מה קרה:</b> ${nNum(t.summary)}</div>`:''}
     ${t.now?`<div class="tq" style="border-right:3px solid #3b82f6">📍 <b>איפה זה עומד עכשיו:</b> ${nNum(t.now)}</div>`:''}
+    ${full&&(t.explain||[]).length?`<details class="texp"><summary>📚 הסבר מההתחלה – מה זה, ולמה זה קשור לבורסה</summary>${t.explain.map(x=>`<div class="tq">${x.h?`<b>${esc(x.h)}</b><br>`:''}${nNum(x.p||'')}</div>`).join('')}</details>`:''}
     ${full&&(t.watch||[]).length?`<div class="lab" style="margin-top:8px">❓ מה מחכים לו – ומה המצב</div>${t.watch.map(w=>`<div class="tq">${TQ_IC[w.st]||'⏳'} <b>${esc(w.q)}</b><div>${nNum(w.a)}</div></div>`).join('')}`:''}
     ${full&&ups.length?`<div class="lab" style="margin-top:8px">🗓️ מה קרה לאורך הדרך</div>${ups.map(u=>`<div class="tl"><span class="hd">${fd(u.date)}</span> ${nNum(u.t)}</div>`).join('')}`:''}
     ${full&&(t.src||[]).length?`<div class="src" style="margin-top:6px">${t.src.map(c=>`<a dir="auto" href="${esc(safeU(c.u))}" target="_blank" rel="noopener">${esc(c.t)}</a>`).join(' · ')}</div>`:''}
@@ -2744,6 +2756,33 @@ function renderSymNews(){
     :`<p class="hint">עוד לא היו חדשות על הנכס הזה מאז שהאפליקציה התחילה לכתוב חדשות. מעכשיו העדכון היומי יבדוק גם אותו.</p>`;
   el.innerHTML=h; el.classList.remove('hidden');
   el.querySelectorAll('.snrow').forEach(r=>r.onclick=()=>{ const it=(NEWS.items||[]).find(x=>x.id===r.dataset.id); if(it) r.outerHTML=newsItemHtml(it,true); });
+}
+/* ---------- 💱 dollar–shekel (auto.json "fx", from the daily updater) + the rate/currency stories (threads with "panel":"macro") ---------- */
+function fxInfo(){ const f=AUTO&&AUTO.fx; if(!f||!(f.usdils>1)) return null; const H=Array.isArray(f.hist)?f.hist.filter(v=>Array.isArray(v)&&v[1]>0):[];
+  const back=n=>{ if(!H.length) return null; const d=addDays(f.d||H[H.length-1][0],-n); let r=null; H.forEach(v=>{ if(v[0]<=d) r=v; }); return r; };
+  const ago=(n)=>{ const r=back(n); return r?(f.usdils/r[1]-1)*100:null; };
+  return {r:f.usdils,d:f.d,pct:f.pct!=null?f.pct:(f.prev?(f.usdils/f.prev-1)*100:null),m1:ago(30),m6:ago(182),y1:ago(365),lo:H.length?H.reduce((m,v)=>v[1]<m[1]?v:m):null,hi:H.length?H.reduce((m,v)=>v[1]>m[1]?v:m):null}; }
+function updateFxLbl(){ const x=fxInfo(); if(x) $('fxLbl').innerHTML=`דולר <bdi dir="ltr">${x.r.toFixed(3)}</bdi> ₪`; }
+function renderMacro(){
+  updateFxLbl(); const x=fxInfo();
+  const sg=n=>n==null||isNaN(n)?'—':`<b dir="ltr" class="${n>=0?'up':'down'}">${n>=0?'+':''}${n.toFixed(1)}%</b>`;
+  let h='';
+  if(x){
+    h+=`<div class="hrow" style="border-right-color:#22c55e"><div class="hd">💵 דולר אחד עולה עכשיו (נכון ל־${fd(x.d)})</div><div class="fxbig">₪${x.r.toFixed(3)}</div>
+      <div class="kv" style="margin-top:6px">
+      ${x.pct!=null?`<div class="r"><span>ביום המסחר האחרון</span><span>${sg(x.pct)}</span></div>`:''}
+      ${x.m1!=null?`<div class="r"><span>בחודש האחרון</span><span>${sg(x.m1)}</span></div>`:''}
+      ${x.m6!=null?`<div class="r"><span>בחצי השנה האחרונה</span><span>${sg(x.m6)}</span></div>`:''}
+      ${x.y1!=null?`<div class="r"><span>בשנה האחרונה</span><span>${sg(x.y1)}</span></div>`:''}
+      ${x.lo&&x.hi?`<div class="r"><span>הכי זול / הכי יקר בתקופה</span><span><bdi dir="ltr">₪${x.lo[1].toFixed(3)}</bdi> (${fd(x.lo[0])}) · <bdi dir="ltr">₪${x.hi[1].toFixed(3)}</bdi> (${fd(x.hi[0])})</span></div>`:''}
+      </div>
+      <p class="hint" style="margin:6px 0 0">פלוס = הדולר התחזק (השקל נחלש). מינוס = השקל התחזק. המניות שלך נסחרות בדולרים, ולכן דולר חזק מגדיל את השווי שלהן בשקלים – גם אם המניה עצמה לא זזה, ולהפך.</p></div>`;
+    const H=(S.holdings||[]).filter(h=>h&&h.qty>0&&!isTA(h.sym)); let tot=0; H.forEach(h=>{ const P=holdPrice(h.sym); if(P) tot+=P.p*h.qty; });
+    if(tot>0) h+=`<div class="hrow" style="border-right-color:#3b82f6"><b class="t">💼 המניות שלך בשקלים</b><div>שווי בדולרים: <bdi dir="ltr">$${tot.toFixed(2)}</bdi> · בשקלים: <bdi dir="ltr">₪${(tot*x.r).toFixed(2)}</bdi></div>${x.m1!=null?`<div class="hint">רק משינוי השער בחודש האחרון (${x.m1>=0?'+':''}${x.m1.toFixed(1)}%), השווי בשקלים ${x.m1>=0?'עלה':'ירד'} בכ־₪${Math.abs(tot*x.r*(1-1/(1+x.m1/100))).toFixed(2)}.</div>`:''}</div>`;
+  } else h+='<p class="hint">שער הדולר עוד לא נטען (הוא מתעדכן כמה פעמים ביום).</p>';
+  $('fxBox').innerHTML=h;
+  const T=((NEWS&&NEWS.threads)||[]).filter(t=>t.panel==='macro').sort((a,b)=>(a.status==='closed')-(b.status==='closed'));
+  $('macroThreads').innerHTML=T.length?`<div class="panel">${T.map(t=>threadHtml(t,true)).join('')}</div>`:'';
 }
 function renderThreadsInNews(){
   const T=((NEWS&&NEWS.threads)||[]).filter(t=>t.status!=='closed').sort((a,b)=>String(b.updated||'').localeCompare(String(a.updated||'')));
@@ -2950,7 +2989,7 @@ function renderHold(){
     if(h.buy>0&&!h.buyAuto){ const pU=toUSD(h.buy*h.qty,h.sym); if(pU!=null){ paid+=pU; paidN++; } } // real purchases only (not automatic start prices)
     return {h,P,val,vU}; }).sort((a,b)=>(b.vU||0)-(a.vU||0));
   const dayPct=dayBase?day/dayBase*100:null, pl=costVal-cost;
-  $('holdSum').innerHTML=H.length?`<div>שווי כולל עכשיו</div><div class="big">${wait===H.length?'—':usd(tot)}</div>
+  $('holdSum').innerHTML=H.length?`<div>שווי כולל עכשיו</div><div class="big">${wait===H.length?'—':usd(tot)}</div>${tot&&fxILS()?`<div class="hint">בשקלים: <bdi dir="ltr">₪${(tot*fxILS()).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}</bdi> (דולר = ₪${fxILS().toFixed(3)})</div>`:''}
     ${dayBase?`<div>היום: <b class="ltr ${day>=0?'up':'down'}">${sUsd(day)}${dayPct!=null?' ('+pct(dayPct)+')':''}</b></div>`:''}
     ${paid?`<div>סך הכול קניתי ב־<b class="ltr">${usd(paid)}</b>${paidN<H.length?` <span class="hint">– רק ${paidN===1?'מניה אחת':paidN+' מניות'} עם מחיר קנייה אמיתי</span>`:''}</div>`:''}
     ${cost?`<div>רווח/הפסד מאז הקנייה (או ההתחלה): <b class="ltr ${pl>=0?'up':'down'}">${sUsd(pl)} (${pct(pl/cost*100)})</b>${noBuy?` <span class="hint">– רק על ${H.length-noBuy===1?'מניה אחת':(H.length-noBuy)+' מניות'} עם מחיר קנייה</span>`:''}</div>`:''}

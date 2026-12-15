@@ -401,10 +401,19 @@ def usq_part(old):
 
 def fx_part(old):
     try:
-        r = yahoo_chart('ILS=X', '1mo'); q = r['indicators']['quote'][0]; ts = r.get('timestamp') or []
+        r = yahoo_chart('ILS=X', '2y'); q = r['indicators']['quote'][0]; ts = r.get('timestamp') or []
         pts = [(t, c) for t, c in zip(ts, q['close']) if c]
+        hist = []
+        for t, c in pts:
+            d = dt.datetime.fromtimestamp(t, dt.timezone.utc).strftime('%Y-%m-%d')
+            if hist and hist[-1][0] == d: hist[-1] = [d, round(c, 4)]
+            else: hist.append([d, round(c, 4)])
+        m = r.get('meta', {}); live = m.get('regularMarketPrice')
         t, c = pts[-1]
-        return {'usdils': round(c, 4), 'd': dt.datetime.fromtimestamp(t, dt.timezone.utc).strftime('%Y-%m-%d')}, []
+        if live and live > 1: c = live  # the newest quote of the day
+        prev = hist[-2][1] if len(hist) >= 2 else None
+        return {'usdils': round(c, 4), 'd': dt.datetime.fromtimestamp(t, dt.timezone.utc).strftime('%Y-%m-%d'),
+                'prev': prev, 'pct': round(pct(prev, c), 2) if prev else None, 'hist': hist}, []
     except Exception as e: return old, [f'fx: {e}']
 
 # ---------------- main ----------------
