@@ -16,7 +16,11 @@
    "close": 47713.51,
    "chg": -1.62
   },
-  "vix": null,
+  "vix": {
+   "date": "2026-12-15",
+   "close": 25.4,
+   "chg": 3.21
+  },
   "oil": {
    "date": "2026-12-08",
    "close": 84.21,
@@ -724,97 +728,97 @@
  },
  "headlines": [
   {
-   "t": "Asian stocks extend selling as traders eye more rate hikes",
-   "u": "https://finance.yahoo.com/economy/policy/articles/asian-stocks-extend-selling-traders-023757545.html?.tsrc=rss",
+   "t": "Could the next stage of the AI boom see new leadership step up to the plate?",
+   "u": "https://finance.yahoo.com/video/could-the-next-stage-of-the-ai-boom-see-new-leadership-step-up-to-the-plate-152529523.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 16 Dec 2026 07:12:54 +0000"
+   "d": "Wed, 16 Dec 2026 15:25:29 +0000"
   },
   {
-   "t": "Jensen Huang's Affairs With Foreign Women Spark 'Blackmail' Fears in Congress as Nvidia Defends His Testimony",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/jensen-huangs-affairs-foreign-women-054359043.html?.tsrc=rss",
+   "t": "Wall Street's December nightmare: What investors should do next",
+   "u": "https://finance.yahoo.com/video/wall-streets-december-nightmare-what-investors-should-do-next-152325158.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 16 Dec 2026 05:43:59 +0000"
+   "d": "Wed, 16 Dec 2026 15:23:25 +0000"
   },
   {
-   "t": "Nvidia vs. Micron: Which Artificial Intelligence (AI) Stock Is the Better Buy Right Now?",
-   "u": "https://www.fool.com/investing/2026/12/16/nvidia-vs-micron-which-artificial-intelligence-ai-stock-is-the-better-buy-right-now/?.tsrc=rss",
+   "t": "Apple's lead over No. 2 Alphabet hits a record $1.7 trillion as AI giants stumble",
+   "u": "https://finance.yahoo.com/markets/article/apples-lead-over-no-2-alphabet-hits-a-record-17-trillion-as-ai-giants-stumble-151358995.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 16 Dec 2026 05:20:02 +0000"
+   "d": "Wed, 16 Dec 2026 15:13:58 +0000"
   },
   {
-   "t": "Bank of America aggressively revamps Nvidia stock target for 2027",
-   "u": "https://www.thestreet.com/investing/stocks/bank-of-america-aggressively-cuts-nvidia-stock-target-for-2027?.tsrc=rss",
+   "t": "Nvidia has shed 51% of its market cap in just 49 trading sessions. What now?",
+   "u": "https://finance.yahoo.com/video/nvidia-has-shed-51-of-its-market-cap-in-just-49-trading-sessions-what-now-150708879.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 16 Dec 2026 05:03:00 +0000"
+   "d": "Wed, 16 Dec 2026 15:07:08 +0000"
   },
   {
-   "t": "Dow, S&P 500, Nasdaq Futures Climb Overnight After Steep Market Loss On Oil Plunge — SPY, NVDA, QQQ, ANT In Focus",
-   "u": "https://stocktwits.com/news-articles/markets/equity/dow-s-and-p-500-nasdaq-futures-climb-overnight-after-steep-market-loss-on-oil-plunge-spy-nvda-qqq-ant-in-focus/cN56xckRaR9?.tsrc=rss",
+   "t": "Nvidia Stock Faces Latest Ugly CEO Revelations",
+   "u": "https://finance.yahoo.com/m/f336fe9c-8f47-36b0-850c-5a225b8b595f/nvidia-stock-faces-latest.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 16 Dec 2026 04:50:25 +0000"
+   "d": "Wed, 16 Dec 2026 15:52:03 +0000"
   },
   {
-   "t": "Report: Nvidia CEO Jensen Huang admits to sex with more foreign nationals",
-   "u": "https://www.cnn.com/2026/12/15/business/video/nvidia-huang-congress-testimony?cid=external-feeds_iluminar_yahoo&.tsrc=rss",
+   "t": "Stock Market Today: Dow Falls, Salesforce Slides; Micron, Anthropic, Nvidia Rally (Live Coverage)",
+   "u": "https://finance.yahoo.com/m/e984e570-ded6-3ce1-bf95-659486a14b54/stock-market-today%3A-dow.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 16 Dec 2026 04:45:32 +0000"
+   "d": "Wed, 16 Dec 2026 15:34:54 +0000"
   },
   {
-   "t": "Nvidia Stock: Hold Your Breath and Sell. The Stock Could Drop to $100.",
-   "u": "https://finance.yahoo.com/m/4ab5ffdd-02e4-3c8f-b4ff-3aeb2c98834d/nvidia-stock%3A-hold-your.html?.tsrc=rss",
+   "t": "Barron’s just gave up on Nvidia. Is this the ultimate contrarian buy signal?",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/barron-just-gave-nvidia-ultimate-153051481.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 16 Dec 2026 04:30:00 +0000"
+   "d": "Wed, 16 Dec 2026 15:30:51 +0000"
   },
   {
-   "t": "Nvidia freeze hands China's AI chip market to Huawei, local rivals",
-   "u": "http://www.intellinews.com/nvidia-freeze-hands-chinas-ai-chip-market-to-huawei-local-rivals/?.tsrc=rss",
+   "t": "Off-peak power: British firm trains giant AI model on off peak GPU capacity",
+   "u": "https://finance.yahoo.com/technology/ai/articles/off-peak-power-british-firm-151500118.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 16 Dec 2026 04:21:26 +0000"
+   "d": "Wed, 16 Dec 2026 15:15:00 +0000"
   },
   {
-   "t": "Dow Jones Futures: Techs Signal Another Strong Open After Dow, Nvidia Hit New Lows",
-   "u": "https://finance.yahoo.com/m/b6d32695-5725-3fdd-affc-b5d61500670b/dow-jones-futures%3A-techs.html?.tsrc=rss",
+   "t": "Berkshire Hathaway Stock Hit Record Highs During the AI Sell-Off. Is It a Buy for 2027?",
+   "u": "https://www.fool.com/investing/2026/12/16/berkshire-hathaway-stock-hit-record-highs-during-the-ai-selloff-is-it-a-buy-for-2027/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 16 Dec 2026 04:09:47 +0000"
+   "d": "Wed, 16 Dec 2026 15:35:02 +0000"
   },
   {
-   "t": "Asia stocks dip as AI concerns, hawkish Fed outlook weigh",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/asia-stocks-dip-ai-concerns-040312597.html?.tsrc=rss",
+   "t": "Did Oracle Just Save the AI Trade?",
+   "u": "https://www.fool.com/investing/2026/12/16/did-oracle-just-save-the-ai-trade/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 16 Dec 2026 04:03:12 +0000"
+   "d": "Wed, 16 Dec 2026 15:35:02 +0000"
   },
   {
-   "t": "Morgan Stanley's Mike Wilson Says Buy the Dip as Fed Hawkishness Peaks",
-   "u": "https://beincrypto.com/morgan-stanley-wilson-buy-the-dip/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
+   "t": "BC-Most Active Stocks",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/bc-most-active-stocks-153023081.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 16 Dec 2026 04:00:00 +0000"
+   "d": "Wed, 16 Dec 2026 15:30:23 +0000"
   },
   {
-   "t": "Michael Burry Says 2027 Bear Market Warning ‘Sounds Familiarish’ — Jim Cramer Shares 3 Rules To Survive The Rout",
-   "u": "https://stocktwits.com/news-articles/markets/equity/michael-burry-2027-bear-market-warning-familiarish-jim-cramer-3-rules-survive-rout/cN56MA3RaRE?.tsrc=rss",
+   "t": "Apple Announced a Memory Deal With Micron. The Chipmaker's Stock is Soaring.",
+   "u": "https://www.ibtimes.com/micron-apple-memory-deal-us-production-3810950?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 16 Dec 2026 02:45:41 +0000"
+   "d": "Wed, 16 Dec 2026 15:14:43 +0000"
   },
   {
-   "t": "Global Equities Sentiment ‘A Lot Worse’ Than BofA Global Fund Manager Survey Indicates, Says Roundhill Investments’ Drew Pettit",
-   "u": "https://stocktwits.com/news-articles/markets/equity/global-equities-sentiment-a-lot-worse-than-bof-a-global-fund-manager-survey-indicates-says-roundhill-investments-drew-pettit/cN566OTRaRm?.tsrc=rss",
+   "t": "Is CAT Stock's Drop A Bargain Or A Warning?",
+   "u": "https://www.trefis.com/stock/cat/articles/635195/is-cat-stock-s-drop-a-bargain-or-a-warning/2026-12-16?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 16 Dec 2026 06:51:45 +0000"
+   "d": "Wed, 16 Dec 2026 15:07:52 +0000"
   },
   {
-   "t": "2 Monster AI Stocks Down Nearly 40% to Buy in the Market Sell-Off Before 2027",
-   "u": "https://www.fool.com/investing/2026/12/16/2-monster-ai-stocks-down-nearly-40-to-buy-in-the-market-sell-off-before-2027/?.tsrc=rss",
+   "t": "Oracle Stock Jumped 10% To $108. Its Last 10 Big Jumps All Faded. Will This One?",
+   "u": "https://www.trefis.com/stock/orcl/articles/635097/oracle-stock-jumped-10-to-108-its-last-10-big-jumps-all-faded-will-this-one/2026-12-16?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 16 Dec 2026 05:59:01 +0000"
+   "d": "Wed, 16 Dec 2026 15:54:47 +0000"
   },
   {
-   "t": "At 61, She Put $200,000 Into Gold. Five Years Later, the 66-Year-Old Retiree Has About $409,000, About $89,000 More Than an S&P 500 Fund Made",
-   "u": "https://247wallst.com/personal-finance/2026/12/15/at-61-she-put-200000-into-gold-five-years-later-the-66-year-old-retiree-has-about-409000-about-89000-more-than-an-sp-500-fund-made/?.tsrc=rss",
+   "t": "Coinbase Adds 11 BlackRock ETFs to Its Tokenized Stock Offering",
+   "u": "https://www.cryptoprowl.com/releases/coinbase-adds-11-blackrock-etfs-to-its-tokenized-stock-offering-8415?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 16 Dec 2026 04:23:00 +0000"
+   "d": "Wed, 16 Dec 2026 15:53:00 +0000"
   }
  ],
- "run": "2026-12-16T07:22Z",
+ "run": "2026-12-16T16:14Z",
  "errors": [
   "sec tickers: HTTP Error 403: Forbidden (https://www.sec.gov/files/company_tickers.json)",
   "sec AMAT: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0000006951.json)",
@@ -843,21 +847,15 @@
  "tase": {
   "ELAL.TA": {
    "cur": "ILS",
-   "d": "2026-12-15",
-   "close": 21.59,
-   "prev": 22.2,
-   "chg": -0.61,
-   "pct": -2.75,
-   "high": 22.24,
-   "low": 21.32,
-   "t": "2026-12-15T15:29Z",
+   "d": "2026-12-16",
+   "close": 21.57,
+   "prev": 21.59,
+   "chg": -0.02,
+   "pct": -0.09,
+   "high": 22.23,
+   "low": 21.33,
+   "t": "2026-12-16T15:25Z",
    "hist": [
-    [
-     "2021-12-15",
-     1.9254,
-     1.9617,
-     1.9152
-    ],
     [
      "2021-12-16",
      1.8994,
@@ -7025,19 +7023,25 @@
      21.59,
      22.24,
      21.32
+    ],
+    [
+     "2026-12-16",
+     21.57,
+     22.23,
+     21.33
     ]
    ]
   },
   "ISRG.TA": {
    "cur": "ILS",
-   "d": "2026-12-15",
-   "close": 1.698,
-   "prev": 1.7,
-   "chg": -0.002,
-   "pct": -0.12,
-   "high": 1.748,
-   "low": 1.67,
-   "t": "2026-12-15T15:24Z",
+   "d": "2026-12-16",
+   "close": 1.686,
+   "prev": 1.698,
+   "chg": -0.012,
+   "pct": -0.71,
+   "high": 1.739,
+   "low": 1.678,
+   "t": "2026-12-16T15:24Z",
    "hist": [
     [
      "2022-06-27",
@@ -12576,15 +12580,21 @@
      1.698,
      1.748,
      1.67
+    ],
+    [
+     "2026-12-16",
+     1.686,
+     1.739,
+     1.678
     ]
    ]
   }
  },
  "fx": {
-  "usdils": 3.3909,
+  "usdils": 3.3876,
   "d": "2026-12-16",
   "prev": 3.3341,
-  "pct": 1.7,
+  "pct": 1.6,
   "hist": [
    [
     "2024-12-16",
@@ -14656,20 +14666,20 @@
    ],
    [
     "2026-12-16",
-    3.3909
+    3.3876
    ]
   ]
  },
  "usq": {
   "COHR": {
-   "d": "2026-12-15",
-   "close": 251.19,
-   "prev": 252.12,
-   "chg": -0.93,
-   "pct": -0.37,
-   "high": 263.99,
-   "low": 246.3701,
-   "t": "2026-12-15T21:00Z",
+   "d": "2026-12-16",
+   "close": 248.67,
+   "prev": 251.19,
+   "chg": -2.52,
+   "pct": -1.0,
+   "high": 267.43,
+   "low": 247.5,
+   "t": "2026-12-16T16:15Z",
    "hist": [
     [
      "2024-12-16",
@@ -17675,19 +17685,25 @@
      "2026-12-15",
      251.19,
      263.99,
-     246.3701
+     246.37
+    ],
+    [
+     "2026-12-16",
+     248.67,
+     267.43,
+     247.5
     ]
    ]
   },
   "BEC": {
-   "d": "2026-12-15",
-   "close": 5.26,
-   "prev": 5.17,
-   "chg": 0.09,
-   "pct": 1.74,
-   "high": 5.55,
-   "low": 5.25,
-   "t": "2026-12-15T20:56Z",
+   "d": "2026-12-16",
+   "close": 5.772,
+   "prev": 5.26,
+   "chg": 0.512,
+   "pct": 9.73,
+   "high": 5.98,
+   "low": 5.5775,
+   "t": "2026-12-16T15:45Z",
    "hist": [
     [
      "2026-06-30",
@@ -18395,19 +18411,25 @@
      "2026-12-15",
      5.26,
      5.55,
-     5.25
+     5.22
+    ],
+    [
+     "2026-12-16",
+     5.772,
+     5.98,
+     5.5775
     ]
    ]
   },
   "BE": {
-   "d": "2026-12-15",
-   "close": 178.16,
-   "prev": 176.65,
-   "chg": 1.51,
-   "pct": 0.85,
-   "high": 184.55,
-   "low": 177.22,
-   "t": "2026-12-15T21:00Z",
+   "d": "2026-12-16",
+   "close": 185.555,
+   "prev": 178.16,
+   "chg": 7.395,
+   "pct": 4.15,
+   "high": 191.57,
+   "low": 182.3,
+   "t": "2026-12-16T16:15Z",
    "hist": [
     [
      "2024-12-16",
@@ -21414,6 +21436,12 @@
      178.16,
      184.55,
      177.22
+    ],
+    [
+     "2026-12-16",
+     185.555,
+     191.57,
+     182.3
     ]
    ]
   }
