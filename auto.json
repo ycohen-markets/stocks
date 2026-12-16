@@ -1,35 +1,31 @@
 {
  "market": {
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "sp": {
-   "date": "2026-12-14",
-   "close": 6984.58,
-   "chg": -1.15
+   "date": "2026-12-15",
+   "close": 6893.46,
+   "chg": -1.3
   },
   "nq": {
-   "date": "2026-12-14",
-   "close": 23308.75,
-   "chg": -1.18
+   "date": "2026-12-15",
+   "close": 23106.43,
+   "chg": -0.87
   },
   "dw": {
-   "date": "2026-12-14",
-   "close": 48499.55,
-   "chg": -1.01
+   "date": "2026-12-15",
+   "close": 47713.51,
+   "chg": -1.62
   },
-  "vix": {
-   "date": "2026-12-14",
-   "close": 24.61,
-   "chg": 5.85
-  },
+  "vix": null,
   "oil": {
    "date": "2026-12-08",
    "close": 84.21,
    "chg": 0.75
   },
   "btc": {
-   "date": "2026-12-14",
-   "close": 45515.04,
-   "chg": -0.41
+   "date": "2026-12-15",
+   "close": 44470.97,
+   "chg": 0.53
   },
   "dramatic": [],
   "past": null,
@@ -728,97 +724,97 @@
  },
  "headlines": [
   {
-   "t": "Dow Jones Futures: Dow, Nvidia Hit New Lows; Anthropic, SpaceX, Cloudflare Rise",
-   "u": "https://finance.yahoo.com/m/b6d32695-5725-3fdd-affc-b5d61500670b/dow-jones-futures%3A-dow%2C.html?.tsrc=rss",
+   "t": "Asian stocks extend selling as traders eye more rate hikes",
+   "u": "https://finance.yahoo.com/economy/policy/articles/asian-stocks-extend-selling-traders-023757545.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 15 Dec 2026 23:41:39 +0000"
+   "d": "Wed, 16 Dec 2026 07:12:54 +0000"
   },
   {
-   "t": "These 2 Stocks Were the Best of the “Magnificent Seven” in 2026. Can They Do It Again in 2027?",
-   "u": "https://www.fool.com/investing/2026/12/15/these-2-stocks-were-the-best-of-the-magnificent-seven-in-2026-can-they-do-it-again-in-2027/?.tsrc=rss",
+   "t": "Jensen Huang's Affairs With Foreign Women Spark 'Blackmail' Fears in Congress as Nvidia Defends His Testimony",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/jensen-huangs-affairs-foreign-women-054359043.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 15 Dec 2026 23:35:02 +0000"
+   "d": "Wed, 16 Dec 2026 05:43:59 +0000"
   },
   {
-   "t": "Nvidia investors may be mistaking a warning for an opportunity",
-   "u": "https://www.thestreet.com/investing/nvidia-record-low-valuation-trap?.tsrc=rss",
+   "t": "Nvidia vs. Micron: Which Artificial Intelligence (AI) Stock Is the Better Buy Right Now?",
+   "u": "https://www.fool.com/investing/2026/12/16/nvidia-vs-micron-which-artificial-intelligence-ai-stock-is-the-better-buy-right-now/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 15 Dec 2026 23:33:00 +0000"
+   "d": "Wed, 16 Dec 2026 05:20:02 +0000"
   },
   {
-   "t": "Brazil, Canada and Mexico Are Starting Their Own Trade Club",
-   "u": "https://app.moby.co/home/news/news-2-brazil-canada-and-mexico-are-starting-their-own-trade-club?utm_source=yahoo_finance&utm_medium=rss&.tsrc=rss",
+   "t": "Bank of America aggressively revamps Nvidia stock target for 2027",
+   "u": "https://www.thestreet.com/investing/stocks/bank-of-america-aggressively-cuts-nvidia-stock-target-for-2027?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 15 Dec 2026 23:23:43 +0000"
+   "d": "Wed, 16 Dec 2026 05:03:00 +0000"
   },
   {
-   "t": "Vanguard Split 5 of Its ETFs in April. Will Its S&P 500 Fund Be Next?",
-   "u": "https://www.fool.com/investing/2026/12/15/vanguard-split-5-of-its-etfs-in-april-will-its-s-and-p-500-fund-be-next/?.tsrc=rss",
+   "t": "Dow, S&P 500, Nasdaq Futures Climb Overnight After Steep Market Loss On Oil Plunge — SPY, NVDA, QQQ, ANT In Focus",
+   "u": "https://stocktwits.com/news-articles/markets/equity/dow-s-and-p-500-nasdaq-futures-climb-overnight-after-steep-market-loss-on-oil-plunge-spy-nvda-qqq-ant-in-focus/cN56xckRaR9?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 15 Dec 2026 22:58:02 +0000"
+   "d": "Wed, 16 Dec 2026 04:50:25 +0000"
   },
   {
-   "t": "Stock Market Today, Dec. 15: Pfizer Falls After Issuing 2027 Guidance Below Wall Street Estimates",
-   "u": "https://www.fool.com/coverage/stock-market-today/2026/12/15/stock-market-today-dec-15-pfizer-falls-after-issuing-2027-guidance-below-wall-street-estimates/?.tsrc=rss",
+   "t": "Report: Nvidia CEO Jensen Huang admits to sex with more foreign nationals",
+   "u": "https://www.cnn.com/2026/12/15/business/video/nvidia-huang-congress-testimony?cid=external-feeds_iluminar_yahoo&.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 15 Dec 2026 22:58:02 +0000"
+   "d": "Wed, 16 Dec 2026 04:45:32 +0000"
   },
   {
-   "t": "Nvidia Suspends China Shipments of Four Chips Still Cleared for Export",
-   "u": "https://www.cryptoprowl.com/releases/nvidia-suspends-china-shipments-of-four-chips-still-cleared-for-export-8403?.tsrc=rss",
+   "t": "Nvidia Stock: Hold Your Breath and Sell. The Stock Could Drop to $100.",
+   "u": "https://finance.yahoo.com/m/4ab5ffdd-02e4-3c8f-b4ff-3aeb2c98834d/nvidia-stock%3A-hold-your.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 15 Dec 2026 22:46:00 +0000"
+   "d": "Wed, 16 Dec 2026 04:30:00 +0000"
   },
   {
-   "t": "Barron’s Market Outlook and Top 10 Stocks for 2027",
-   "u": "https://finance.yahoo.com/m/b4638682-d9c3-38db-9f74-e58367a8d726/barron%E2%80%99s-market-outlook-and.html?.tsrc=rss",
+   "t": "Nvidia freeze hands China's AI chip market to Huawei, local rivals",
+   "u": "http://www.intellinews.com/nvidia-freeze-hands-chinas-ai-chip-market-to-huawei-local-rivals/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 15 Dec 2026 22:39:00 +0000"
+   "d": "Wed, 16 Dec 2026 04:21:26 +0000"
   },
   {
-   "t": "Stock Market Today, Dec. 15: Oracle's Gains Aren't Enough to Overcome Sticky Inflation Data",
-   "u": "https://www.fool.com/coverage/stock-market-today/2026/12/15/stock-market-today-dec-15-oracle-s-surge-isn-t-enough-to-overcome-sticky-inflation-data/?.tsrc=rss",
+   "t": "Dow Jones Futures: Techs Signal Another Strong Open After Dow, Nvidia Hit New Lows",
+   "u": "https://finance.yahoo.com/m/b6d32695-5725-3fdd-affc-b5d61500670b/dow-jones-futures%3A-techs.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 15 Dec 2026 22:38:17 +0000"
+   "d": "Wed, 16 Dec 2026 04:09:47 +0000"
   },
   {
-   "t": "Dow turns red for 2026 as AI anxieties hammer stock market",
-   "u": "https://nypost.com/2026/12/15/business/dow-turns-red-for-2026-as-ai-anxieties-hammer-stock-market/?.tsrc=rss",
+   "t": "Asia stocks dip as AI concerns, hawkish Fed outlook weigh",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/asia-stocks-dip-ai-concerns-040312597.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 15 Dec 2026 22:30:58 +0000"
+   "d": "Wed, 16 Dec 2026 04:03:12 +0000"
   },
   {
-   "t": "BC-Select Stock Indices",
-   "u": "https://finance.yahoo.com/markets/world-indices/articles/bc-select-stock-indices-223013723.html?.tsrc=rss",
+   "t": "Morgan Stanley's Mike Wilson Says Buy the Dip as Fed Hawkishness Peaks",
+   "u": "https://beincrypto.com/morgan-stanley-wilson-buy-the-dip/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 15 Dec 2026 22:30:13 +0000"
+   "d": "Wed, 16 Dec 2026 04:00:00 +0000"
   },
   {
-   "t": "Oppenheimer makes a bold call on S&P 500 heading into 2027",
-   "u": "https://www.thestreet.com/investing/stocks/oppenheimer-makes-a-bold-call-on-sp-500-heading-into-2027-8500?.tsrc=rss",
+   "t": "Michael Burry Says 2027 Bear Market Warning ‘Sounds Familiarish’ — Jim Cramer Shares 3 Rules To Survive The Rout",
+   "u": "https://stocktwits.com/news-articles/markets/equity/michael-burry-2027-bear-market-warning-familiarish-jim-cramer-3-rules-survive-rout/cN56MA3RaRE?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 15 Dec 2026 23:17:00 +0000"
+   "d": "Wed, 16 Dec 2026 02:45:41 +0000"
   },
   {
-   "t": "Congress looks unlikely to pass annual defense bill this year, leaving chip restrictions and other business provisions in limbo",
-   "u": "https://finance.yahoo.com/markets/article/congress-looks-unlikely-to-pass-annual-defense-bill-this-year-leaving-chip-restrictions-and-other-business-provisions-in-limbo-231357923.html?.tsrc=rss",
+   "t": "Global Equities Sentiment ‘A Lot Worse’ Than BofA Global Fund Manager Survey Indicates, Says Roundhill Investments’ Drew Pettit",
+   "u": "https://stocktwits.com/news-articles/markets/equity/global-equities-sentiment-a-lot-worse-than-bof-a-global-fund-manager-survey-indicates-says-roundhill-investments-drew-pettit/cN566OTRaRm?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 15 Dec 2026 23:13:57 +0000"
+   "d": "Wed, 16 Dec 2026 06:51:45 +0000"
   },
   {
-   "t": "The Buffett Indicator Is Near Its Highest Level in History. Does That Mean a Stock Market Crash Is Coming in 2027?",
-   "u": "https://www.fool.com/investing/2026/12/15/the-buffett-indicator-is-near-its-highest-level-in-history-does-that-mean-a-stock-market-crash-is-coming-in-2027/?.tsrc=rss",
+   "t": "2 Monster AI Stocks Down Nearly 40% to Buy in the Market Sell-Off Before 2027",
+   "u": "https://www.fool.com/investing/2026/12/16/2-monster-ai-stocks-down-nearly-40-to-buy-in-the-market-sell-off-before-2027/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 15 Dec 2026 22:58:02 +0000"
+   "d": "Wed, 16 Dec 2026 05:59:01 +0000"
   },
   {
-   "t": "Is Costco (COST)’s Premium Price Tag Still Worth Paying?",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/costco-cost-premium-price-tag-225320310.html?.tsrc=rss",
+   "t": "At 61, She Put $200,000 Into Gold. Five Years Later, the 66-Year-Old Retiree Has About $409,000, About $89,000 More Than an S&P 500 Fund Made",
+   "u": "https://247wallst.com/personal-finance/2026/12/15/at-61-she-put-200000-into-gold-five-years-later-the-66-year-old-retiree-has-about-409000-about-89000-more-than-an-sp-500-fund-made/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 15 Dec 2026 22:53:20 +0000"
+   "d": "Wed, 16 Dec 2026 04:23:00 +0000"
   }
  ],
- "run": "2026-12-15T23:56Z",
+ "run": "2026-12-16T07:22Z",
  "errors": [
   "sec tickers: HTTP Error 403: Forbidden (https://www.sec.gov/files/company_tickers.json)",
   "sec AMAT: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0000006951.json)",
@@ -12585,10 +12581,10 @@
   }
  },
  "fx": {
-  "usdils": 3.3906,
-  "d": "2026-12-15",
-  "prev": 3.3216,
-  "pct": 2.08,
+  "usdils": 3.3909,
+  "d": "2026-12-16",
+  "prev": 3.3341,
+  "pct": 1.7,
   "hist": [
    [
     "2024-12-16",
@@ -14656,7 +14652,11 @@
    ],
    [
     "2026-12-15",
-    3.3906
+    3.3341
+   ],
+   [
+    "2026-12-16",
+    3.3909
    ]
   ]
  },
