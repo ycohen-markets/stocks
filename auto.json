@@ -1,25 +1,25 @@
 {
  "market": {
-  "date": "2026-12-16",
+  "date": "2026-12-18",
   "sp": {
-   "date": "2026-12-16",
-   "close": 6974.08,
-   "chg": 1.17
+   "date": "2026-12-18",
+   "close": 7301.33,
+   "chg": 1.46
   },
   "nq": {
-   "date": "2026-12-16",
-   "close": 23448.5,
-   "chg": 1.48
+   "date": "2026-12-18",
+   "close": 24888.18,
+   "chg": 1.92
   },
   "dw": {
-   "date": "2026-12-16",
-   "close": 47916.42,
-   "chg": 0.43
+   "date": "2026-12-18",
+   "close": 49574.63,
+   "chg": 1.23
   },
   "vix": {
-   "date": "2026-12-16",
-   "close": 23.77,
-   "chg": -6.42
+   "date": "2026-12-18",
+   "close": 17.39,
+   "chg": -14.67
   },
   "oil": {
    "date": "2026-12-15",
@@ -27,31 +27,13 @@
    "chg": -1.84
   },
   "btc": {
-   "date": "2026-12-16",
-   "close": 44770.85,
-   "chg": 1.79
+   "date": "2026-12-18",
+   "close": 47045.29,
+   "chg": 2.95
   },
   "dramatic": [],
   "past": null,
   "history": [
-   {
-    "date": "2025-11-13",
-    "dir": "down",
-    "sp": -1.66,
-    "nq": -2.29,
-    "dw": -1.65,
-    "vix": 20.0,
-    "why": [
-     "sp",
-     "nq"
-    ],
-    "after": {
-     "d1": -0.05,
-     "w1": -2.95,
-     "m1": 1.17,
-     "m3": 1.57
-    }
-   },
    {
     "date": "2025-11-20",
     "dir": "down",
@@ -508,7 +490,8 @@
     "after": {
      "d1": -0.0,
      "w1": -1.04,
-     "m1": -0.67
+     "m1": -0.67,
+     "m3": -5.97
     }
    },
    {
@@ -722,106 +705,121 @@
      "vix"
     ],
     "after": {
-     "d1": 0.28
+     "d1": 0.28,
+     "w1": 2.13
+    }
+   },
+   {
+    "date": "2026-12-17",
+    "dir": "up",
+    "sp": 3.19,
+    "nq": 4.14,
+    "dw": 2.21,
+    "vix": 20.38,
+    "why": [
+     "sp",
+     "nq"
+    ],
+    "after": {
+     "d1": 1.46
     }
    }
   ]
  },
  "headlines": [
   {
-   "t": "NinjaTrader plans more single-stock perps as Nvidia leads early demand",
-   "u": "https://finance.yahoo.com/markets/options/articles/ninjatrader-plans-more-single-stock-161001065.html?.tsrc=rss",
+   "t": "History Says This Simple Investing Strategy Is the Best Way to Survive a Bear Market or Recession",
+   "u": "https://www.fool.com/investing/2026/12/21/history-says-this-simple-investing-strategy-best-way-survive-bear-market-recession/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Mon, 21 Dec 2026 16:10:01 +0000"
+   "d": "Tue, 22 Dec 2026 02:20:02 +0000"
   },
   {
-   "t": "Is the “AI trade” now just the Anthropic trade?",
-   "u": "https://www.fool.com/investing/2026/12/21/is-the-ai-trade-now-just-the-anthropic-trade/?.tsrc=rss",
+   "t": "Broadcom To Lead The Next Big Wave Of AI Chips After Nvidia, Says Morningstar — Here Are 4 Other Stock Picks For 2027",
+   "u": "https://stocktwits.com/news-articles/markets/equity/2027-stocks-to-watch-avgo-lhx-clx-lpla-dvn-morningstar/cNdWCu6RaEo?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Mon, 21 Dec 2026 15:54:02 +0000"
+   "d": "Tue, 22 Dec 2026 02:15:43 +0000"
   },
   {
-   "t": "Lutnick Says Nvidia Could Face “Huge Amounts of Money” in Fines if Its Customer Vetting Failed. Now Senators Want Its Chairman and Top Lawyer to Testify",
-   "u": "https://247wallst.com/investing/2026/12/21/lutnick-says-nvidia-could-face-huge-amounts-of-money-in-fines-if-its-customer-vetting-failed-now-senators-want-its-chairman-and-top-lawyer-to-testify/?.tsrc=rss",
+   "t": "Buffett Named Vanguard for His 90/10 Plan. 2 iShares ETFs Do It for $180 a Year on $500,000",
+   "u": "https://247wallst.com/investing/etf/2026/12/21/buffett-named-vanguard-for-his-90-10-plan-2-ishares-etfs-do-it-for-180-a-year-on-500000/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Mon, 21 Dec 2026 15:51:54 +0000"
+   "d": "Tue, 22 Dec 2026 02:03:57 +0000"
   },
   {
-   "t": "Own Nvidia? Watch The Investigations, Not China",
-   "u": "https://www.trefis.com/stock/nvda/articles/637126/own-nvidia-watch-the-investigations-not-china/2026-12-21?.tsrc=rss",
+   "t": "Here's What I'm Doing to Prepare for the Next Bear Market",
+   "u": "https://www.fool.com/investing/2026/12/21/here-s-what-i-m-doing-to-prepare-for-the-next-bear-market/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Mon, 21 Dec 2026 15:50:11 +0000"
+   "d": "Tue, 22 Dec 2026 01:43:02 +0000"
   },
   {
-   "t": "What Sent Rubrik Stock Higher On Friday?",
-   "u": "https://www.trefis.com/stock/rbrk/articles/637129/what-sent-rubrik-stock-higher-on-friday/2026-12-21?.tsrc=rss",
+   "t": "Nvidia faces uncertain future as Senate targets AI exports",
+   "u": "https://www.thestreet.com/investing/nvidia-senate-ai-chip-exports?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Mon, 21 Dec 2026 15:40:05 +0000"
+   "d": "Tue, 22 Dec 2026 01:37:00 +0000"
   },
   {
-   "t": "Dan Niles Dumps Nvidia Stock and Warns of $8.4 Billion in AI Losses",
-   "u": "https://finance.yahoo.com/technology/ai/articles/dan-niles-dumps-nvidia-stock-153806580.html?.tsrc=rss",
+   "t": "Could Archer Aviation Near $3 Turn $1,000 Into $100,000 by 2036?",
+   "u": "https://www.fool.com/investing/2026/12/21/could-archer-aviation-near-usd3-turn-usd1-000-into-usd100-000-by-2036/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Mon, 21 Dec 2026 15:38:06 +0000"
+   "d": "Tue, 22 Dec 2026 01:20:02 +0000"
   },
   {
-   "t": "Chip-equipment stocks slide as House readies vote on Senate’s China chip bill",
-   "u": "https://finance.yahoo.com/technology/articles/chip-equipment-stocks-slide-house-153554075.html?.tsrc=rss",
+   "t": "The Biggest Risk to Nvidia Stock in 2027 Isn't AI Demand. It's Jensen Huang.",
+   "u": "https://www.fool.com/investing/2026/12/21/the-biggest-risk-to-nvidia-stock-in-2027-isn-t-ai-demand-it-s-jensen-huang/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Mon, 21 Dec 2026 15:35:54 +0000"
+   "d": "Tue, 22 Dec 2026 00:50:02 +0000"
   },
   {
-   "t": "Nvidia Stock Fell 50% in 10 Weeks. Here’s How Long It Could Take to Recover, According to History.",
-   "u": "https://www.fool.com/investing/2026/12/21/nvidia-stock-fell-50-how-long-it-could-take-to-recover-history/?.tsrc=rss",
+   "t": "U.S. stock futures steady after Wall St rises for 4th consecutive session",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/u-stock-futures-steady-wall-003856886.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Mon, 21 Dec 2026 15:35:01 +0000"
+   "d": "Tue, 22 Dec 2026 00:38:56 +0000"
   },
   {
-   "t": "Happy Anniversary?!?",
-   "u": "https://www.fool.com/investing/2026/12/21/happy-anniversary/?.tsrc=rss",
+   "t": "The detail missing from data-center builder's $45B pause",
+   "u": "https://www.thestreet.com/investing/nscale-missing-detail-anthropic-monarch-ai-data-center-pause?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Mon, 21 Dec 2026 16:02:16 +0000"
+   "d": "Tue, 22 Dec 2026 00:34:59 +0000"
   },
   {
-   "t": "BYD Just Sold Half a Million Vehicles in a Month. Here's the Bad News.",
-   "u": "https://www.fool.com/investing/2026/12/21/byd-sold-half-million-vehicles-in-month-the-bad-news/?.tsrc=rss",
+   "t": "S&P 500 Jumps For Fourth Session Amid A Resurgence In AI Rally — NVDA, ANT, DKNG, AMZN, UBER In Focus",
+   "u": "https://stocktwits.com/news-articles/markets/equity/s-and-p-500-jumps-for-fourth-session-amid-a-resurgence-in-ai-rally-nvda-ant-dkng-amzn-uber-in-focus/cNdWDooRaEV?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Mon, 21 Dec 2026 15:54:02 +0000"
+   "d": "Tue, 22 Dec 2026 00:17:46 +0000"
   },
   {
-   "t": "Anthropic stock sinks 10% on its first day in the Nasdaq-100",
-   "u": "https://finance.yahoo.com/technology/article/anthropic-stock-sinks-10-on-its-first-day-in-the-nasdaq-100-155354200.html?.tsrc=rss",
+   "t": "The SpaceX/Tesla Merger Is Off (For Now) and Microsoft Wants More AI Safety",
+   "u": "https://www.fool.com/investing/2026/12/21/the-spacex-tesla-merger-is-off-for-now-and-microsoft-wants-more-ai-safety/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Mon, 21 Dec 2026 15:53:54 +0000"
+   "d": "Tue, 22 Dec 2026 00:05:01 +0000"
   },
   {
-   "t": "Why Angel Studios Stock Popped Today",
-   "u": "https://www.fool.com/investing/2026/12/21/why-angel-studios-stock-popped-today/?.tsrc=rss",
+   "t": "Will Netflix Bounce Back in 2027? Hollywood Execs Think It's a Buy.",
+   "u": "https://www.fool.com/investing/2026/12/21/will-netflix-bounce-back-in-2027-hollywood-execs-think-it-s-a-buy/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Mon, 21 Dec 2026 15:50:48 +0000"
+   "d": "Tue, 22 Dec 2026 02:50:02 +0000"
   },
   {
-   "t": "Why Cars.com Stock Shot Higher Today",
-   "u": "https://www.fool.com/investing/2026/12/21/why-cars-com-stock-shot-higher-today/?.tsrc=rss",
+   "t": "Moonshot Unveils New AI Model With Focus on Speed, Affordability",
+   "u": "https://finance.yahoo.com/technology/ai/articles/moonshot-unveils-ai-model-focus-022130728.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Mon, 21 Dec 2026 15:50:33 +0000"
+   "d": "Tue, 22 Dec 2026 02:21:30 +0000"
   },
   {
-   "t": "What Matters Now For D-Wave Stock?",
-   "u": "https://www.trefis.com/stock/qbts/articles/637157/what-matters-now-for-d-wave-stock/2026-12-21?.tsrc=rss",
+   "t": "Is Alphabet Stock a Buy After Google's Gemini Tied Claude Opus on an AI Test at About a Third of the Cost?",
+   "u": "https://www.fool.com/investing/2026/12/21/is-alphabet-stock-a-buy-after-google-s-gemini-tied-claude-opus-on-an-ai-test-at-about-a-third-of-the-cost/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Mon, 21 Dec 2026 15:36:02 +0000"
+   "d": "Tue, 22 Dec 2026 01:43:02 +0000"
   },
   {
-   "t": "Elevance Turned $1,000 Into $891 in Five Years While the S&P 500 Reached $1,703",
-   "u": "https://247wallst.com/investing/2026/12/21/elevance-turned-1000-into-891-in-five-years-while-the-sp-500-reached-1703/?.tsrc=rss",
+   "t": "Why Beyond Meat Stock Skyrocketed by Almost 10% Today",
+   "u": "https://www.fool.com/investing/2026/12/21/why-beyond-meat-stock-skyrocketed-by-almost-10-today/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Mon, 21 Dec 2026 15:33:47 +0000"
+   "d": "Tue, 22 Dec 2026 01:14:40 +0000"
   }
  ],
- "run": "2026-12-21T16:27Z",
+ "run": "2026-12-22T03:32Z",
  "errors": [
-  "market: HTTP Error 403: Forbidden (https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2015-01-01)",
   "sec tickers: HTTP Error 403: Forbidden (https://www.sec.gov/files/company_tickers.json)",
   "sec AMAT: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0000006951.json)",
   "sec AMD: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0000002488.json)",
@@ -12617,10 +12615,10 @@
   }
  },
  "fx": {
-  "usdils": 3.3181,
-  "d": "2026-12-21",
-  "prev": 3.3317,
-  "pct": -0.41,
+  "usdils": 3.3205,
+  "d": "2026-12-22",
+  "prev": 3.3207,
+  "pct": -0.01,
   "hist": [
    [
     "2024-12-23",
@@ -14684,20 +14682,24 @@
    ],
    [
     "2026-12-21",
-    3.3181
+    3.3207
+   ],
+   [
+    "2026-12-22",
+    3.3205
    ]
   ]
  },
  "usq": {
   "COHR": {
    "d": "2026-12-21",
-   "close": 282.0059,
+   "close": 284.54,
    "prev": 293.34,
-   "chg": -11.3341,
-   "pct": -3.86,
-   "high": 293.13,
-   "low": 281.34,
-   "t": "2026-12-21T16:27Z",
+   "chg": -8.8,
+   "pct": -3.0,
+   "high": 293.17,
+   "low": 279.98,
+   "t": "2026-12-21T21:00Z",
    "hist": [
     [
      "2024-12-23",
@@ -17695,21 +17697,21 @@
     ],
     [
      "2026-12-21",
-     282.0059,
-     293.13,
-     281.34
+     284.54,
+     293.17,
+     279.98
     ]
    ]
   },
   "BEC": {
    "d": "2026-12-21",
-   "close": 6.9301,
+   "close": 7.17,
    "prev": 7.34,
-   "chg": -0.4099,
-   "pct": -5.58,
-   "high": 7.27,
-   "low": 6.9101,
-   "t": "2026-12-21T15:47Z",
+   "chg": -0.17,
+   "pct": -2.32,
+   "high": 7.5,
+   "low": 6.91,
+   "t": "2026-12-21T20:58Z",
    "hist": [
     [
      "2026-06-30",
@@ -18439,21 +18441,21 @@
     ],
     [
      "2026-12-21",
-     6.9301,
-     7.27,
-     6.9101
+     7.17,
+     7.5,
+     6.91
     ]
    ]
   },
   "BE": {
    "d": "2026-12-21",
-   "close": 207.81,
+   "close": 210.72,
    "prev": 212.87,
-   "chg": -5.06,
-   "pct": -2.38,
-   "high": 218.1966,
-   "low": 207.03,
-   "t": "2026-12-21T16:27Z",
+   "chg": -2.15,
+   "pct": -1.01,
+   "high": 218.197,
+   "low": 206.46,
+   "t": "2026-12-21T21:00Z",
    "hist": [
     [
      "2024-12-23",
@@ -21451,9 +21453,9 @@
     ],
     [
      "2026-12-21",
-     207.81,
-     218.1966,
-     207.03
+     210.72,
+     218.197,
+     206.46
     ]
    ]
   }
