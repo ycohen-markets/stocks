@@ -16,11 +16,15 @@
    "close": 49781.23,
    "chg": -0.04
   },
-  "vix": null,
+  "vix": {
+   "date": "2026-12-22",
+   "close": 17.35,
+   "chg": 2.06
+  },
   "oil": {
-   "date": "2026-12-15",
-   "close": 77.73,
-   "chg": -1.84
+   "date": "2026-12-22",
+   "close": 86.64,
+   "chg": 2.57
   },
   "btc": {
    "date": "2026-12-22",
@@ -726,97 +730,97 @@
  },
  "headlines": [
   {
-   "t": "‘Elon, you were right’: Jim Cramer backs Musk’s solar plan to power AI as the grid strains. Cash in on the next AI boom",
-   "u": "https://finance.yahoo.com/energy/articles/elon-were-jim-cramer-backs-134500295.html?.tsrc=rss",
+   "t": "Why MP Materials Stock Popped on Wednesday",
+   "u": "https://www.fool.com/investing/2026/12/23/why-mp-materials-stock-popped-on-wednesday/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 23 Dec 2026 13:45:00 +0000"
+   "d": "Wed, 23 Dec 2026 20:37:44 +0000"
   },
   {
-   "t": "What Next For Rocket Lab Stock After The Drop?",
-   "u": "https://www.trefis.com/stock/rklb/articles/638038/what-next-for-rocket-lab-stock-after-the-drop/2026-12-23?.tsrc=rss",
+   "t": "If a Recession Hits in 2027, Here's How Long It Could Take for the Markets to Recover",
+   "u": "https://www.fool.com/investing/2026/12/23/if-a-recession-hits-in-2027-here-s-how-long-it-could-take-for-the-markets-to-recover/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 23 Dec 2026 13:40:04 +0000"
+   "d": "Wed, 23 Dec 2026 20:35:02 +0000"
   },
   {
-   "t": "Trump Says the China Chip Bill Could Send Chip Stocks “Down Very Substantially.”",
-   "u": "https://247wallst.com/investing/2026/12/23/trump-says-the-china-chip-bill-could-send-chip-stocks-down-very-substantially/?.tsrc=rss",
+   "t": "Chip Stocks Have Swung 5% or More in a Day 33 Times in 2026. In 2008, It Happened 23 Times",
+   "u": "https://247wallst.com/investing/2026/12/23/chip-stocks-have-swung-5-or-more-in-a-day-33-times-in-2026-in-2008-it-happened-23-times/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 23 Dec 2026 13:33:15 +0000"
+   "d": "Wed, 23 Dec 2026 20:32:22 +0000"
   },
   {
-   "t": "Why Did Coherent Stock Move On Tuesday?",
-   "u": "https://www.trefis.com/stock/cohr/articles/638041/why-did-coherent-stock-move-on-tuesday/2026-12-23?.tsrc=rss",
+   "t": "Is It Too Late To Buy The RSPT Tech ETF?",
+   "u": "https://www.trefis.com/stock/rspt/articles/638118/is-it-too-late-to-buy-the-rspt-tech-etf/2026-12-23?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 23 Dec 2026 13:30:36 +0000"
+   "d": "Wed, 23 Dec 2026 20:30:03 +0000"
   },
   {
-   "t": "S&P Just Cut Nvidia’s Credit Rating, and It’s Not About the Money",
-   "u": "https://247wallst.com/investing/2026/12/23/sp-just-cut-nvidias-credit-rating-and-its-not-about-the-money/?.tsrc=rss",
+   "t": "Leaving Nvidia? What To Decide About Your Company Stock",
+   "u": "https://www.trefis.com/stock/nvda/articles/638157/leaving-nvidia-what-to-decide-about-your-company-stock/2026-12-23?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 23 Dec 2026 13:13:16 +0000"
+   "d": "Wed, 23 Dec 2026 20:30:03 +0000"
   },
   {
-   "t": "US Stock Market Today: S&P 500 Futures Edge Higher On Core PCE Inflation Test",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/us-stock-market-today-p-131042716.html?.tsrc=rss",
+   "t": "Trump Questions the Chip Bill, but Nvidia's $130 Billion Forecast Already Excludes China",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/trump-questions-chip-bill-nvidias-202144363.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 23 Dec 2026 13:10:42 +0000"
+   "d": "Wed, 23 Dec 2026 20:21:44 +0000"
   },
   {
-   "t": "1 Spectacular Vanguard ETF That Could Turn $50,000 Into $250,000 Over the Long Term",
-   "u": "https://www.fool.com/investing/2026/12/23/1-spectacular-vanguard-etf-turn-usd50-000-into-usd250-000-long-term/?.tsrc=rss",
+   "t": "S&P Warns Nvidia Could Face Another Painful Downgrade",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/p-warns-nvidia-could-face-201301025.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 23 Dec 2026 13:09:01 +0000"
+   "d": "Wed, 23 Dec 2026 20:13:01 +0000"
   },
   {
-   "t": "RMX Industries Releases 2026 Year in Review",
-   "u": "https://finance.yahoo.com/technology/articles/rmx-industries-releases-2026-review-134600868.html?.tsrc=rss",
+   "t": "Citi Sees a Surprising Shift Coming for the S&P 500",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/citi-sees-surprising-shift-coming-201058280.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 23 Dec 2026 13:46:00 +0000"
+   "d": "Wed, 23 Dec 2026 20:10:58 +0000"
   },
   {
-   "t": "Why A Slice Of Coca-Cola Steadies A Tech Portfolio",
-   "u": "https://www.trefis.com/stock/ko/articles/637914/why-a-slice-of-coca-cola-steadies-a-tech-portfolio/2026-12-23?.tsrc=rss",
+   "t": "Mizuho Picks AMD Stock Over Nvidia, but Shares Trade 41% Above GF Value",
+   "u": "https://finance.yahoo.com/technology/articles/mizuho-picks-amd-stock-over-200347622.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 23 Dec 2026 13:40:04 +0000"
+   "d": "Wed, 23 Dec 2026 20:03:47 +0000"
   },
   {
-   "t": "Which Dates Could Move Starbucks Stock Most?",
-   "u": "https://www.trefis.com/stock/sbux/articles/637927/which-dates-could-move-starbucks-stock-most/2026-12-23?.tsrc=rss",
+   "t": "Forget Nvidia: Welltower, the Stock That Rents to Grandma, Just Closed at Another Record",
+   "u": "https://247wallst.com/investing/2026/12/23/forget-nvidia-welltower-the-stock-that-rents-to-grandma-just-closed-at-another-record/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 23 Dec 2026 13:40:04 +0000"
+   "d": "Wed, 23 Dec 2026 20:02:37 +0000"
   },
   {
-   "t": "Down 49% in 2026, Can Nike Stock Rally in 2027, or Will a Dividend Cut Take It Lower?",
-   "u": "https://www.fool.com/investing/2026/12/23/down-49-2026-can-nike-stock-rally-2027-or-will-dividend-cut-take-it-lower/?.tsrc=rss",
+   "t": "Oppenheimer Warns Chip Investors Are Overlooking Big Risk",
+   "u": "https://finance.yahoo.com/technology/articles/oppenheimer-warns-chip-investors-overlooking-195812044.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 23 Dec 2026 13:35:02 +0000"
+   "d": "Wed, 23 Dec 2026 19:58:12 +0000"
   },
   {
-   "t": "Meta’s Muse Is “Rate Limited Literally on Cost to Serve.” Cheaper Chips Would Speed Meta’s Payoff",
-   "u": "https://www.tikr.com/blog/metas-muse-is-rate-limited-literally-on-cost-to-serve-cheaper-chips-would-speed-metas-payoff?ref=yahoofinance&tlnk=yf-261223-42pv2jrh&.tsrc=rss",
+   "t": "Prediction: This Is What a $1,000 Investment in Micron Stock Will Be Worth by 2028",
+   "u": "https://www.fool.com/investing/2026/12/23/prediction-this-is-what-a-usd1-000-investment-in-micron-stock-will-be-worth-by-2028/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 23 Dec 2026 13:33:04 +0000"
+   "d": "Wed, 23 Dec 2026 20:35:02 +0000"
   },
   {
-   "t": "Why Did Teradyne Stock Fall?",
-   "u": "https://www.trefis.com/stock/ter/articles/638048/why-did-teradyne-stock-fall/2026-12-23?.tsrc=rss",
+   "t": "CoreWeave Soars 7% as Altimeter’s Brad Gerstner Buys Back In: “Too Cheap to Ignore”",
+   "u": "https://www.tikr.com/blog/coreweave-soars-7-as-altimeters-brad-gerstner-buys-back-in-too-cheap-to-ignore?ref=yahoofinance&tlnk=yf-261223-w6hjmffw&.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 23 Dec 2026 13:30:36 +0000"
+   "d": "Wed, 23 Dec 2026 20:09:31 +0000"
   },
   {
-   "t": "TScan Therapeutics Announces Reverse Stock Split",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/tscan-therapeutics-announces-reverse-stock-133000334.html?.tsrc=rss",
+   "t": "The Year in Bitcoin 2026: War and Cryptography Threats Scare Investors",
+   "u": "https://decrypt.co/385031/the-year-in-bitcoin-2026-war-and-cryptography-threats-scare-investors?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 23 Dec 2026 13:30:00 +0000"
+   "d": "Wed, 23 Dec 2026 20:01:02 +0000"
   },
   {
-   "t": "Meta Just Gained 11% in a Week as AI Stocks Bounced: Take Profits, or Buy More?",
-   "u": "https://www.tikr.com/blog/meta-just-gained-11-in-a-week-as-ai-stocks-bounced-take-profits-or-buy-more?ref=yahoofinance&tlnk=yf-261223-7qgm6c24&.tsrc=rss",
+   "t": "5 Next Generation Stocks to Buy According to Hedge Funds",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/5-next-generation-stocks-buy-201550816.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 23 Dec 2026 13:26:00 +0000"
+   "d": "Wed, 23 Dec 2026 20:15:50 +0000"
   }
  ],
- "run": "2026-12-23T13:59Z",
+ "run": "2026-12-23T20:53Z",
  "errors": [
   "sec tickers: HTTP Error 403: Forbidden (https://www.sec.gov/files/company_tickers.json)",
   "sec AMAT: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0000006951.json)",
@@ -846,13 +850,13 @@
   "ELAL.TA": {
    "cur": "ILS",
    "d": "2026-12-23",
-   "close": 21.09,
+   "close": 20.91,
    "prev": 21.23,
-   "chg": -0.14,
-   "pct": -0.66,
+   "chg": -0.32,
+   "pct": -1.51,
    "high": 21.45,
-   "low": 20.96,
-   "t": "2026-12-23T13:43Z",
+   "low": 20.81,
+   "t": "2026-12-23T15:25Z",
    "hist": [
     [
      "2021-12-23",
@@ -7030,22 +7034,22 @@
     ],
     [
      "2026-12-23",
-     21.09,
+     20.91,
      21.45,
-     20.96
+     20.81
     ]
    ]
   },
   "ISRG.TA": {
    "cur": "ILS",
    "d": "2026-12-23",
-   "close": 1.577,
+   "close": 1.582,
    "prev": 1.56,
-   "chg": 0.017,
-   "pct": 1.09,
+   "chg": 0.022,
+   "pct": 1.41,
    "high": 1.6,
    "low": 1.556,
-   "t": "2026-12-23T13:37Z",
+   "t": "2026-12-23T15:29Z",
    "hist": [
     [
      "2022-06-27",
@@ -12617,7 +12621,7 @@
     ],
     [
      "2026-12-23",
-     1.577,
+     1.582,
      1.6,
      1.556
     ]
@@ -12625,10 +12629,10 @@
   }
  },
  "fx": {
-  "usdils": 3.3084,
+  "usdils": 3.3008,
   "d": "2026-12-23",
   "prev": 3.3149,
-  "pct": -0.2,
+  "pct": -0.43,
   "hist": [
    [
     "2024-12-23",
@@ -14700,20 +14704,20 @@
    ],
    [
     "2026-12-23",
-    3.3084
+    3.3008
    ]
   ]
  },
  "usq": {
   "COHR": {
-   "d": "2026-12-22",
-   "close": 248.48,
+   "d": "2026-12-23",
+   "close": 260.19,
    "prev": 284.54,
-   "chg": -36.06,
-   "pct": -12.67,
-   "high": 257.14,
-   "low": 242.13,
-   "t": "2026-12-22T21:00Z",
+   "chg": -24.35,
+   "pct": -8.56,
+   "high": 260.8,
+   "low": 239.4501,
+   "t": "2026-12-23T20:53Z",
    "hist": [
     [
      "2024-12-23",
@@ -17716,22 +17720,22 @@
      279.98
     ],
     [
-     "2026-12-22",
-     248.48,
-     257.14,
-     242.13
+     "2026-12-23",
+     260.19,
+     260.8,
+     239.4501
     ]
    ]
   },
   "BEC": {
-   "d": "2026-12-22",
-   "close": 6.7,
+   "d": "2026-12-23",
+   "close": 7.5001,
    "prev": 7.17,
-   "chg": -0.47,
-   "pct": -6.56,
-   "high": 6.79,
-   "low": 6.525,
-   "t": "2026-12-22T20:51Z",
+   "chg": 0.3301,
+   "pct": 4.6,
+   "high": 7.5699,
+   "low": 6.7497,
+   "t": "2026-12-23T20:39Z",
    "hist": [
     [
      "2026-06-30",
@@ -18466,22 +18470,22 @@
      6.91
     ],
     [
-     "2026-12-22",
-     6.7,
-     6.79,
-     6.525
+     "2026-12-23",
+     7.5001,
+     7.5699,
+     6.7497
     ]
    ]
   },
   "BE": {
-   "d": "2026-12-22",
-   "close": 206.94,
+   "d": "2026-12-23",
+   "close": 215.794,
    "prev": 210.72,
-   "chg": -3.78,
-   "pct": -1.79,
-   "high": 207.22,
-   "low": 197.44,
-   "t": "2026-12-22T21:00Z",
+   "chg": 5.074,
+   "pct": 2.41,
+   "high": 217.2,
+   "low": 201.08,
+   "t": "2026-12-23T20:53Z",
    "hist": [
     [
      "2024-12-23",
@@ -21484,10 +21488,10 @@
      206.46
     ],
     [
-     "2026-12-22",
-     206.94,
-     207.22,
-     197.44
+     "2026-12-23",
+     215.794,
+     217.2,
+     201.08
     ]
    ]
   }
