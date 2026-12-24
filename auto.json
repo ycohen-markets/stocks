@@ -16,7 +16,11 @@
    "close": 50106.46,
    "chg": 0.65
   },
-  "vix": null,
+  "vix": {
+   "date": "2026-12-23",
+   "close": 15.68,
+   "chg": -9.63
+  },
   "oil": {
    "date": "2026-12-22",
    "close": 86.64,
@@ -727,97 +731,97 @@
  },
  "headlines": [
   {
-   "t": "Bradley Tusk wants Nvidia CEO Jensen Huang out, and Mohamed El-Erian says he should stop talking",
-   "u": "https://finance.yahoo.com/markets/stocks/article/bradley-tusk-wants-nvidia-ceo-jensen-huang-out-and-mohamed-el-erian-says-he-should-stop-talking-133253716.html?.tsrc=rss",
+   "t": "2 Fantastic Dividend Stocks to Buy Ahead of 2027 and Hold Forever",
+   "u": "https://www.fool.com/investing/2026/12/24/2-fantastic-dividend-stocks-to-buy-ahead-of-2027-and-hold-forever/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Thu, 24 Dec 2026 13:32:53 +0000"
+   "d": "Thu, 24 Dec 2026 20:20:02 +0000"
   },
   {
-   "t": "AI Infrastructure Sell-Off: The 3 Best Chip Stocks to Buy With $15,000 for 2027",
-   "u": "https://www.fool.com/investing/2026/12/24/ai-infrastructure-sell-off-the-3-best-chip-stocks-to-buy-with-usd15-000-for-2027/?.tsrc=rss",
+   "t": "The Stock Market's 3 Biggest Risks Heading Into 2027 -- and How Investors Can Prepare",
+   "u": "https://www.fool.com/investing/2026/12/24/the-stock-market-s-3-biggest-risks-heading-into-2027-and-how-investors-can-prepare/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Thu, 24 Dec 2026 13:49:02 +0000"
+   "d": "Thu, 24 Dec 2026 20:10:01 +0000"
   },
   {
-   "t": "Nvidia Has a Stronger Profit Shield Against a Brutal Slump",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/nvidia-stronger-profit-shield-against-134143661.html?.tsrc=rss",
+   "t": "This Gas-Station Pizza Chain Priced Richer Than Nvidia: Casey’s Stock Is Up 43%",
+   "u": "https://247wallst.com/investing/2026/12/24/this-gas-station-pizza-chain-priced-richer-than-nvidia-caseys-stock-is-up-43/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Thu, 24 Dec 2026 13:41:43 +0000"
+   "d": "Thu, 24 Dec 2026 20:02:34 +0000"
   },
   {
-   "t": "Alphabet Has One of the Cheapest AI Valuations in Big Tech. Here's What the Market Is Missing.",
-   "u": "https://www.fool.com/investing/2026/12/24/alphabet-has-one-of-the-cheapest-ai-valuations-in-big-tech-heres-what-the-market-is-missing/?.tsrc=rss",
+   "t": "Gabelli Funds’ Justin Bergner Thinks Santa Rally Came Earlier This Year, Forecasts Range-Bound S&P 500 In Early 2027",
+   "u": "https://stocktwits.com/news-articles/markets/equity/gabelli-funds-justin-bergner-thinks-santa-rally-came-earlier-this-year-forecasts-range-bound-s-and-p-500-in-early-2027/cNdlPb6RaJq?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Thu, 24 Dec 2026 13:38:01 +0000"
+   "d": "Thu, 24 Dec 2026 19:41:47 +0000"
   },
   {
-   "t": "Will The Santa Claus Rally Save 2027?",
-   "u": "https://www.trefis.com/stock/spy/articles/638239/will-the-santa-claus-rally-save-2027/2026-12-24?.tsrc=rss",
+   "t": "Warren Buffett Wanted 90% of His Wife's Inheritance in an S&P 500 Index Fund. Here's Why.",
+   "u": "https://www.fool.com/investing/2026/12/24/warren-buffett-wanted-90-of-his-wifes-inheritance-in-an-s-and-p-500-index-fund-heres-why/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Thu, 24 Dec 2026 13:36:04 +0000"
+   "d": "Thu, 24 Dec 2026 19:35:01 +0000"
   },
   {
-   "t": "Stocks rise on US-China trade truce in thin pre-Christmas trade",
-   "u": "https://finance.yahoo.com/markets/world-indices/articles/asian-stocks-track-wall-street-022051354.html?.tsrc=rss",
+   "t": "Nasdaq Announces Mid-Month Open Short Interest Positions in Nasdaq Stocks as of Settlement Date December 15, 2026",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/nasdaq-announces-mid-month-open-192200515.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Thu, 24 Dec 2026 13:35:04 +0000"
+   "d": "Thu, 24 Dec 2026 19:22:00 +0000"
   },
   {
-   "t": "US Stock Market Today: S&P 500 Futures Edge Up On Steady Core PCE And Fed Path",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/us-stock-market-today-p-130845939.html?.tsrc=rss",
+   "t": "Investors feel holiday cheer, but how long will the good times last?",
+   "u": "https://www.cbsnews.com/news/2027-stock-market-forecast-ai-risks/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Thu, 24 Dec 2026 13:08:45 +0000"
+   "d": "Thu, 24 Dec 2026 19:20:07 +0000"
   },
   {
-   "t": "“Just Two Stocks,” Micron and Nvidia, Drive About Half of Expected S&P Earnings Growth, Sonders Says. Index Funds Ride Them",
-   "u": "https://www.tikr.com/blog/just-two-stocks-micron-and-nvidia-drive-about-half-of-expected-sp-earnings-growth-sonders-says-index-funds-ride-them?ref=yahoofinance&tlnk=yf-261224-79vmrg7c&.tsrc=rss",
+   "t": "Tigress Cuts Nvidia Stock Target to $360, Still 152% Above the Price",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/tigress-cuts-nvidia-stock-target-191820214.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Thu, 24 Dec 2026 13:06:33 +0000"
+   "d": "Thu, 24 Dec 2026 19:18:20 +0000"
   },
   {
-   "t": "China Curbs Are “Economically Irrelevant for Nvidia at Worst,” per Gavin Baker. It Will Sell Every Rubin It Can Make",
-   "u": "https://www.tikr.com/blog/china-curbs-are-economically-irrelevant-for-nvidia-at-worst-per-gavin-baker-it-will-sell-every-rubin-it-can-make?ref=yahoofinance&tlnk=yf-261224-4543jp4j&.tsrc=rss",
+   "t": "Not Nvidia. Not Alphabet. Why Micron May Be the Cheapest Artificial Intelligence (AI) Chip Stock Right Now",
+   "u": "https://www.fool.com/investing/2026/12/24/not-nvidia-alphabet-why-micron-cheapest-artificial-intelligence-ai-chip-stock-right-now/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Thu, 24 Dec 2026 13:01:09 +0000"
+   "d": "Thu, 24 Dec 2026 19:05:02 +0000"
   },
   {
-   "t": "SK Hynix commits $10B in 2027 to chip and AI ventures fund",
-   "u": "https://finance.yahoo.com/video/sk-hynix-commits-10b-in-2027-to-chip-and-ai-ventures-fund-135739862.html?.tsrc=rss",
+   "t": "Stocks Climb in Shortened Session as Markets Continue Year-End Rally",
+   "u": "https://www.ibtimes.com/us-stocks-rise-china-trade-truce-extension-3811286?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Thu, 24 Dec 2026 13:57:39 +0000"
+   "d": "Thu, 24 Dec 2026 19:02:12 +0000"
   },
   {
-   "t": "Is HPE Stock Paying You Enough For Its Swings?",
-   "u": "https://www.trefis.com/stock/hpe/articles/638266/is-hpe-stock-paying-you-enough-for-its-swings/2026-12-24?.tsrc=rss",
+   "t": "Forget NVIDIA? 3 Reasons Marvell Stock Could Soar in 2027",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/forget-nvidia-3-reasons-marvell-190000229.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Thu, 24 Dec 2026 13:20:14 +0000"
+   "d": "Thu, 24 Dec 2026 19:00:00 +0000"
   },
   {
-   "t": "Colgate-Palmolive Hit a 52-Week High in November. Is It Still a Buy?",
-   "u": "https://www.fool.com/investing/2026/12/24/colgate-palmolive-hit-52-week-high-november-is-it-still-buy/?.tsrc=rss",
+   "t": "Nvidia Reportedly Gave SpaceX Bigger Rebates in Some Quarters Than All Other Customers Combined. So What’s Left for Nvidia’s Margins?",
+   "u": "https://www.tikr.com/blog/nvidia-reportedly-gave-spacex-bigger-rebates-in-some-quarters-than-all-other-customers-combined-so-whats-left-for-nvidias-margins?ref=yahoofinance&tlnk=yf-261224-fc69w7w4&.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Thu, 24 Dec 2026 13:20:02 +0000"
+   "d": "Thu, 24 Dec 2026 18:50:55 +0000"
   },
   {
-   "t": "US Equity Futures Higher Following US-China Trade Truce",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/us-equity-futures-higher-following-131617318.html?.tsrc=rss",
+   "t": "Is It Too Late To Buy Verizon Stock?",
+   "u": "https://www.trefis.com/stock/vz/articles/638396/is-it-too-late-to-buy-verizon-stock/2026-12-24?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Thu, 24 Dec 2026 13:16:17 +0000"
+   "d": "Thu, 24 Dec 2026 20:05:05 +0000"
   },
   {
-   "t": "Is FTAI Aviation Stock Increasing Your Market Risk?",
-   "u": "https://www.trefis.com/stock/ftai/articles/638268/is-ftai-aviation-stock-increasing-your-market-risk/2026-12-24?.tsrc=rss",
+   "t": "Should You Buy Main Street Capital Stock Nearly 14% Below Its Record High After Its Latest Dividend Raise?",
+   "u": "https://www.fool.com/investing/2026/12/24/should-you-buy-main-street-capital-stock-nearly-14-below-its-record-high-after-its-latest-dividend-raise/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Thu, 24 Dec 2026 13:10:11 +0000"
+   "d": "Thu, 24 Dec 2026 19:20:03 +0000"
   },
   {
-   "t": "Can Ford Stock Reach an 8% Profit Margin by 2029?",
-   "u": "https://www.fool.com/investing/2026/12/24/can-ford-stock-reach-an-8-profit-margin-by-2029/?.tsrc=rss",
+   "t": "QBTS vs. IONQ: Why D-Wave Quantum Could Outperform IonQ in 2027",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/qbts-vs-ionq-why-d-190000796.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Thu, 24 Dec 2026 13:05:02 +0000"
+   "d": "Thu, 24 Dec 2026 19:00:00 +0000"
   }
  ],
- "run": "2026-12-24T14:01Z",
+ "run": "2026-12-24T20:51Z",
  "errors": [
   "sec tickers: HTTP Error 403: Forbidden (https://www.sec.gov/files/company_tickers.json)",
   "sec AMAT: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0000006951.json)",
@@ -847,13 +851,13 @@
   "ELAL.TA": {
    "cur": "ILS",
    "d": "2026-12-24",
-   "close": 20.8,
+   "close": 20.85,
    "prev": 20.91,
-   "chg": -0.11,
-   "pct": -0.53,
+   "chg": -0.06,
+   "pct": -0.29,
    "high": 21.12,
    "low": 20.45,
-   "t": "2026-12-24T13:46Z",
+   "t": "2026-12-24T15:26Z",
    "hist": [
     [
      "2021-12-27",
@@ -7031,7 +7035,7 @@
     ],
     [
      "2026-12-24",
-     20.8,
+     20.85,
      21.12,
      20.45
     ]
@@ -7040,13 +7044,13 @@
   "ISRG.TA": {
    "cur": "ILS",
    "d": "2026-12-24",
-   "close": 1.593,
+   "close": 1.624,
    "prev": 1.582,
-   "chg": 0.011,
-   "pct": 0.7,
-   "high": 1.608,
+   "chg": 0.042,
+   "pct": 2.65,
+   "high": 1.63,
    "low": 1.57,
-   "t": "2026-12-24T13:44Z",
+   "t": "2026-12-24T15:24Z",
    "hist": [
     [
      "2022-06-27",
@@ -12624,18 +12628,18 @@
     ],
     [
      "2026-12-24",
-     1.593,
-     1.608,
+     1.624,
+     1.63,
      1.57
     ]
    ]
   }
  },
  "fx": {
-  "usdils": 3.2994,
+  "usdils": 3.2977,
   "d": "2026-12-24",
   "prev": 3.3371,
-  "pct": -1.13,
+  "pct": -1.18,
   "hist": [
    [
     "2024-12-24",
@@ -14707,27 +14711,21 @@
    ],
    [
     "2026-12-24",
-    3.2994
+    3.2977
    ]
   ]
  },
  "usq": {
   "COHR": {
-   "d": "2026-12-23",
-   "close": 261.73,
-   "prev": 248.63,
-   "chg": 13.1,
-   "pct": 5.27,
-   "high": 262.0,
-   "low": 239.45,
-   "t": "2026-12-23T21:00Z",
+   "d": "2026-12-24",
+   "close": 257.4,
+   "prev": 261.73,
+   "chg": -4.33,
+   "pct": -1.65,
+   "high": 262.27,
+   "low": 254.0601,
+   "t": "2026-12-24T18:00Z",
    "hist": [
-    [
-     "2024-12-24",
-     99.78,
-     100.17,
-     98.63
-    ],
     [
      "2024-12-26",
      99.6,
@@ -17727,18 +17725,24 @@
      261.73,
      262.0,
      239.45
+    ],
+    [
+     "2026-12-24",
+     257.4,
+     262.27,
+     254.0601
     ]
    ]
   },
   "BEC": {
-   "d": "2026-12-23",
-   "close": 7.57,
-   "prev": 6.89,
-   "chg": 0.68,
-   "pct": 9.87,
-   "high": 7.57,
-   "low": 6.75,
-   "t": "2026-12-23T20:58Z",
+   "d": "2026-12-24",
+   "close": 7.26,
+   "prev": 7.57,
+   "chg": -0.31,
+   "pct": -4.1,
+   "high": 7.7595,
+   "low": 7.26,
+   "t": "2026-12-24T17:59Z",
    "hist": [
     [
      "2026-06-30",
@@ -18483,25 +18487,25 @@
      7.57,
      7.57,
      6.75
+    ],
+    [
+     "2026-12-24",
+     7.26,
+     7.7595,
+     7.26
     ]
    ]
   },
   "BE": {
-   "d": "2026-12-23",
-   "close": 217.51,
-   "prev": 207.01,
-   "chg": 10.5,
-   "pct": 5.07,
-   "high": 217.51,
-   "low": 201.08,
-   "t": "2026-12-23T21:00Z",
+   "d": "2026-12-24",
+   "close": 212.42,
+   "prev": 217.51,
+   "chg": -5.09,
+   "pct": -2.34,
+   "high": 220.74,
+   "low": 211.35,
+   "t": "2026-12-24T18:00Z",
    "hist": [
-    [
-     "2024-12-24",
-     24.33,
-     24.62,
-     23.53
-    ],
     [
      "2024-12-26",
      24.33,
@@ -21501,6 +21505,12 @@
      217.51,
      217.51,
      201.08
+    ],
+    [
+     "2026-12-24",
+     212.42,
+     220.74,
+     211.35
     ]
    ]
   }
