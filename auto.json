@@ -1,35 +1,27 @@
 {
  "market": {
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "sp": {
-   "date": "2026-12-22",
-   "close": 7318.07,
-   "chg": -0.42
+   "date": "2026-12-23",
+   "close": 7378.44,
+   "chg": 0.82
   },
-  "nq": {
-   "date": "2026-12-22",
-   "close": 24745.98,
-   "chg": -1.08
-  },
+  "nq": null,
   "dw": {
-   "date": "2026-12-22",
-   "close": 49781.23,
-   "chg": -0.04
+   "date": "2026-12-23",
+   "close": 50106.46,
+   "chg": 0.65
   },
-  "vix": {
-   "date": "2026-12-22",
-   "close": 17.35,
-   "chg": 2.06
-  },
+  "vix": null,
   "oil": {
    "date": "2026-12-22",
    "close": 86.64,
    "chg": 2.57
   },
   "btc": {
-   "date": "2026-12-22",
-   "close": 47403.4,
-   "chg": -1.19
+   "date": "2026-12-23",
+   "close": 46886.18,
+   "chg": -0.25
   },
   "dramatic": [],
   "past": null,
@@ -660,7 +652,8 @@
     ],
     "after": {
      "d1": -0.5,
-     "w1": 2.31
+     "w1": 2.31,
+     "m1": 1.95
     }
    },
    {
@@ -730,97 +723,97 @@
  },
  "headlines": [
   {
-   "t": "Why MP Materials Stock Popped on Wednesday",
-   "u": "https://www.fool.com/investing/2026/12/23/why-mp-materials-stock-popped-on-wednesday/?.tsrc=rss",
+   "t": "Nvidia stumbled in China; now Intel wants its spot",
+   "u": "https://www.thestreet.com/technology/intel-wants-nvidia-china-spot?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 23 Dec 2026 20:37:44 +0000"
+   "d": "Thu, 24 Dec 2026 02:37:00 +0000"
   },
   {
-   "t": "If a Recession Hits in 2027, Here's How Long It Could Take for the Markets to Recover",
-   "u": "https://www.fool.com/investing/2026/12/23/if-a-recession-hits-in-2027-here-s-how-long-it-could-take-for-the-markets-to-recover/?.tsrc=rss",
+   "t": "Any Investor Could Have Made Money on Palo Alto’s Earnings, If They Looked",
+   "u": "https://247wallst.com/investing/2026/12/23/any-investor-could-have-made-money-on-palo-altos-earnings-if-they-looked/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 23 Dec 2026 20:35:02 +0000"
+   "d": "Thu, 24 Dec 2026 02:36:51 +0000"
   },
   {
-   "t": "Chip Stocks Have Swung 5% or More in a Day 33 Times in 2026. In 2008, It Happened 23 Times",
-   "u": "https://247wallst.com/investing/2026/12/23/chip-stocks-have-swung-5-or-more-in-a-day-33-times-in-2026-in-2008-it-happened-23-times/?.tsrc=rss",
+   "t": "Here's Where Nvidia Will Be by 2030",
+   "u": "https://www.fool.com/investing/2026/12/23/heres-where-nvidia-will-be-by-2030/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 23 Dec 2026 20:32:22 +0000"
+   "d": "Thu, 24 Dec 2026 02:35:01 +0000"
   },
   {
-   "t": "Is It Too Late To Buy The RSPT Tech ETF?",
-   "u": "https://www.trefis.com/stock/rspt/articles/638118/is-it-too-late-to-buy-the-rspt-tech-etf/2026-12-23?.tsrc=rss",
+   "t": "Why United States Antimony Stock Wilted on Wedensday",
+   "u": "https://www.fool.com/investing/2026/12/23/why-united-states-antimony-stock-wilted-on-wedensday/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 23 Dec 2026 20:30:03 +0000"
+   "d": "Thu, 24 Dec 2026 02:25:58 +0000"
   },
   {
-   "t": "Leaving Nvidia? What To Decide About Your Company Stock",
-   "u": "https://www.trefis.com/stock/nvda/articles/638157/leaving-nvidia-what-to-decide-about-your-company-stock/2026-12-23?.tsrc=rss",
+   "t": "Asian stocks track Wall Street higher as tech enjoys bounce",
+   "u": "https://finance.yahoo.com/markets/world-indices/articles/asian-stocks-track-wall-street-022051354.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 23 Dec 2026 20:30:03 +0000"
+   "d": "Thu, 24 Dec 2026 02:20:51 +0000"
   },
   {
-   "t": "Trump Questions the Chip Bill, but Nvidia's $130 Billion Forecast Already Excludes China",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/trump-questions-chip-bill-nvidias-202144363.html?.tsrc=rss",
+   "t": "S&P 500 Could Fall To 6,800 In 2027 As Tech Stocks Lose Their Grip, Says Piper Sandler’s Craig Johnson — What NVDA, CSCO Reveal On Next Market Rotation",
+   "u": "https://stocktwits.com/news-articles/markets/equity/2027-market-call-sp500-6800-piper-sandler-craig-johnson-nvda-csco/cNdkgb2Ra7I?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 23 Dec 2026 20:21:44 +0000"
+   "d": "Thu, 24 Dec 2026 02:11:11 +0000"
   },
   {
-   "t": "S&P Warns Nvidia Could Face Another Painful Downgrade",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/p-warns-nvidia-could-face-201301025.html?.tsrc=rss",
+   "t": "Why Seabridge Gold Was a Golden Stock on Wednesday",
+   "u": "https://www.fool.com/investing/2026/12/23/why-seabridge-gold-was-a-golden-stock-on-wednesday/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 23 Dec 2026 20:13:01 +0000"
+   "d": "Thu, 24 Dec 2026 01:05:57 +0000"
   },
   {
-   "t": "Citi Sees a Surprising Shift Coming for the S&P 500",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/citi-sees-surprising-shift-coming-201058280.html?.tsrc=rss",
+   "t": "Taiwan’s Worst December in 26 Years Could Signal Trouble for Nvidia",
+   "u": "https://beincrypto.com/nvidia-stock-taiwan-market-sell-off-2027/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 23 Dec 2026 20:10:58 +0000"
+   "d": "Thu, 24 Dec 2026 00:31:33 +0000"
   },
   {
-   "t": "Mizuho Picks AMD Stock Over Nvidia, but Shares Trade 41% Above GF Value",
-   "u": "https://finance.yahoo.com/technology/articles/mizuho-picks-amd-stock-over-200347622.html?.tsrc=rss",
+   "t": "Altimeter’s Brad Gerstner Scoops Up Nvidia And CoreWeave After Steep Selloff, Says ‘Too Cheap To Ignore’",
+   "u": "https://stocktwits.com/news-articles/markets/equity/altimeter-s-brad-gerstner-scoops-up-nvidia-and-core-weave-after-steep-selloff-says-too-cheap-to-ignore/cNdk9NqRa73?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 23 Dec 2026 20:03:47 +0000"
+   "d": "Thu, 24 Dec 2026 00:03:19 +0000"
   },
   {
-   "t": "Forget Nvidia: Welltower, the Stock That Rents to Grandma, Just Closed at Another Record",
-   "u": "https://247wallst.com/investing/2026/12/23/forget-nvidia-welltower-the-stock-that-rents-to-grandma-just-closed-at-another-record/?.tsrc=rss",
+   "t": "SpaceX Shorts Lose $700M After Dual Starship Catch And Report Of $250B Nvidia Chip Buy, Says S3 Partners: Longs Gain $1.9B",
+   "u": "https://stocktwits.com/news-articles/markets/equity/space-x-shorts-lose-700-m-after-dual-starship-catch-and-report-of-250-b-nvidia-chip-buy-says-s3-partners-longs-gain-1-9-b/cNd1cFlRa75?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 23 Dec 2026 20:02:37 +0000"
+   "d": "Wed, 23 Dec 2026 23:55:38 +0000"
   },
   {
-   "t": "Oppenheimer Warns Chip Investors Are Overlooking Big Risk",
-   "u": "https://finance.yahoo.com/technology/articles/oppenheimer-warns-chip-investors-overlooking-195812044.html?.tsrc=rss",
+   "t": "Nvidia Spent $70 Billion Backing Companies In 2026. What Happens To The AI Boom If It Stops Writing Checks?",
+   "u": "https://www.ibtimes.com/nvidia-ai-investments-chip-demand-2027-3811256?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 23 Dec 2026 19:58:12 +0000"
+   "d": "Wed, 23 Dec 2026 23:35:01 +0000"
   },
   {
-   "t": "Prediction: This Is What a $1,000 Investment in Micron Stock Will Be Worth by 2028",
-   "u": "https://www.fool.com/investing/2026/12/23/prediction-this-is-what-a-usd1-000-investment-in-micron-stock-will-be-worth-by-2028/?.tsrc=rss",
+   "t": "Is First AI Cloud Launch Altering The Investment Case For IREN (IREN)?",
+   "u": "https://finance.yahoo.com/technology/ai/articles/first-ai-cloud-launch-altering-231536254.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 23 Dec 2026 20:35:02 +0000"
+   "d": "Wed, 23 Dec 2026 23:15:36 +0000"
   },
   {
-   "t": "CoreWeave Soars 7% as Altimeter’s Brad Gerstner Buys Back In: “Too Cheap to Ignore”",
-   "u": "https://www.tikr.com/blog/coreweave-soars-7-as-altimeters-brad-gerstner-buys-back-in-too-cheap-to-ignore?ref=yahoofinance&tlnk=yf-261223-w6hjmffw&.tsrc=rss",
+   "t": "Dow Closes Above 50,000 as Nvidia Rebounds and U.S.-China Truce Is Extended",
+   "u": "https://investorshub.advfn.com/market-news/article/42315/dow-closes-above-50000-nvidia-rebound-us-china-truce?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 23 Dec 2026 20:09:31 +0000"
+   "d": "Wed, 23 Dec 2026 23:10:32 +0000"
   },
   {
-   "t": "The Year in Bitcoin 2026: War and Cryptography Threats Scare Investors",
-   "u": "https://decrypt.co/385031/the-year-in-bitcoin-2026-war-and-cryptography-threats-scare-investors?.tsrc=rss",
+   "t": "Coherent (COHR) Could Be a Major AI Winner in 2027 as Wall Street Bets on Optical Networking",
+   "u": "https://finance.yahoo.com/technology/ai/articles/coherent-cohr-could-major-ai-231025452.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 23 Dec 2026 20:01:02 +0000"
+   "d": "Wed, 23 Dec 2026 23:10:25 +0000"
   },
   {
-   "t": "5 Next Generation Stocks to Buy According to Hedge Funds",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/5-next-generation-stocks-buy-201550816.html?.tsrc=rss",
+   "t": "Stock Market Today, Dec. 23: Nvidia Rises on Reports of $250 Billion SpaceX Chip Order",
+   "u": "https://www.fool.com/coverage/stock-market-today/2026/12/23/stock-market-today-dec-23-nvidia-rises-on-reports-of-usd250-billion-spacex-chip-order/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 23 Dec 2026 20:15:50 +0000"
+   "d": "Wed, 23 Dec 2026 23:10:10 +0000"
   }
  ],
- "run": "2026-12-23T20:53Z",
+ "run": "2026-12-24T02:56Z",
  "errors": [
   "sec tickers: HTTP Error 403: Forbidden (https://www.sec.gov/files/company_tickers.json)",
   "sec AMAT: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0000006951.json)",
@@ -12629,15 +12622,11 @@
   }
  },
  "fx": {
-  "usdils": 3.3008,
-  "d": "2026-12-23",
-  "prev": 3.3149,
-  "pct": -0.43,
+  "usdils": 3.2978,
+  "d": "2026-12-24",
+  "prev": 3.3371,
+  "pct": -1.18,
   "hist": [
-   [
-    "2024-12-23",
-    3.6518
-   ],
    [
     "2024-12-24",
     3.6617
@@ -14704,27 +14693,25 @@
    ],
    [
     "2026-12-23",
-    3.3008
+    3.3371
+   ],
+   [
+    "2026-12-24",
+    3.2978
    ]
   ]
  },
  "usq": {
   "COHR": {
    "d": "2026-12-23",
-   "close": 260.19,
-   "prev": 284.54,
-   "chg": -24.35,
-   "pct": -8.56,
-   "high": 260.8,
-   "low": 239.4501,
-   "t": "2026-12-23T20:53Z",
+   "close": 261.73,
+   "prev": 248.63,
+   "chg": 13.1,
+   "pct": 5.27,
+   "high": 262.0,
+   "low": 239.45,
+   "t": "2026-12-23T21:00Z",
    "hist": [
-    [
-     "2024-12-23",
-     99.02,
-     100.91,
-     98.09
-    ],
     [
      "2024-12-24",
      99.78,
@@ -17720,22 +17707,28 @@
      279.98
     ],
     [
+     "2026-12-22",
+     248.63,
+     257.14,
+     242.13
+    ],
+    [
      "2026-12-23",
-     260.19,
-     260.8,
-     239.4501
+     261.73,
+     262.0,
+     239.45
     ]
    ]
   },
   "BEC": {
    "d": "2026-12-23",
    "close": 7.5001,
-   "prev": 7.17,
-   "chg": 0.3301,
-   "pct": 4.6,
+   "prev": 6.89,
+   "chg": 0.6101,
+   "pct": 8.85,
    "high": 7.5699,
    "low": 6.7497,
-   "t": "2026-12-23T20:39Z",
+   "t": "2026-12-23T20:58Z",
    "hist": [
     [
      "2026-06-30",
@@ -18470,6 +18463,12 @@
      6.91
     ],
     [
+     "2026-12-22",
+     6.89,
+     6.89,
+     6.53
+    ],
+    [
      "2026-12-23",
      7.5001,
      7.5699,
@@ -18480,19 +18479,13 @@
   "BE": {
    "d": "2026-12-23",
    "close": 215.794,
-   "prev": 210.72,
-   "chg": 5.074,
-   "pct": 2.41,
+   "prev": 207.01,
+   "chg": 8.784,
+   "pct": 4.24,
    "high": 217.2,
    "low": 201.08,
-   "t": "2026-12-23T20:53Z",
+   "t": "2026-12-23T21:00Z",
    "hist": [
-    [
-     "2024-12-23",
-     24.2,
-     24.369,
-     23.28
-    ],
     [
      "2024-12-24",
      24.33,
@@ -21486,6 +21479,12 @@
      210.72,
      218.197,
      206.46
+    ],
+    [
+     "2026-12-22",
+     207.01,
+     207.22,
+     197.44
     ],
     [
      "2026-12-23",
