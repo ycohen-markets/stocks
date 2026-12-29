@@ -1,25 +1,25 @@
 {
  "market": {
-  "date": "2026-12-24",
+  "date": "2026-12-28",
   "sp": {
-   "date": "2026-12-24",
-   "close": 7430.93,
-   "chg": 0.71
+   "date": "2026-12-28",
+   "close": 7418.97,
+   "chg": -0.16
   },
   "nq": {
-   "date": "2026-12-24",
-   "close": 25187.15,
-   "chg": 0.63
+   "date": "2026-12-28",
+   "close": 25090.63,
+   "chg": -0.38
   },
   "dw": {
-   "date": "2026-12-24",
-   "close": 50539.15,
-   "chg": 0.86
+   "date": "2026-12-28",
+   "close": 50481.92,
+   "chg": -0.11
   },
   "vix": {
-   "date": "2026-12-24",
-   "close": 14.82,
-   "chg": -5.48
+   "date": "2026-12-28",
+   "close": 15.43,
+   "chg": 4.12
   },
   "oil": {
    "date": "2026-12-22",
@@ -27,9 +27,9 @@
    "chg": 2.57
   },
   "btc": {
-   "date": "2026-12-24",
-   "close": 49873.28,
-   "chg": 1.41
+   "date": "2026-12-28",
+   "close": 48806.21,
+   "chg": -0.32
   },
   "dramatic": [],
   "past": null,
@@ -732,97 +732,97 @@
  },
  "headlines": [
   {
-   "t": "Jensen Huang's Massive Nvidia Stock Gift Reveals Bigger Story",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/jensen-huangs-massive-nvidia-stock-145124818.html?.tsrc=rss",
+   "t": "Trump: “Almost All Chips Are Made in China (Taiwan!).” Here’s the Downside Scenario for TSMC and Nvidia",
+   "u": "https://www.tikr.com/blog/trump-almost-all-chips-are-made-in-china-taiwan-heres-the-downside-scenario-for-tsmc-and-nvidia?ref=yahoofinance&tlnk=yf-261229-ffpm33m9&.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 29 Dec 2026 14:51:24 +0000"
+   "d": "Tue, 29 Dec 2026 21:48:40 +0000"
   },
   {
-   "t": "Cathie Wood’s Forgotten Fund Is Crushing the Nasdaq",
-   "u": "https://247wallst.com/investing/2026/12/29/cathie-woods-forgotten-fund-is-crushing-the-nasdaq/?.tsrc=rss",
+   "t": "Update: US Equity Indexes Fall as Chipmakers Soft Amid Thin Trading Volumes, Higher Treasury Yields",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/us-equity-indexes-fall-chipmakers-214833391.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 29 Dec 2026 14:33:37 +0000"
+   "d": "Tue, 29 Dec 2026 21:48:33 +0000"
   },
   {
-   "t": "IonQ to Join S&P MidCap 400 Index; Xerox Up on Cyberattack Concerns | Stock Movers",
-   "u": "https://finance.yahoo.com/video/ionq-join-p-midcap-400-143014607.html?.tsrc=rss",
+   "t": "Baidu (BIDU) Stock Slides Nearly 4% as Trump’s Chip Decision Puts AI Growth at Risk",
+   "u": "https://finance.yahoo.com/technology/ai/articles/baidu-bidu-stock-slides-nearly-214757290.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 29 Dec 2026 14:30:14 +0000"
+   "d": "Tue, 29 Dec 2026 21:47:57 +0000"
   },
   {
-   "t": "Musk pushes back on report of special treatment from Nvidia",
-   "u": "https://www.proactiveinvestors.com/companies/news/1104124/musk-pushes-back-on-report-of-special-treatment-from-nvidia-1104124.html?.tsrc=rss",
+   "t": "US stocks retreat as bond yields rise ahead of Fed minutes",
+   "u": "https://finance.yahoo.com/markets/world-indices/articles/asian-markets-bounce-selloff-cuba-022839458.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 29 Dec 2026 14:29:00 +0000"
+   "d": "Tue, 29 Dec 2026 21:43:13 +0000"
   },
   {
-   "t": "S&P 500 Today: What Investors Need to Know Before the Stock Market Opens",
-   "u": "https://247wallst.com/investing/2026/12/29/sp-500-today-what-investors-need-to-know-before-the-stock-market-opens-4/?.tsrc=rss",
+   "t": "Nvidia Is “a True Show Me Story.” Its Low Multiple Won’t Lift Until Next Year’s Estimates Show Up in Earnings",
+   "u": "https://www.tikr.com/blog/nvidia-is-a-true-show-me-story-its-low-multiple-wont-lift-until-next-years-estimates-show-up-in-earnings?ref=yahoofinance&tlnk=yf-261229-5f2g6rhv&.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 29 Dec 2026 14:28:57 +0000"
+   "d": "Tue, 29 Dec 2026 21:38:06 +0000"
   },
   {
-   "t": "NVDA: Jensen Huang Gifts a Massive 933,000 Nvidia Shares",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/nvda-jensen-huang-gifts-massive-142753597.html?.tsrc=rss",
+   "t": "How major US stock indexes fared Tuesday 12/29/2026",
+   "u": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-213323473.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 29 Dec 2026 14:27:53 +0000"
+   "d": "Tue, 29 Dec 2026 21:33:23 +0000"
   },
   {
-   "t": "Stock Market Today: Dow, S&P 500, and Nasdaq in Focus at the Opening Bell",
-   "u": "https://247wallst.com/investing/2026/12/29/stock-market-today-dow-sp-500-and-nasdaq-in-focus-at-the-opening-bell-14/?.tsrc=rss",
+   "t": "Michael Burry Warns on Nvidia as Its Guarantees Reach $118 Billion",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/michael-burry-warns-nvidia-guarantees-213304110.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 29 Dec 2026 14:18:57 +0000"
+   "d": "Tue, 29 Dec 2026 21:33:04 +0000"
   },
   {
-   "t": "Wells Fargo Sees S&P 500 Reaching as High as 8,400 in 2027",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/wells-fargo-sees-p-500-142656369.html?.tsrc=rss",
+   "t": "The S&P 500 Curse? 2026’s New Members Are Down 6% on Average",
+   "u": "https://247wallst.com/investing/2026/12/29/the-sp-500-curse-2026s-new-members-are-down-6-on-average/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 29 Dec 2026 14:26:56 +0000"
+   "d": "Tue, 29 Dec 2026 21:32:32 +0000"
   },
   {
-   "t": "TSMC Stock Is Having Its Worst Quarter Since 2002, Worse Than 2008",
-   "u": "https://247wallst.com/investing/2026/12/29/tsmc-stock-is-having-its-worst-quarter-since-2002-worse-than-2008/?.tsrc=rss",
+   "t": "Nvidia faces rising chip competition as customers weigh Google and AMD - Reuters",
+   "u": "https://finance.yahoo.com/technology/articles/nvidia-faces-rising-chip-competition-213003484.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 29 Dec 2026 14:22:26 +0000"
+   "d": "Tue, 29 Dec 2026 21:30:03 +0000"
   },
   {
-   "t": "Is AMD Stock a Buy for 2027?",
-   "u": "https://www.fool.com/investing/2026/12/29/is-amd-stock-a-buy-for-2027/?.tsrc=rss",
+   "t": "Tech Names Are Dragging Markets in the Last Week of the Year. Stocks Fell.",
+   "u": "https://www.ibtimes.com/stocks-fall-alphabet-gemini-code-theft-tech-shares-3811407?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 29 Dec 2026 14:20:02 +0000"
+   "d": "Tue, 29 Dec 2026 21:12:57 +0000"
   },
   {
-   "t": "The biggest stock winners of 2026",
-   "u": "https://finance.yahoo.com/video/the-biggest-stock-winners-of-2026-140932806.html?.tsrc=rss",
+   "t": "Jensen Huang Leaving Is “on the Table” Next Year, per Gene Munster. Even an Nvidia Bull Allows a Handoff",
+   "u": "https://www.tikr.com/blog/jensen-huang-leaving-is-on-the-table-next-year-per-gene-munster-even-an-nvidia-bull-allows-a-handoff?ref=yahoofinance&tlnk=yf-261229-365mg7rc&.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 29 Dec 2026 14:09:32 +0000"
+   "d": "Tue, 29 Dec 2026 21:07:13 +0000"
   },
   {
-   "t": "Hype Stocks That Crash Like NuScale Follow a Pattern. Here’s What Usually Comes Next.",
-   "u": "https://247wallst.com/investing/2026/12/29/hype-stocks-that-crash-like-nuscale-follow-a-pattern-heres-what-usually-comes-next/?.tsrc=rss",
+   "t": "Aptiv Is Out of the S&P 500, and It’s Going Strait to the Small-Cap Index",
+   "u": "https://247wallst.com/investing/2026/12/29/aptiv-is-out-of-the-sp-500-and-its-going-strait-to-the-small-cap-index/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 29 Dec 2026 14:08:10 +0000"
+   "d": "Tue, 29 Dec 2026 21:02:45 +0000"
   },
   {
-   "t": "Dell Stock Has Surged Nearly 180% in 2026. Can the Rally Continue Through 2027?",
-   "u": "https://247wallst.com/investing/2026/12/29/dell-stock-has-surged-nearly-180-in-2026-can-the-rally-continue-through-2027/?.tsrc=rss",
+   "t": "Casino’s Reinvention Is Taking It Off the Stock Market",
+   "u": "https://app.moby.co/home/news/news-casinos-reinvention-is-taking-it-off-the-stock-market?utm_source=yahoo_finance&utm_medium=rss&.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 29 Dec 2026 14:04:20 +0000"
+   "d": "Tue, 29 Dec 2026 20:44:42 +0000"
   },
   {
-   "t": "Wall Street Sees 167% Upside for SanDisk Despite Chip Trade Risks",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/wall-street-sees-167-upside-145242092.html?.tsrc=rss",
+   "t": "What Would It Take for a $10,000 Investment in Nvidia Stock to Double by 2030?",
+   "u": "https://www.fool.com/investing/2026/12/29/what-would-it-take-for-a-usd10-000-investment-in-nvidia-stock-to-double-by-2030/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 29 Dec 2026 14:52:42 +0000"
+   "d": "Tue, 29 Dec 2026 20:36:01 +0000"
   },
   {
-   "t": "USA Rare Earth Is Up 7% Today and 43% in a Week on China Export Fears. What Will It Take to Get USAR Stock Back to $12?",
-   "u": "https://247wallst.com/investing/2026/12/29/usa-rare-earth-is-up-7-today-and-43-in-a-week-on-china-export-fears-what-will-it-take-to-get-usar-stock-back-to-12/?.tsrc=rss",
+   "t": "LeonaBio Reports Inducement Grant Under Nasdaq Listing Rule 5635(c)(4)",
+   "u": "https://finance.yahoo.com/healthcare/articles/leonabio-reports-inducement-grant-under-214600833.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 29 Dec 2026 14:51:59 +0000"
+   "d": "Tue, 29 Dec 2026 21:46:00 +0000"
   }
  ],
- "run": "2026-12-29T15:11Z",
+ "run": "2026-12-29T21:55Z",
  "errors": [
   "sec tickers: HTTP Error 403: Forbidden (https://www.sec.gov/files/company_tickers.json)",
   "sec AMAT: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0000006951.json)",
@@ -852,13 +852,13 @@
   "ELAL.TA": {
    "cur": "ILS",
    "d": "2026-12-29",
-   "close": 20.71,
+   "close": 20.7,
    "prev": 20.97,
-   "chg": -0.26,
-   "pct": -1.24,
+   "chg": -0.27,
+   "pct": -1.29,
    "high": 21.08,
    "low": 20.52,
-   "t": "2026-12-29T14:55Z",
+   "t": "2026-12-29T15:24Z",
    "hist": [
     [
      "2021-12-29",
@@ -7042,7 +7042,7 @@
     ],
     [
      "2026-12-29",
-     20.71,
+     20.7,
      21.08,
      20.52
     ]
@@ -7051,13 +7051,13 @@
   "ISRG.TA": {
    "cur": "ILS",
    "d": "2026-12-29",
-   "close": 1.561,
+   "close": 1.564,
    "prev": 1.585,
-   "chg": -0.024,
-   "pct": -1.51,
+   "chg": -0.021,
+   "pct": -1.32,
    "high": 1.588,
    "low": 1.555,
-   "t": "2026-12-29T14:49Z",
+   "t": "2026-12-29T15:24Z",
    "hist": [
     [
      "2022-06-27",
@@ -12653,7 +12653,7 @@
     ],
     [
      "2026-12-29",
-     1.561,
+     1.564,
      1.588,
      1.555
     ]
@@ -12661,10 +12661,10 @@
   }
  },
  "fx": {
-  "usdils": 3.3082,
+  "usdils": 3.3133,
   "d": "2026-12-29",
   "prev": 3.2979,
-  "pct": 0.31,
+  "pct": 0.47,
   "hist": [
    [
     "2024-12-30",
@@ -14728,20 +14728,20 @@
    ],
    [
     "2026-12-29",
-    3.3082
+    3.3133
    ]
   ]
  },
  "usq": {
   "COHR": {
    "d": "2026-12-29",
-   "close": 252.754,
+   "close": 248.2,
    "prev": 252.0,
-   "chg": 0.754,
-   "pct": 0.3,
+   "chg": -3.8,
+   "pct": -1.51,
    "high": 257.4,
-   "low": 250.85,
-   "t": "2026-12-29T15:11Z",
+   "low": 246.71,
+   "t": "2026-12-29T21:00Z",
    "hist": [
     [
      "2024-12-30",
@@ -17745,21 +17745,21 @@
     ],
     [
      "2026-12-29",
-     252.754,
+     248.2,
      257.4,
-     250.85
+     246.71
     ]
    ]
   },
   "BEC": {
    "d": "2026-12-29",
-   "close": 7.59,
+   "close": 6.96,
    "prev": 7.38,
-   "chg": 0.21,
-   "pct": 2.85,
+   "chg": -0.42,
+   "pct": -5.69,
    "high": 7.62,
-   "low": 7.58,
-   "t": "2026-12-29T14:58Z",
+   "low": 6.96,
+   "t": "2026-12-29T21:00Z",
    "hist": [
     [
      "2026-06-30",
@@ -18519,21 +18519,21 @@
     ],
     [
      "2026-12-29",
-     7.59,
+     6.96,
      7.62,
-     7.58
+     6.96
     ]
    ]
   },
   "BE": {
    "d": "2026-12-29",
-   "close": 215.815,
+   "close": 208.51,
    "prev": 214.14,
-   "chg": 1.675,
-   "pct": 0.78,
+   "chg": -5.63,
+   "pct": -2.63,
    "high": 219.43,
-   "low": 213.0,
-   "t": "2026-12-29T15:11Z",
+   "low": 207.9214,
+   "t": "2026-12-29T21:00Z",
    "hist": [
     [
      "2024-12-30",
@@ -21537,9 +21537,9 @@
     ],
     [
      "2026-12-29",
-     215.815,
+     208.51,
      219.43,
-     213.0
+     207.9214
     ]
    ]
   }
