@@ -1,25 +1,25 @@
 {
  "market": {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "sp": {
-   "date": "2026-12-23",
-   "close": 7378.44,
-   "chg": 0.82
+   "date": "2026-12-24",
+   "close": 7430.93,
+   "chg": 0.71
   },
   "nq": {
-   "date": "2026-12-23",
-   "close": 25028.96,
-   "chg": 1.14
+   "date": "2026-12-24",
+   "close": 25187.15,
+   "chg": 0.63
   },
   "dw": {
-   "date": "2026-12-23",
-   "close": 50106.46,
-   "chg": 0.65
+   "date": "2026-12-24",
+   "close": 50539.15,
+   "chg": 0.86
   },
   "vix": {
-   "date": "2026-12-23",
-   "close": 15.68,
-   "chg": -9.63
+   "date": "2026-12-24",
+   "close": 14.82,
+   "chg": -5.48
   },
   "oil": {
    "date": "2026-12-22",
@@ -27,9 +27,9 @@
    "chg": 2.57
   },
   "btc": {
-   "date": "2026-12-23",
-   "close": 49181.35,
-   "chg": 4.63
+   "date": "2026-12-24",
+   "close": 49873.28,
+   "chg": 1.41
   },
   "dramatic": [],
   "past": null,
@@ -724,104 +724,105 @@
      "nq"
     ],
     "after": {
-     "d1": 1.46
+     "d1": 1.46,
+     "w1": 3.26
     }
    }
   ]
  },
  "headlines": [
   {
-   "t": "The Stock Market Just Flashed a Signal Seen Only 4 Times Since 1929. Here's What Investors Should Know.",
-   "u": "https://www.fool.com/investing/2026/12/26/the-stock-market-just-flashed-a-signal-seen-only-4-times-since-1929-here-s-what-investors-should-know/?.tsrc=rss",
+   "t": "US Chip Controls Are at a Crossroads. Is Washington Ready for What's Next?",
+   "u": "https://finance.yahoo.com/video/us-chip-controls-are-at-a-crossroads-is-washington-ready-for-whats-next-225034759.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Sat, 26 Dec 2026 18:20:03 +0000"
+   "d": "Mon, 28 Dec 2026 22:50:34 +0000"
   },
   {
-   "t": "Prediction: A Bear Market Is Coming. Here's What 100 Years of Market History Says Every Investor Should Do Now.",
-   "u": "https://www.fool.com/investing/2026/12/26/prediction-a-bear-market-is-coming-heres-what-100-years-of-market-history-says-every-investor-should-do-now/?.tsrc=rss",
+   "t": "Hive chairman says strong results get lost when Bitcoin and Nvidia fall",
+   "u": "https://www.thestreet.com/crypto/markets/hive-chairman-says-strong-results-get-lost-when-bitcoin-and-nvidia-fall?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Sat, 26 Dec 2026 18:05:02 +0000"
+   "d": "Tue, 29 Dec 2026 00:00:00 +0000"
   },
   {
-   "t": "Donald Trump Is About to Face a Divided Washington. Here's What History Says Could Happen to the S&P 500 in 2027.",
-   "u": "https://www.fool.com/investing/2026/12/26/donald-trump-is-about-to-face-a-divided-washington-here-s-what-history-says-could-happen-to-the-s-and-p-500-in-2027/?.tsrc=rss",
+   "t": "Is It Too Late to Buy VOO? History Has Good and Bad News for Investors.",
+   "u": "https://www.fool.com/investing/2026/12/28/is-it-too-late-to-buy-voo-history-has-good-and-bad-news-for-investors/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Sat, 26 Dec 2026 17:50:02 +0000"
+   "d": "Mon, 28 Dec 2026 23:41:02 +0000"
   },
   {
-   "t": "Regional Bank Stocks Just Hit Their Weakest Point vs. the S&P 500 in KRE’s 20-Year History",
-   "u": "https://247wallst.com/investing/2026/12/26/regional-bank-stocks-just-hit-their-weakest-point-vs-the-sp-500-in-kres-20-year-history/?.tsrc=rss",
+   "t": "Would Warren Buffett Buy Nvidia Right Now?",
+   "u": "https://www.fool.com/investing/2026/12/28/would-warren-buffett-buy-nvidia-right-now/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Sat, 26 Dec 2026 17:43:36 +0000"
+   "d": "Mon, 28 Dec 2026 23:20:02 +0000"
   },
   {
-   "t": "SCHD Doesn’t Own Apple or Nvidia. Fidelity’s High Dividend ETF Owns Both, Yields About 3% and Has Averaged Nearly 13% a Year Since 2016",
-   "u": "https://247wallst.com/investing/etf/2026/12/26/schd-doesnt-own-apple-or-nvidia-fidelitys-high-dividend-etf-owns-both-yields-about-3-and-has-averaged-nearly-13-a-year-since-2016/?.tsrc=rss",
+   "t": "BC-Select Stock Indices",
+   "u": "https://finance.yahoo.com/markets/world-indices/articles/bc-select-stock-indices-223016338.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Sat, 26 Dec 2026 17:33:15 +0000"
+   "d": "Mon, 28 Dec 2026 22:30:16 +0000"
   },
   {
-   "t": "Prediction: A $3,000 Investment in Nvidia Made Today Will Be Worth This Much 12 Months From Now",
-   "u": "https://www.fool.com/investing/2026/12/26/prediction-a-usd3-000-investment-in-nvidia-made-today-will-be-worth-this-much-12-months-from-now/?.tsrc=rss",
+   "t": "Stock market sinks after U.S. airstrikes against Cuba",
+   "u": "https://www.cbsnews.com/news/stock-market-today-cuba-strikes-chip-stocks/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Sat, 26 Dec 2026 17:21:01 +0000"
+   "d": "Mon, 28 Dec 2026 22:22:30 +0000"
   },
   {
-   "t": "5 things you probably didn't know about Nvidia CEO Jensen Huang",
-   "u": "https://www.thestreet.com/personalities/things-you-didnt-know-about-jensen-huang?.tsrc=rss",
+   "t": "Stock Market Today, Dec. 28: Stocks Slip as Tensions with Cuba and New AI Chip Export Curbs Weigh on Tech",
+   "u": "https://www.fool.com/coverage/stock-market-today/2026/12/28/stock-market-today-dec-28-stocks-slip-as-tensions-with-cuba-and-new-ai-chip-export-curbs-weigh-on-tech/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Sat, 26 Dec 2026 16:29:00 +0000"
+   "d": "Mon, 28 Dec 2026 22:16:55 +0000"
   },
   {
-   "t": "The Calculator Company Is Beating Every Magnificent Seven Stock in 2026",
-   "u": "https://247wallst.com/investing/2026/12/26/the-calculator-company-is-beating-every-magnificent-seven-stock-in-2026/?.tsrc=rss",
+   "t": "Opera Limited (OPRA): A 77% Upside Target at 9.8x Earnings, With E-Commerce Slowing",
+   "u": "https://finance.yahoo.com/technology/ai/articles/opera-limited-opra-77-upside-221131523.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Sat, 26 Dec 2026 16:27:35 +0000"
+   "d": "Mon, 28 Dec 2026 22:11:31 +0000"
   },
   {
-   "t": "Meet President Donald Trump's 3 Largest Stock Holdings",
-   "u": "https://www.fool.com/investing/2026/12/26/meet-president-donald-trump-3-largest-stock-holdings/?.tsrc=rss",
+   "t": "Monday.com (MNDY): $36 Million in AI ARR as Growth Slows to the High Teens",
+   "u": "https://finance.yahoo.com/technology/ai/articles/monday-com-mndy-36-million-221122632.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Sat, 26 Dec 2026 16:26:02 +0000"
+   "d": "Mon, 28 Dec 2026 22:11:22 +0000"
   },
   {
-   "t": "Is Wall Street too bullish for 2027?",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/wall-street-too-bullish-2027-162121059.html?.tsrc=rss",
+   "t": "Penguin Solutions (PENG): Revenue Up 68% and a 104% Upside Target, Tied to the Memory Cycle",
+   "u": "https://finance.yahoo.com/technology/ai/articles/penguin-solutions-peng-revenue-68-221113944.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Sat, 26 Dec 2026 16:21:21 +0000"
+   "d": "Mon, 28 Dec 2026 22:11:13 +0000"
   },
   {
-   "t": "Linked to Nvidia’s Top Job, Arm’s CEO Is Now Up for a $273 Million Package",
-   "u": "https://247wallst.com/investing/2026/12/26/linked-to-nvidias-top-job-arms-ceo-is-now-up-for-a-273-million-package/?.tsrc=rss",
+   "t": "/C O R R E C T I O N - S&P Dow Jones Indices/",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/flex-set-join-p-500-225400172.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Sat, 26 Dec 2026 15:57:38 +0000"
+   "d": "Mon, 28 Dec 2026 23:50:00 +0000"
   },
   {
-   "t": "Broadcom's Dividend Keeps Growing. Is It the Best AI Income Stock?",
-   "u": "https://www.fool.com/investing/2026/12/26/broadcoms-dividend-keeps-growing-is-it-the-best-ai-income-stock/?.tsrc=rss",
+   "t": "Why Vera Therapeutics Stock Topped the Market Today",
+   "u": "https://www.fool.com/investing/2026/12/28/why-vera-therapeutics-stock-topped-the-market-today/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Sat, 26 Dec 2026 17:50:02 +0000"
+   "d": "Mon, 28 Dec 2026 23:30:26 +0000"
   },
   {
-   "t": "Americans Are Driving the Oldest Cars on Record, and O’Reilly Turned $1,000 Into More Than $4,000 in a Decade",
-   "u": "https://247wallst.com/investing/2026/12/26/americans-are-driving-the-oldest-cars-on-record-and-oreilly-turned-1000-into-more-than-4000-in-a-decade/?.tsrc=rss",
+   "t": "Axiom Solutions to join S&P 500 as IonQ enters MidCap 400 in index reshuffle",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/axiom-solutions-join-p-500-230232144.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Sat, 26 Dec 2026 17:31:16 +0000"
+   "d": "Mon, 28 Dec 2026 23:02:32 +0000"
   },
   {
-   "t": "The Air Taxi Boom Will Need a Lot of Power. 3 Energy Stocks That Could Benefit.",
-   "u": "https://www.fool.com/investing/2026/12/26/the-air-taxi-boom-will-need-a-lot-of-power-3-energy-stocks-that-could-benefit/?.tsrc=rss",
+   "t": "Stock Market Today, Dec. 28: UWM Holdings Rises but Remains Down 90% Since Its IPO. Could Lower Mortgage Rates Spark a Comeback?",
+   "u": "https://www.fool.com/coverage/stock-market-today/2026/12/28/stock-market-today-dec-28-uwm-holdings-rises-but-remains-down-90-since-its-ipo-could-lower-mortgage-rates-spark-a-comeback/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Sat, 26 Dec 2026 16:50:02 +0000"
+   "d": "Mon, 28 Dec 2026 22:57:52 +0000"
   },
   {
-   "t": "Could $10,000 in Joby Aviation Stock Become $1 Million or More?",
-   "u": "https://www.fool.com/investing/2026/12/26/could-10-000-in-joby-aviation-stock-become-usd1-million-or-more/?.tsrc=rss",
+   "t": "Stock Market Today, Dec. 28: Grab Shares Slip Amid Tech Sector Decline as Traders Eye Full-Year Earnings Next",
+   "u": "https://www.fool.com/coverage/stock-market-today/2026/12/28/stock-market-today-dec-28-grab-shares-slip-amid-tech-sector-decline-as-traders-eye-full-year-earnings-next/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Sat, 26 Dec 2026 16:24:02 +0000"
+   "d": "Mon, 28 Dec 2026 22:57:27 +0000"
   }
  ],
- "run": "2026-12-26T18:56Z",
+ "run": "2026-12-29T00:18Z",
  "errors": [
   "sec tickers: HTTP Error 403: Forbidden (https://www.sec.gov/files/company_tickers.json)",
   "sec AMAT: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0000006951.json)",
@@ -857,14 +858,8 @@
    "pct": -0.86,
    "high": 20.85,
    "low": 20.25,
-   "t": "2026-12-25T11:44Z",
+   "t": "2026-12-28T15:27Z",
    "hist": [
-    [
-     "2021-12-27",
-     1.744,
-     1.8063,
-     1.7353
-    ],
     [
      "2021-12-28",
      1.7763,
@@ -7056,7 +7051,7 @@
    "pct": -0.37,
    "high": 1.638,
    "low": 1.6,
-   "t": "2026-12-25T11:44Z",
+   "t": "2026-12-28T15:24Z",
    "hist": [
     [
      "2022-06-27",
@@ -12648,23 +12643,11 @@
   }
  },
  "fx": {
-  "usdils": 3.2824,
-  "d": "2026-12-26",
-  "prev": 3.3075,
-  "pct": -0.76,
+  "usdils": 3.3154,
+  "d": "2026-12-29",
+  "prev": 3.2979,
+  "pct": 0.53,
   "hist": [
-   [
-    "2024-12-25",
-    3.645
-   ],
-   [
-    "2024-12-26",
-    3.6315
-   ],
-   [
-    "2024-12-27",
-    3.659
-   ],
    [
     "2024-12-30",
     3.6816
@@ -14722,34 +14705,26 @@
     3.3075
    ],
    [
-    "2026-12-26",
-    3.2824
+    "2026-12-28",
+    3.2979
+   ],
+   [
+    "2026-12-29",
+    3.3154
    ]
   ]
  },
  "usq": {
   "COHR": {
-   "d": "2026-12-24",
-   "close": 257.4,
-   "prev": 261.73,
-   "chg": -4.33,
-   "pct": -1.65,
-   "high": 262.27,
-   "low": 254.06,
-   "t": "2026-12-24T18:00Z",
+   "d": "2026-12-28",
+   "close": 252.0,
+   "prev": 257.4,
+   "chg": -5.4,
+   "pct": -2.1,
+   "high": 255.35,
+   "low": 247.2253,
+   "t": "2026-12-28T21:00Z",
    "hist": [
-    [
-     "2024-12-26",
-     99.6,
-     100.4,
-     97.48
-    ],
-    [
-     "2024-12-27",
-     96.99,
-     98.79,
-     95.92
-    ],
     [
      "2024-12-30",
      94.84,
@@ -17743,18 +17718,24 @@
      257.4,
      262.27,
      254.06
+    ],
+    [
+     "2026-12-28",
+     252.0,
+     255.35,
+     247.2253
     ]
    ]
   },
   "BEC": {
-   "d": "2026-12-24",
-   "close": 7.26,
-   "prev": 7.57,
-   "chg": -0.31,
-   "pct": -4.1,
-   "high": 7.76,
-   "low": 7.26,
-   "t": "2026-12-24T17:59Z",
+   "d": "2026-12-28",
+   "close": 7.38,
+   "prev": 7.26,
+   "chg": 0.12,
+   "pct": 1.65,
+   "high": 7.38,
+   "low": 6.965,
+   "t": "2026-12-28T20:59Z",
    "hist": [
     [
      "2026-06-30",
@@ -18505,31 +18486,25 @@
      7.26,
      7.76,
      7.26
+    ],
+    [
+     "2026-12-28",
+     7.38,
+     7.38,
+     6.965
     ]
    ]
   },
   "BE": {
-   "d": "2026-12-24",
-   "close": 212.42,
-   "prev": 217.51,
-   "chg": -5.09,
-   "pct": -2.34,
-   "high": 220.74,
-   "low": 211.35,
-   "t": "2026-12-24T18:00Z",
+   "d": "2026-12-28",
+   "close": 214.14,
+   "prev": 212.42,
+   "chg": 1.72,
+   "pct": 0.81,
+   "high": 214.45,
+   "low": 206.0101,
+   "t": "2026-12-28T21:00Z",
    "hist": [
-    [
-     "2024-12-26",
-     24.33,
-     24.46,
-     23.67
-    ],
-    [
-     "2024-12-27",
-     22.9,
-     24.84,
-     22.65
-    ],
     [
      "2024-12-30",
      22.51,
@@ -21523,6 +21498,12 @@
      212.42,
      220.74,
      211.35
+    ],
+    [
+     "2026-12-28",
+     214.14,
+     214.45,
+     206.0101
     ]
    ]
   }
