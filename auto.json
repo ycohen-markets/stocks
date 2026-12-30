@@ -1,35 +1,31 @@
 {
  "market": {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "sp": {
-   "date": "2026-12-28",
-   "close": 7418.97,
-   "chg": -0.16
+   "date": "2026-12-29",
+   "close": 7393.4,
+   "chg": -0.34
   },
   "nq": {
-   "date": "2026-12-28",
-   "close": 25090.63,
-   "chg": -0.38
+   "date": "2026-12-29",
+   "close": 24936.33,
+   "chg": -0.61
   },
   "dw": {
-   "date": "2026-12-28",
-   "close": 50481.92,
-   "chg": -0.11
+   "date": "2026-12-29",
+   "close": 50455.94,
+   "chg": -0.05
   },
-  "vix": {
-   "date": "2026-12-28",
-   "close": 15.43,
-   "chg": 4.12
-  },
+  "vix": null,
   "oil": {
    "date": "2026-12-22",
    "close": 86.64,
    "chg": 2.57
   },
   "btc": {
-   "date": "2026-12-28",
-   "close": 48029.25,
-   "chg": -1.91
+   "date": "2026-12-29",
+   "close": 47982.14,
+   "chg": -0.1
   },
   "dramatic": [],
   "past": null,
@@ -677,7 +673,8 @@
     ],
     "after": {
      "d1": 0.65,
-     "w1": -0.01
+     "w1": -0.01,
+     "m1": 1.31
     }
    },
    {
@@ -732,97 +729,97 @@
  },
  "headlines": [
   {
-   "t": "NAVER D2SF Invests in OpenGraph Labs, a Physical AI Data Startup",
-   "u": "https://finance.yahoo.com/technology/ai/articles/naver-d2sf-invests-opengraph-labs-023400375.html?.tsrc=rss",
+   "t": "The S&P 500 Is Adding a New AI Infrastructure Stock. Here’s What to Know Before Investing",
+   "u": "https://247wallst.com/investing/2026/12/30/the-sp-500-is-adding-a-new-ai-infrastructure-stock-heres-what-to-know-before-investing/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 30 Dec 2026 02:34:00 +0000"
+   "d": "Wed, 30 Dec 2026 14:03:08 +0000"
   },
   {
-   "t": "Rapid7 Stock Gets New AI Testing Tools With NVIDIA Deal",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/rapid7-stock-gets-ai-testing-021109924.html?.tsrc=rss",
+   "t": "If You'd Put $10,000 Into Bitcoin and the S&P 500 5 Years Ago, Only 1 Bet Would Have Grown",
+   "u": "https://www.fool.com/investing/2026/12/30/if-you-d-put-usd10-000-into-bitcoin-and-the-s-and-p-500-five-years-ago-only-one-bet-would-have-grown/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 30 Dec 2026 02:11:09 +0000"
+   "d": "Wed, 30 Dec 2026 13:50:02 +0000"
   },
   {
-   "t": "AWS Raises Nvidia B200 Rental Rates By 10% — What's Driving The Hikes",
-   "u": "https://stocktwits.com/news-articles/markets/equity/aws-raises-nvidia-b200-rental-rates-by-10-what-s-driving-the-hikes/cNdykqCRafK?.tsrc=rss",
+   "t": "T-Bills Now Pay About What SPYD Does: Switch?",
+   "u": "https://www.trefis.com/stock/spyd/articles/639887/t-bills-now-pay-about-what-spyd-dividend-etf-does-switch/2026-12-30?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 30 Dec 2026 02:05:34 +0000"
+   "d": "Wed, 30 Dec 2026 13:41:19 +0000"
   },
   {
-   "t": "Prediction: A $10,000 Investment in Nvidia Right Now Could Be Worth This Much by the End of 2027 in a Best-Case Scenario",
-   "u": "https://www.fool.com/investing/2026/12/29/prediction-a-10000-investment-in-nvidia-right-now-could-be-worth-this-much-by-the-end-of-2027-in-a-best-case-scenario/?.tsrc=rss",
+   "t": "Nvidia Stock Is Still Down 25% in 2026, and Now Its Distributors Are Seeing Cancellations",
+   "u": "https://247wallst.com/investing/2026/12/30/nvidia-stock-is-still-down-25-in-2026-and-now-its-distributors-are-seeing-cancellations/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 30 Dec 2026 01:32:01 +0000"
+   "d": "Wed, 30 Dec 2026 13:37:34 +0000"
   },
   {
-   "t": "U.S. stock futures muted after Wall St ends lower; Fed mins awaited",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/u-stock-futures-muted-wall-003500305.html?.tsrc=rss",
+   "t": "Staples Fund XLP Beat The S&P 500 By $9,100 On $100,000 In A Year. Buy More?",
+   "u": "https://www.trefis.com/stock/xlp/articles/640056/staples-fund-xlp-beat-the-s-p-500-by-9-100-on-100-000-in-a-year-buy-more/2026-12-30?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 30 Dec 2026 00:35:00 +0000"
+   "d": "Wed, 30 Dec 2026 13:30:55 +0000"
   },
   {
-   "t": "The Stock Market Is Sounding an Alarm for the First Time in Nearly 30 Years. Here's Where the S&P 500 Is Headed in 2027, According to History.",
-   "u": "https://www.fool.com/investing/2026/12/29/the-stock-market-is-sounding-an-alarm-for-the-first-time-in-nearly-30-years-here-s-where-the-s-and-p-500-is-headed-in-2027-according-to-history/?.tsrc=rss",
+   "t": "Nvidia Could Double Even After Growth Slows, Demmert Says",
+   "u": "https://finance.yahoo.com/video/nvidia-could-double-even-growth-132500059.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 30 Dec 2026 00:20:02 +0000"
+   "d": "Wed, 30 Dec 2026 13:25:00 +0000"
   },
   {
-   "t": "Why Brink's Stock Topped the Market on Tuesday",
-   "u": "https://www.fool.com/investing/2026/12/29/why-brink-s-stock-topped-the-market-on-tuesday/?.tsrc=rss",
+   "t": "We May Be Witnessing a Historic Rotation Into Healthcare Stocks (and I'm Not Talking About Eli Lilly)",
+   "u": "https://www.fool.com/investing/2026/12/30/we-may-be-witnessing-a-historic-rotation-into-healthcare-stocks-and-im-not-talking-about-eli-lilly/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 29 Dec 2026 23:53:11 +0000"
+   "d": "Wed, 30 Dec 2026 13:24:02 +0000"
   },
   {
-   "t": "Scott Bessent: America’s “Investment Supercycle Is in Full Swing.” Dell and Nvidia Are Cashing the Checks",
-   "u": "https://www.tikr.com/blog/scott-bessent-americas-investment-supercycle-is-in-full-swing-dell-and-nvidia-are-cashing-the-checks?ref=yahoofinance&tlnk=yf-261229-g37cv6c5&.tsrc=rss",
+   "t": "This Is the Largest Stock in the S&P 500 Index With a 5%+ Dividend Yield",
+   "u": "https://www.fool.com/investing/2026/12/30/this-is-the-largest-stock-in-the-s-and-p-500-index-with-a-5-dividend-yield/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 29 Dec 2026 23:48:47 +0000"
+   "d": "Wed, 30 Dec 2026 13:24:02 +0000"
   },
   {
-   "t": "AMD vs. Nvidia: Here's the Deciding Factor on Which Is the Better Buy for 2027",
-   "u": "https://www.fool.com/investing/2026/12/29/amd-vs-nvidia-here-s-the-deciding-factor-on-which-is-the-better-buy-for-2027/?.tsrc=rss",
+   "t": "Down Nearly 30% From Its High, This Is My Favorite Way to Invest in the AI Chip Boom in 2027.",
+   "u": "https://www.fool.com/investing/2026/12/30/down-nearly-30-from-its-high-this-is-my-favorite-way-to-invest-in-the-ai-chip-boom-in-2027/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 29 Dec 2026 23:25:02 +0000"
+   "d": "Wed, 30 Dec 2026 13:24:02 +0000"
   },
   {
-   "t": "If You Invest $1,000 in VOO Today, Here's What History Says It Could Be Worth in 10 Years",
-   "u": "https://www.fool.com/investing/2026/12/29/if-you-invest-usd1-000-in-voo-today-here-s-what-history-says-it-could-be-worth-in-10-years/?.tsrc=rss",
+   "t": "Opinion: Analysts’ Estimates Make 2026 the Peak for Nvidia. That’s a Warning for Anyone Buying the Dip",
+   "u": "https://www.tikr.com/blog/nvidia-stock-2026-peak-growth-buy-the-dip?ref=yahoofinance&tlnk=yf-261230-gqcpg63x&.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 29 Dec 2026 23:25:02 +0000"
+   "d": "Wed, 30 Dec 2026 13:20:56 +0000"
   },
   {
-   "t": "Why Micron Stock Keeps Falling",
-   "u": "https://www.fool.com/investing/2026/12/29/why-micron-stock-keeps-falling/?.tsrc=rss",
+   "t": "Could Anthropic Stock Hit $1,000? Dan Ives Didn’t Say No",
+   "u": "https://247wallst.com/investing/2026/12/30/could-anthropic-stock-hit-1000-dan-ives-didnt-say-no/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 29 Dec 2026 23:25:01 +0000"
+   "d": "Wed, 30 Dec 2026 14:07:30 +0000"
   },
   {
-   "t": "One AI Stock to Buy in 2027 and Hold for Five Years",
-   "u": "https://www.fool.com/investing/2026/12/29/one-ai-stock-to-buy-in-2027-and-hold-for-five-years/?.tsrc=rss",
+   "t": "Oracle said to be exploring $15.7 billion Broadcom loan for OpenAI's Jalapeño chips",
+   "u": "https://www.proactiveinvestors.com/companies/news/1104145/oracle-said-to-be-exploring-15-7-billion-broadcom-loan-for-openai-s-jalapeno-chips-1104145.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 30 Dec 2026 00:20:02 +0000"
+   "d": "Wed, 30 Dec 2026 13:57:00 +0000"
   },
   {
-   "t": "Why Fortinet Stock Was Up Today",
-   "u": "https://www.fool.com/investing/2026/12/29/why-fortinet-stock-is-up-today/?.tsrc=rss",
+   "t": "Update: US Equity Futures Rise Pre-Bell as Traders Await Fed December Minutes",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/us-equity-futures-rise-pre-134918708.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 29 Dec 2026 23:53:02 +0000"
+   "d": "Wed, 30 Dec 2026 13:49:18 +0000"
   },
   {
-   "t": "Nordson Stock Has One Thing Left To Prove",
-   "u": "https://www.trefis.com/stock/ndsn/articles/639178/nordson-stock-has-one-thing-left-to-prove/2026-12-29?.tsrc=rss",
+   "t": "Buy, Sell Or Hold Lowe's Stock At $220?",
+   "u": "https://www.trefis.com/stock/low/articles/639888/buy-sell-or-hold-lowe-s-stock-at-220/2026-12-30?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 29 Dec 2026 23:47:04 +0000"
+   "d": "Wed, 30 Dec 2026 13:35:35 +0000"
   },
   {
-   "t": "Stock Market Today, Dec. 29: Nasdaq Slides as Micron Leads Tech Sell-Off and Treasury Yields Rise",
-   "u": "https://www.fool.com/coverage/stock-market-today/2026/12/29/stock-market-today-dec-29-nasdaq-slides-as-micron-leads-tech-sell-off-and-treasury-yields-rise/?.tsrc=rss",
+   "t": "46.3% of Berkshire Hathaway's Portfolio Is Parked in 3 Stocks That Paid the Conglomerate $1.6 Billion in Dividends During 2026",
+   "u": "https://www.fool.com/investing/2026/12/30/46-3-berkshire-hathaway-s-portfolio-parked-3-stocks-paid-conglomerate-usd1-6-billion-dividends-2026/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Tue, 29 Dec 2026 23:40:08 +0000"
+   "d": "Wed, 30 Dec 2026 13:35:01 +0000"
   }
  ],
- "run": "2026-12-30T03:02Z",
+ "run": "2026-12-30T14:29Z",
  "errors": [
   "sec tickers: HTTP Error 403: Forbidden (https://www.sec.gov/files/company_tickers.json)",
   "sec AMAT: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0000006951.json)",
@@ -851,21 +848,15 @@
  "tase": {
   "ELAL.TA": {
    "cur": "ILS",
-   "d": "2026-12-29",
-   "close": 20.7,
-   "prev": 20.97,
-   "chg": -0.27,
-   "pct": -1.29,
-   "high": 21.08,
-   "low": 20.52,
-   "t": "2026-12-29T15:24Z",
+   "d": "2026-12-30",
+   "close": 20.76,
+   "prev": 20.7,
+   "chg": 0.06,
+   "pct": 0.29,
+   "high": 20.95,
+   "low": 20.6,
+   "t": "2026-12-30T14:14Z",
    "hist": [
-    [
-     "2021-12-29",
-     1.7503,
-     1.7905,
-     1.7369
-    ],
     [
      "2021-12-30",
      1.6959,
@@ -7045,19 +7036,25 @@
      20.7,
      21.08,
      20.52
+    ],
+    [
+     "2026-12-30",
+     20.76,
+     20.95,
+     20.6
     ]
    ]
   },
   "ISRG.TA": {
    "cur": "ILS",
-   "d": "2026-12-29",
-   "close": 1.564,
-   "prev": 1.585,
-   "chg": -0.021,
-   "pct": -1.32,
-   "high": 1.588,
-   "low": 1.555,
-   "t": "2026-12-29T15:24Z",
+   "d": "2026-12-30",
+   "close": 1.56,
+   "prev": 1.564,
+   "chg": -0.004,
+   "pct": -0.26,
+   "high": 1.62,
+   "low": 1.55,
+   "t": "2026-12-30T14:01Z",
    "hist": [
     [
      "2022-06-27",
@@ -12656,15 +12653,21 @@
      1.564,
      1.588,
      1.555
+    ],
+    [
+     "2026-12-30",
+     1.56,
+     1.62,
+     1.55
     ]
    ]
   }
  },
  "fx": {
-  "usdils": 3.3135,
+  "usdils": 3.326,
   "d": "2026-12-30",
   "prev": 3.3168,
-  "pct": -0.1,
+  "pct": 0.28,
   "hist": [
    [
     "2024-12-30",
@@ -14732,7 +14735,7 @@
    ],
    [
     "2026-12-30",
-    3.3135
+    3.326
    ]
   ]
  },
