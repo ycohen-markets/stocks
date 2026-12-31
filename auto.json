@@ -6,13 +6,21 @@
    "close": 7331.44,
    "chg": -0.84
   },
-  "nq": null,
+  "nq": {
+   "date": "2026-12-30",
+   "close": 24729.82,
+   "chg": -0.83
+  },
   "dw": {
    "date": "2026-12-30",
    "close": 49962.51,
    "chg": -0.98
   },
-  "vix": null,
+  "vix": {
+   "date": "2026-12-30",
+   "close": 16.82,
+   "chg": 8.17
+  },
   "oil": {
    "date": "2026-12-29",
    "close": 80.9,
@@ -725,97 +733,97 @@
  },
  "headlines": [
   {
-   "t": "SpaceX or Nvidia? Here's Which Stock Analysts Expect to Perform Better in 2027.",
-   "u": "https://www.fool.com/investing/2026/12/30/spacex-or-nvidia-here-s-which-stock-analysts-expect-to-perform-better-in-2027/?.tsrc=rss",
+   "t": "The stock market's easy-money era is over, and investors need a new game plan for 2027",
+   "u": "https://finance.yahoo.com/markets/article/the-stock-markets-easy-money-era-is-over-and-investors-need-a-new-game-plan-for-2027-135617097.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Thu, 31 Dec 2026 02:33:02 +0000"
+   "d": "Thu, 31 Dec 2026 13:56:17 +0000"
   },
   {
-   "t": "Nvidia-linked stock hits 52-week high despite declining revenue",
-   "u": "https://www.thestreet.com/investing/stocks/rapid7-nvidia-linked-stock-hits-52-week-high-despite-declining-revenue?.tsrc=rss",
+   "t": "4 S&P 500 Industrial Dividend Stocks That Struggled in 2026 and Can Rebound in 2027",
+   "u": "https://247wallst.com/investing/2026/12/31/4-sp-500-industrial-dividend-stocks-that-struggled-in-2026-and-can-rebound-in-2027/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Thu, 31 Dec 2026 01:37:00 +0000"
+   "d": "Thu, 31 Dec 2026 14:27:38 +0000"
   },
   {
-   "t": "Is The Stock Market Open On New Year’s Eve? Here Are NYSE, Nasdaq Trading Hours Heading Into 2027",
-   "u": "https://stocktwits.com/news-articles/markets/equity/is-stock-market-open-new-year-eve-nyse-nasdaq-trading-hours-2027/cN3GYYLRaXd?.tsrc=rss",
+   "t": "Wall Street Thinks Nvidia Will Hit $233 in 2027. I Think It Will Go Far Higher.",
+   "u": "https://www.fool.com/investing/2026/12/31/wall-street-thinks-nvidia-will-hit-usd233-in-2027-i-think-it-will-go-far-higher/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Thu, 31 Dec 2026 01:21:28 +0000"
+   "d": "Thu, 31 Dec 2026 14:20:02 +0000"
   },
   {
-   "t": "What Is Nvidia (NVDA) CEO Jensen Huang Set To Tell Congress On AI?",
-   "u": "https://finance.yahoo.com/technology/ai/articles/nvidia-nvda-ceo-jensen-huang-010924170.html?.tsrc=rss",
+   "t": "Dell Is Down 40% From Its September High. What Will It Take to Get Back to $590?",
+   "u": "https://www.tikr.com/blog/dell-is-down-40-from-its-september-high-what-will-it-take-to-get-back-to-590?ref=yahoofinance&tlnk=yf-261231-qx3mjmqw&.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Thu, 31 Dec 2026 01:09:24 +0000"
+   "d": "Thu, 31 Dec 2026 14:09:41 +0000"
   },
   {
-   "t": "U.S. stock futures steady after Wall Street’s third straight decline",
-   "u": "https://finance.yahoo.com/markets/stocks/articles/u-stock-futures-steady-wall-010219634.html?.tsrc=rss",
+   "t": "Wall Street set to finish challenging December on a cautious note",
+   "u": "https://www.proactiveinvestors.com/companies/news/1104176/wall-street-set-to-finish-challenging-december-on-a-cautious-note-1104176.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Thu, 31 Dec 2026 01:02:19 +0000"
+   "d": "Thu, 31 Dec 2026 14:00:00 +0000"
   },
   {
-   "t": "If a Stock Market Crash Does Hit in 2027, History Says How This Kind of Year Tends to Finish",
-   "u": "https://www.fool.com/investing/2026/12/30/if-a-stock-market-crash-does-hit-in-2027-history-says-how-this-kind-of-year-tends-to-finish/?.tsrc=rss",
+   "t": "The S&P 500 Isn't as Passive as Most Investors Think. Here's What Happens Behind the Scenes.",
+   "u": "https://www.fool.com/investing/2026/12/31/sp-500-isnt-as-passive-as-most-investors-think-what-happens-behind-scenes/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Thu, 31 Dec 2026 01:01:02 +0000"
+   "d": "Thu, 31 Dec 2026 13:55:02 +0000"
   },
   {
-   "t": "Elon Musk’s Nvidia post misses a big 2027 stock warning",
-   "u": "https://www.thestreet.com/investing/stocks/elon-musk-nvidia-post-misses-2027-stock-warning?.tsrc=rss",
+   "t": "Investors Urged to Go Beyond AI Trade in 2027 as Hawkish Monetary Policy Likely to Undermine Consumers",
+   "u": "https://finance.yahoo.com/economy/policy/articles/investors-urged-beyond-ai-trade-134523551.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Thu, 31 Dec 2026 00:37:00 +0000"
+   "d": "Thu, 31 Dec 2026 13:45:23 +0000"
   },
   {
-   "t": "S&P 500, Nasdaq Drop For Third Session Amid Broader Tech Weakness, While Fed Minutes Reveal Lingering Inflation —  ANT, UBER, INTC, NVDA, SPCX In Focus",
-   "u": "https://stocktwits.com/news-articles/markets/equity/s-and-p-500-nasdaq-drop-for-third-session-amid-broader-tech-weakness-while-fed-minutes-reveal-lingering-inflation-ant-uber-intc-nvda-spcx-in-focus/cNdzimRRaXP?.tsrc=rss",
+   "t": "Amazon Is Raising the Rent on Nvidia’s B200 Again. The GPU Glut Isn’t Here Yet",
+   "u": "https://www.tikr.com/blog/amazon-is-raising-the-rent-on-nvidias-b200-again-the-gpu-glut-isnt-here-yet?ref=yahoofinance&tlnk=yf-261231-754g2p37&.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 30 Dec 2026 23:51:20 +0000"
+   "d": "Thu, 31 Dec 2026 13:38:17 +0000"
   },
   {
-   "t": "Google Could Match Nvidia's AI Chip Production in 2027",
-   "u": "https://finance.yahoo.com/technology/ai/articles/google-could-match-nvidias-ai-231510180.html?.tsrc=rss",
+   "t": "LIS Technologies Announces Closing of Full Exercise of Over-Allotment Option in Initial Public Offering",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/lis-technologies-announces-closing-full-132900748.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Wed, 30 Dec 2026 23:15:10 +0000"
+   "d": "Thu, 31 Dec 2026 13:29:00 +0000"
   },
   {
-   "t": "Why Akamai Technologies Stock Was a Winner on Wednesday",
-   "u": "https://www.fool.com/investing/2026/12/30/why-akamai-technologies-stock-was-a-winner-on-wednesday/?.tsrc=rss",
+   "t": "BTIG Strategist Jonathan Krinsky Expects S&P 500 to Decline Towards 6,600 Before Establishing a Market Bottom",
+   "u": "https://investorshub.advfn.com/market-news/article/42284/btig-strategist-jonathan-krinsky-expects-sp-500-to-decline-towards-6600-before-establishing-a-market-bottom?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Thu, 31 Dec 2026 01:46:28 +0000"
+   "d": "Thu, 31 Dec 2026 13:26:58 +0000"
   },
   {
-   "t": "Prediction: A $1.5 Trillion Bubble Will Burst in 2027 and Bring President Donald Trump's Bull Market to a Screeching Halt",
-   "u": "https://www.fool.com/investing/2026/12/30/prediction-a-usd1-5-trillion-bubble-will-burst-in-2027-and-bring-president-donald-trump-s-bull-market-to-a-screeching-halt/?.tsrc=rss",
+   "t": "Nasdaq Approves Listing of Combined ClearOne–Cortigent Company",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/nasdaq-approves-listing-combined-clearone-140000328.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Thu, 31 Dec 2026 01:20:03 +0000"
+   "d": "Thu, 31 Dec 2026 14:00:00 +0000"
   },
   {
-   "t": "Cipher Digital Is No Longer Just A Bitcoin Miner",
-   "u": "https://www.trefis.com/stock/cifr/articles/639815/cipher-digital-is-no-longer-just-a-bitcoin-miner/2026-12-30?.tsrc=rss",
+   "t": "JEPI Paid About $162,700 on $500,000 Over Four Years. SPYI Paid About $264,100, and Its Shares Grew More Too",
+   "u": "https://247wallst.com/personal-finance/2026/12/31/jepi-paid-about-162700-on-500000-over-four-years-spyi-paid-about-264100-and-its-shares-grew-more-too/?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Thu, 31 Dec 2026 01:04:46 +0000"
+   "d": "Thu, 31 Dec 2026 13:38:54 +0000"
   },
   {
-   "t": "LG ELECTRONICS TO UNVEIL LG ONSPIRE AT CES 2027, PUTTING AI AT THE HEART OF THE VEHICLE",
-   "u": "https://finance.yahoo.com/technology/ai/articles/lg-electronics-unveil-lg-onspire-010000475.html?.tsrc=rss",
+   "t": "Did SentinelOne Change As Much As Its Stock?",
+   "u": "https://www.trefis.com/stock/s/articles/640685/did-sentinelone-change-as-much-as-its-stock/2026-12-31?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Thu, 31 Dec 2026 01:00:00 +0000"
+   "d": "Thu, 31 Dec 2026 13:31:54 +0000"
   },
   {
-   "t": "Why Rubrik Stock Crushed the Market on Wednesday",
-   "u": "https://www.fool.com/investing/2026/12/30/why-rubrik-stock-crushed-the-market-on-wednesday/?.tsrc=rss",
+   "t": "Flux Power Announces 1-for-30 Reverse Stock Split",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/flux-power-announces-1-30-133000076.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Thu, 31 Dec 2026 00:37:05 +0000"
+   "d": "Thu, 31 Dec 2026 13:30:00 +0000"
   },
   {
-   "t": "Why Cisco Stock Bumped Higher Today",
-   "u": "https://www.fool.com/investing/2026/12/30/why-cisco-stock-bumped-higher-today/?.tsrc=rss",
+   "t": "Exchange-Traded Funds, Equity Futures Lower Pre-Bell Thursday Amid Oil Surge",
+   "u": "https://finance.yahoo.com/markets/articles/exchange-traded-funds-equity-futures-132457833.html?.tsrc=rss",
    "src": "Yahoo Finance",
-   "d": "Thu, 31 Dec 2026 00:06:30 +0000"
+   "d": "Thu, 31 Dec 2026 13:24:57 +0000"
   }
  ],
- "run": "2026-12-31T03:07Z",
+ "run": "2026-12-31T14:42Z",
  "errors": [
   "sec tickers: HTTP Error 403: Forbidden (https://www.sec.gov/files/company_tickers.json)",
   "sec AMAT: HTTP Error 403: Forbidden (https://data.sec.gov/api/xbrl/companyfacts/CIK0000006951.json)",
@@ -844,21 +852,15 @@
  "tase": {
   "ELAL.TA": {
    "cur": "ILS",
-   "d": "2026-12-30",
-   "close": 20.82,
-   "prev": 20.7,
-   "chg": 0.12,
-   "pct": 0.58,
-   "high": 20.95,
-   "low": 20.6,
-   "t": "2026-12-30T15:24Z",
+   "d": "2026-12-31",
+   "close": 21.0,
+   "prev": 20.82,
+   "chg": 0.18,
+   "pct": 0.86,
+   "high": 21.36,
+   "low": 20.86,
+   "t": "2026-12-31T14:27Z",
    "hist": [
-    [
-     "2021-12-30",
-     1.6959,
-     1.7598,
-     1.677
-    ],
     [
      "2022-01-03",
      1.9507,
@@ -7038,19 +7040,25 @@
      20.82,
      20.95,
      20.6
+    ],
+    [
+     "2026-12-31",
+     21.0,
+     21.36,
+     20.86
     ]
    ]
   },
   "ISRG.TA": {
    "cur": "ILS",
-   "d": "2026-12-30",
-   "close": 1.564,
+   "d": "2026-12-31",
+   "close": 1.521,
    "prev": 1.564,
-   "chg": 0.0,
-   "pct": 0.0,
-   "high": 1.62,
-   "low": 1.55,
-   "t": "2026-12-30T15:24Z",
+   "chg": -0.043,
+   "pct": -2.75,
+   "high": 1.567,
+   "low": 1.49,
+   "t": "2026-12-31T14:26Z",
    "hist": [
     [
      "2022-06-27",
@@ -12655,15 +12663,21 @@
      1.564,
      1.62,
      1.55
+    ],
+    [
+     "2026-12-31",
+     1.521,
+     1.567,
+     1.49
     ]
    ]
   }
  },
  "fx": {
-  "usdils": 3.3284,
+  "usdils": 3.3661,
   "d": "2026-12-31",
   "prev": 3.3056,
-  "pct": 0.69,
+  "pct": 1.83,
   "hist": [
    [
     "2024-12-31",
@@ -14731,20 +14745,20 @@
    ],
    [
     "2026-12-31",
-    3.3284
+    3.3661
    ]
   ]
  },
  "usq": {
   "COHR": {
-   "d": "2026-12-30",
-   "close": 244.52,
-   "prev": 248.2,
-   "chg": -3.68,
-   "pct": -1.48,
-   "high": 253.26,
-   "low": 241.3,
-   "t": "2026-12-30T21:00Z",
+   "d": "2026-12-31",
+   "close": 241.97,
+   "prev": 244.52,
+   "chg": -2.55,
+   "pct": -1.04,
+   "high": 246.6246,
+   "low": 241.7,
+   "t": "2026-12-31T14:42Z",
    "hist": [
     [
      "2024-12-31",
@@ -17751,6 +17765,12 @@
      244.52,
      253.26,
      241.3
+    ],
+    [
+     "2026-12-31",
+     241.97,
+     246.6246,
+     241.7
     ]
    ]
   },
@@ -18535,14 +18555,14 @@
    ]
   },
   "BE": {
-   "d": "2026-12-30",
-   "close": 210.36,
-   "prev": 208.51,
-   "chg": 1.85,
-   "pct": 0.89,
-   "high": 218.25,
-   "low": 206.29,
-   "t": "2026-12-30T21:00Z",
+   "d": "2026-12-31",
+   "close": 207.73,
+   "prev": 210.36,
+   "chg": -2.63,
+   "pct": -1.25,
+   "high": 210.97,
+   "low": 206.86,
+   "t": "2026-12-31T14:42Z",
    "hist": [
     [
      "2024-12-31",
@@ -21549,6 +21569,12 @@
      210.36,
      218.25,
      206.29
+    ],
+    [
+     "2026-12-31",
+     207.73,
+     210.97,
+     206.86
     ]
    ]
   }
