@@ -537,9 +537,18 @@ button.pri{background:linear-gradient(90deg,#60a5fa,#a855f7);border:none;color:#
         <div class="hint">רושמים את מה שכתוב בבלינק, ב"תנועות בחשבון". הכמות ומחיר הקנייה יתעדכנו לבד.</div>
         <div class="row" style="margin-top:6px"><button id="heTBuy" class="pri">קניתי עוד</button><button id="heTSell">מכרתי</button></div>
         <label>כמה מניות<input id="heTQty" type="number" inputmode="decimal" step="any" min="0" placeholder="למשל 0.0717"></label>
+        <label>תאריך<input id="heTDate" type="date"></label>
         <label><span id="heTAmtL">כמה שילמתי</span>, <span class="heCur">בדולרים</span><input id="heTAmt" type="number" inputmode="decimal" step="any" min="0" placeholder="למשל 20.00"></label>
         <div id="heTErr" class="err"></div>
         <button id="heTGo" class="pri" style="margin-top:6px;width:100%">רשום את הקנייה</button>
+      </div>
+      <div id="heCalc" class="hidden" style="margin-top:12px;border-top:1px solid var(--line);padding-top:10px">
+        <b>🧮 אם אמכור – כמה יישאר לי?</b>
+        <div class="hint">רק חישוב. שום דבר לא נמכר ולא נרשם.</div>
+        <label>כמה מניות למכור <button id="heCAll" type="button" style="padding:2px 10px">הכול</button><input id="heCQty" type="number" inputmode="decimal" step="any" min="0"></label>
+        <label>מחיר מכירה למניה, בדולרים <span class="hint">(מתחיל מהמחיר של עכשיו – אפשר לשנות)</span><input id="heCPx" type="number" inputmode="decimal" step="any" min="0"></label>
+        <label style="display:flex;gap:8px;align-items:center"><input id="heCFee" type="checkbox" style="width:auto;margin:0"> כבר עשיתי החודש 10 פעולות או יותר (אז יש עמלה)</label>
+        <div id="heCOut" style="margin-top:8px;line-height:1.7"></div>
       </div>
     </div>
     <div id="holdGrid" class="holdgrid"></div>
@@ -703,7 +712,7 @@ function fixS(d){
   ['hist','full'].forEach(c=>Object.keys(d[c]).forEach(k=>{ const h=d[c][k]; if(!isObj(h)||!Array.isArray(h.values)) { delete d[c][k]; return; } h.values=h.values.filter(x=>Array.isArray(x)&&typeof x[0]==='string'&&/^\d{4}-\d{2}-\d{2}/.test(x[0])&&x[1]>0); }));
   Object.keys(d.ticks).forEach(k=>{ if(!Array.isArray(d.ticks[k])) delete d.ticks[k]; });
   Object.keys(d.notes).forEach(k=>{ if(!Array.isArray(d.notes[k])) delete d.notes[k]; else d.notes[k]=d.notes[k].filter(n=>isObj(n)&&n.id!=null&&n.ts>0); });
-  d.holdings=(Array.isArray(d.holdings)?d.holdings:[]).filter(h=>isObj(h)&&typeof h.sym==='string'&&/^[A-Z0-9.\/^:-]{1,15}$/.test(h.sym)&&h.qty>0&&h.qty<1e9).map(h=>({sym:h.sym,qty:+h.qty,buy:h.buy>0&&h.buy<1e7?+h.buy:null,px:h.px>0&&h.px<1e7?+h.px:null,pxd:typeof h.pxd==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(h.pxd)?h.pxd:null,...(typeof h.buyAuto==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(h.buyAuto)?{buyAuto:h.buyAuto}:{})}));
+  d.holdings=(Array.isArray(d.holdings)?d.holdings:[]).filter(h=>isObj(h)&&typeof h.sym==='string'&&/^[A-Z0-9.\/^:-]{1,15}$/.test(h.sym)&&h.qty>0&&h.qty<1e9).map(h=>({sym:h.sym,qty:+h.qty,buy:h.buy>0&&h.buy<1e7?+h.buy:null,px:h.px>0&&h.px<1e7?+h.px:null,pxd:typeof h.pxd==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(h.pxd)?h.pxd:null,...(typeof h.buyAuto==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(h.buyAuto)?{buyAuto:h.buyAuto}:{}),...(lotsOk(h.lots,h.qty)?{lots:lotsOk(h.lots,h.qty)}:{})}));
   if(!isObj(d.credits)||typeof d.credits.day!=='string'||!(d.credits.used>=0)) d.credits={day:'',used:0};
   if(!Array.isArray(d.symbols)||!d.symbols.length) d.symbols=DEFAULT_SYMS.slice();
   d.symbols=d.symbols.filter(x=>isObj(x)&&typeof x.sym==='string'&&/^[A-Z0-9.\/^:-]{1,15}$/.test(x.sym)).map(x=>({...x,name:String(x.name||x.sym).slice(0,40)}));
@@ -742,6 +751,9 @@ const $ = id => document.getElementById(id);
 const safeU = u => /^https?:\/\//i.test(String(u||'')) ? String(u) : '#'; // never javascript: links from data files
 // Data files (news / fundamentals / auto.json from outside sources / imported backups) never carry HTML: drop < and > from every text in them.
 function noTags(v){ if(typeof v==='string') return v.replace(/[<>]/g,''); if(Array.isArray(v)) return v.map(noTags); if(v&&typeof v==='object'){ const o={}; for(const k of Object.keys(v)){ if(k==='__proto__'||k==='constructor'||k==='prototype') continue; o[k]=noTags(v[k]); } return o; } return v; }
+/* Purchase lots of a holding: [[date, shares, dollars paid], ...], oldest first. Kept only while they add up to the quantity. */
+function lotsOk(L,qty){ if(!Array.isArray(L)||!L.length||L.length>300) return null; const o=L.filter(x=>Array.isArray(x)&&typeof x[0]==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x[0])&&x[1]>0&&x[1]<1e9&&x[2]>=0&&x[2]<1e9).map(x=>[x[0],+x[1],+x[2]]);
+  if(o.length!==L.length) return null; const sum=o.reduce((a,x)=>a+x[1],0); if(!(qty>0)||Math.abs(sum-qty)>Math.max(1e-4,qty*1e-4)) return null; return o.sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0); }
 const today = () => { try{ return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jerusalem'}).format(new Date()); }catch(e){ return new Date().toISOString().slice(0,10); } };
 const utcDay = () => new Date().toISOString().slice(0,10);
 const fmt = (n,d=2) => n==null||isNaN(n) ? '—' : Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -3031,28 +3043,61 @@ function heCurSet(){ const sym=(heSym||$('heSym').value.trim().toUpperCase()); d
 function editHold(sym){ heSym=sym||null; const h=sym?(S.holdings||[]).find(x=>x.sym===sym):null; delete $('heDel').dataset.c; $('heDel').textContent='מחק מהרשימה'; setTimeout(heCurSet,0);
   $('heTitle').textContent=h?'עריכה: '+((S.symbols.find(x=>x.sym===sym)||{}).name||sym):'הוספת מניה';
   $('heSym').value=h?h.sym:''; $('heSym').disabled=!!h; $('heQty').value=h?h.qty:''; $('heVal').value=''; $('heBuy').value=h&&h.buy>0?h.buy:''; $('hePaid').value=h&&h.buy>0&&!h.buyAuto?+(h.buy*h.qty).toFixed(2):''; $('heErr').textContent='';
-  $('heDel').classList.toggle('hidden',!h); $('heTrade').classList.toggle('hidden',!h); heTMode('buy'); $('heTQty').value=''; $('heTAmt').value=''; $('heTErr').textContent=''; $('holdEdit').classList.remove('hidden'); $('holdEdit').scrollIntoView({block:'nearest'}); }
+  $('heDel').classList.toggle('hidden',!h); $('heTrade').classList.toggle('hidden',!h); $('heCalc').classList.toggle('hidden',!h||isTA(h.sym)); $('heTDate').value=today(); if(h&&!isTA(h.sym)){ $('heCQty').value=h.qty; const P=holdPrice(h.sym); $('heCPx').value=P?+P.p.toFixed(2):''; $('heCFee').checked=false; setTimeout(heCalcRun,0); } heTMode('buy'); $('heTQty').value=''; $('heTAmt').value=''; $('heTErr').textContent=''; $('holdEdit').classList.remove('hidden'); $('holdEdit').scrollIntoView({block:'nearest'}); }
 $('heSym').addEventListener('input',heCurSet);
 /* A new buy or sell, written exactly as in the broker's "account activity": the quantity changes, and the buy price becomes the average */
 let heTM='buy';
+/* Sale calculator: Blink's fee, and Israeli capital-gains tax (25%) computed in shekels lot by lot (oldest shares are sold first):
+   A = shekel gain (sale rate vs purchase-day rate), B = dollar gain at the sale rate. Both gains → tax on the smaller; both losses → the smaller loss; mixed → no tax. */
+function fxOn(d){ const H=AUTO&&AUTO.fx&&Array.isArray(AUTO.fx.hist)?AUTO.fx.hist:[]; let r=null; for(const x of H){ if(x[0]<=d) r=x[1]; else break; } return r>1&&r<10?r:null; }
+function blinkFee(q,val){ return Math.round(Math.min(Math.max(1.5,0.01*q),0.018*val)*100)/100; } // 1 cent a share, at least $1.50, at most 1.8% of the trade
+function sellCalc(h,q,px,feeOn){
+  const val=q*px, fee=feeOn?blinkFee(q,val):0, rS=fxILS(); let cost=0, T=0, exact=true, left=q;
+  const lots=lotsOk(h.lots,h.qty)||[[null,h.qty,h.buy>0?h.buy*h.qty:0]];
+  for(const L of lots){ if(left<=1e-9) break; const part=Math.min(left,L[1]); left-=part;
+    const c=L[2]*part/L[1], pr=part*px-fee*part/q; cost+=c; const rB=L[0]?fxOn(L[0]):null;
+    if(!rS){ exact=false; continue; } const B=(pr-c)*rS; let A=B; if(rB) A=pr*rS-c*rB; else exact=false;
+    T+=(A>0&&B>0)?Math.min(A,B):(A<0&&B<0)?Math.max(A,B):0; }
+  const taxILS=Math.max(0,T)*0.25, tax=rS?taxILS/rS:0, gain=val-fee-cost;
+  return {val,fee,cost,gain,tax,taxILS,lossILS:T<0?-T:0,cash:val-fee-tax,net:gain-tax,rS,exact,noBuy:!(h.buy>0)}; }
+function heCalcRun(){ const h=(S.holdings||[]).find(x=>x.sym===heSym); const o=$('heCOut'); if(!h||isTA(h.sym)){ o.innerHTML=''; return; }
+  if(!AUTO){ getAuto().then(()=>{ if(AUTO) heCalcRun(); }); }
+  const q=parseFloat($('heCQty').value), px=parseFloat($('heCPx').value);
+  if(!(q>0)||!(px>0)){ o.innerHTML='<div class="hint">כתוב כמה מניות ובאיזה מחיר.</div>'; return; }
+  if(q>h.qty+1e-6){ o.innerHTML=`<div class="err">יש לך רק ${qtyTxt(h.qty)} מניות.</div>`; return; }
+  if(!(h.buy>0)){ o.innerHTML='<div class="err">חסר מחיר הקנייה של המניה הזו, אז אי אפשר לחשב רווח ומס. כתוב למעלה כמה שילמת.</div>'; return; }
+  const r=sellCalc(h,q,px,$('heCFee').checked), cls=n=>n>=0?'up':'down', ils=n=>r.rS?` <span class="hint">(₪${(n*r.rS).toFixed(2)})</span>`:'';
+  o.innerHTML=`<div>שווי המכירה: <b class="ltr">${usd(r.val)}</b></div>
+    <div>עמלת בלינק: <b class="ltr">${usd(r.fee)}</b> ${r.fee?'':`<span class="hint">– 10 הפעולות הראשונות בחודש בחינם (אחרת ${usd(blinkFee(q,r.val))})</span>`}</div>
+    <div>קנית את המניות האלה ב־<b class="ltr">${usd(r.cost)}</b></div>
+    <div>${r.gain>=0?'רווח':'הפסד'} לפני מס: <b class="ltr ${cls(r.gain)}">${sUsd(r.gain)}</b></div>
+    <div>מס רווח הון (25%): <b class="ltr">${usd(r.tax)}</b>${r.tax?` <span class="hint">(₪${r.taxILS.toFixed(2)})</span>`:''}</div>
+    <div style="margin-top:4px">יישאר לך ביד: <b class="ltr">${usd(r.cash)}</b>${ils(r.cash)}</div>
+    <div>${r.net>=0?'רווח נקי':'הפסד נקי'} (אחרי עמלה ומס): <b class="ltr ${cls(r.net)}">${sUsd(r.net)}</b></div>
+    ${r.lossILS?`<div class="hint">יש כאן הפסד לצורכי מס של ₪${r.lossILS.toFixed(2)}. בלינק מקזזת אותו מרווחים אחרים שלך באותה שנה, כך שתשלם פחות מס עליהם.</div>`:''}
+    ${r.gain>0&&!r.tax?'<div class="hint">אין מס, למרות הרווח בדולרים: בישראל המס מחושב גם בשקלים, ובגלל שינוי שער הדולר אין כאן רווח בשקלים.</div>':''}
+    <div class="hint" style="margin-top:4px">המס בישראל מחושב בשקלים, לפי שער הדולר ביום הקנייה וביום המכירה${r.rS?' (היום '+r.rS.toFixed(3)+')':''}. ${r.exact?'החישוב לפי ימי הקנייה שלך, והמניות הוותיקות נמכרות ראשונות.':'אין לי את תאריכי הקנייה, אז זו הערכה (25% מהרווח בדולרים) – המס האמיתי יכול להיות רק נמוך יותר.'} בלינק מנכה את המס בעצמה, והסכום שלה יכול להיות שונה בכמה סנטים (שער יציג של יום המכירה). לא כולל מס יסף (רק להכנסות גבוהות מאוד) והפרשי המרת מט"ח.</div>`; }
+['heCQty','heCPx'].forEach(id=>$(id).addEventListener('input',heCalcRun)); $('heCFee').addEventListener('change',heCalcRun);
+$('heCAll').onclick=()=>{ const h=(S.holdings||[]).find(x=>x.sym===heSym); if(h){ $('heCQty').value=h.qty; heCalcRun(); } };
 function heTMode(m){ heTM=m; $('heTBuy').classList.toggle('pri',m==='buy'); $('heTSell').classList.toggle('pri',m==='sell'); $('heTAmtL').textContent=m==='buy'?'כמה שילמתי':'כמה קיבלתי'; $('heTGo').textContent=m==='buy'?'רשום את הקנייה':'רשום את המכירה'; $('heTErr').textContent=''; }
 $('heTBuy').onclick=()=>heTMode('buy');
 $('heTSell').onclick=()=>heTMode('sell');
 $('heTGo').onclick=()=>{
   const h=(S.holdings||[]).find(x=>x.sym===heSym); if(!h) return;
-  const q=parseFloat($('heTQty').value), amt=parseFloat($('heTAmt').value), cur=curOf(h.sym);
+  const q=parseFloat($('heTQty').value), amt=parseFloat($('heTAmt').value), cur=curOf(h.sym), td=/^\d{4}-\d{2}-\d{2}$/.test($('heTDate').value)?$('heTDate').value:today(), lots=lotsOk(h.lots,h.qty);
   if(!(q>0)||q>=1e9){ $('heTErr').textContent='צריך לכתוב כמה מניות (למשל 0.0717).'; return; }
   if(!(amt>0)||amt>=1e9){ $('heTErr').textContent=heTM==='buy'?'צריך לכתוב כמה שילמת.':'צריך לכתוב כמה קיבלת.'; return; }
   const oldCost=h.buy>0?h.buy*h.qty:null; let msg, apply;
   if(heTM==='buy'){
     const nq=+(h.qty+q).toFixed(6), cost=oldCost!=null?oldCost+amt:null, nb=cost!=null?+(cost/nq).toPrecision(10):+(amt/q).toPrecision(10);
     msg=`קנייה של ${h.sym}: ${qtyTxt(q)} מניות ב־${usd(amt,2,cur)}\n\nכמות חדשה: ${qtyTxt(nq)} (היה ${qtyTxt(h.qty)})\n${cost!=null?'שילמתי בסך הכול: '+usd(cost,2,cur):'מחיר קנייה למניה: '+usd(nb,2,cur)}`;
-    apply=()=>{ h.qty=nq; h.buy=nb; delete h.buyAuto; };
+    apply=()=>{ h.qty=nq; h.buy=nb; delete h.buyAuto; if(lots){ lots.push([td,q,amt]); h.lots=lotsOk(lots,nq)||undefined; if(!h.lots) delete h.lots; } else delete h.lots; };
   } else {
     if(q>h.qty+1e-6){ $('heTErr').textContent=`יש לך רק ${qtyTxt(h.qty)} מניות – אי אפשר למכור ${qtyTxt(q)}.`; return; }
-    const nq=+(h.qty-q).toFixed(6), gain=h.buy>0?amt-h.buy*q:null, all=nq<1e-5;
+    const nq=+(h.qty-q).toFixed(6), all=nq<1e-5; let gain=h.buy>0?amt-h.buy*q:null, nl=null;
+    if(lots&&!all){ let left=q, c=0; nl=[]; lots.forEach(L=>{ const take=Math.min(left,L[1]); left-=take; c+=L[2]*take/L[1]; if(L[1]-take>1e-9) nl.push([L[0],+(L[1]-take).toFixed(6),+(L[2]*(L[1]-take)/L[1]).toFixed(4)]); }); gain=amt-c; }
     msg=`מכירה של ${h.sym}: ${qtyTxt(q)} מניות ב־${usd(amt,2,cur)}\n\n${all?'מכרת הכול – המניה תצא מ"המניות שלי".':'כמות חדשה: '+qtyTxt(nq)+' (היה '+qtyTxt(h.qty)+')'}${gain!=null?'\n'+(gain>=0?'רווחת במכירה הזו: ':'הפסדת במכירה הזו: ')+usd(Math.abs(gain),2,cur):''}`;
-    apply=()=>{ if(all) S.holdings=(S.holdings||[]).filter(x=>x!==h); else h.qty=nq; };
+    apply=()=>{ if(all) S.holdings=(S.holdings||[]).filter(x=>x!==h); else { h.qty=nq; if(nl){ const c=nl.reduce((a,x)=>a+x[2],0); h.lots=lotsOk(nl,nq)||undefined; if(h.lots) h.buy=+(c/nq).toPrecision(10); else delete h.lots; } } };
   }
   if(!confirm(msg+'\n\nלרשום?')) return;
   holdSnap(heTM==='buy'?'קנייה':'מכירה'); apply(); save(); $('holdEdit').classList.add('hidden'); heSym=null; renderHold(); setStatus(heTM==='buy'?'הקנייה נרשמה':'המכירה נרשמה');
@@ -3068,7 +3113,7 @@ $('heSave').onclick=()=>{
   const prevH=(S.holdings||[]).find(x=>x.sym===sym)||{}, oldPaid=prevH.buy>0&&!prevH.buyAuto?+(prevH.buy*prevH.qty).toFixed(2):null;
   if(paid>0&&(paid!==oldPaid||!(buy>0))) buy=+(paid/qty).toPrecision(10); // a newly typed total wins; untouched total → the per-share price stays
   const added=ensureSym(sym);
-  const list=(S.holdings||[]).filter(x=>x.sym!==sym); const prev=(S.holdings||[]).find(x=>x.sym===sym)||{}; list.push({sym,qty,buy:buy>0?buy:null,px:prev.px||null,pxd:prev.pxd||null,...(prev.buyAuto&&buy>0&&buy===prev.buy?{buyAuto:prev.buyAuto}:{})}); holdSnap('עריכה'); S.holdings=list; save();
+  const list=(S.holdings||[]).filter(x=>x.sym!==sym); const prev=(S.holdings||[]).find(x=>x.sym===sym)||{}; list.push({sym,qty,buy:buy>0?buy:null,px:prev.px||null,pxd:prev.pxd||null,...(lotsOk(prev.lots,qty)&&buy===prev.buy?{lots:prev.lots}:{}),...(prev.buyAuto&&buy>0&&buy===prev.buy?{buyAuto:prev.buyAuto}:{})}); holdSnap('עריכה'); S.holdings=list; save();
   $('holdEdit').classList.add('hidden'); heSym=null; renderHold();
   if(added){ renderGrid(); try{ refreshQuotes(); loadAllHistory(); }catch(e){} } };
 function openHold(){ renderHold(); $('hold').classList.remove('hidden'); requestAnimationFrame(()=>$('hold').classList.add('open')); if(!(history.state&&history.state.hold)) history.pushState({...(history.state||{}),hold:1},''); }
@@ -3107,7 +3152,8 @@ function applyHoldRows(rows){
     const list=(S.holdings||[]).filter(h=>!drop.includes(h.sym)); let added=false;
     rows.forEach(r=>{ const sym=r[0], old=list.find(x=>x.sym===sym), buy=r[2]>0?+r[2]:null; if(ensureSym(sym,r[3])) added=true;
       const px=r[4]>0&&r[4]<1e7?+r[4]:null, pxd=typeof r[5]==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(r[5])?r[5]:null;
-      if(old){ old.qty=+r[1]; if(buy){ old.buy=buy; delete old.buyAuto; } if(px){ old.px=px; old.pxd=pxd; } } else list.push({sym,qty:+r[1],buy,px,pxd}); });
+      const lots=lotsOk(r[6],+r[1]);
+      if(old){ old.qty=+r[1]; if(buy){ old.buy=buy; delete old.buyAuto; } if(px){ old.px=px; old.pxd=pxd; } if(lots) old.lots=lots; else if(!lotsOk(old.lots,old.qty)) delete old.lots; } else list.push({sym,qty:+r[1],buy,px,pxd,...(lots?{lots}:{})}); });
     holdSnap('קוד'); S.holdings=list; save(); if(added){ renderGrid(); try{ refreshQuotes(); loadAllHistory(); }catch(e){} } openHold(); setStatus('הרשימה "המניות שלי" עודכנה'); };
   go();
 }
