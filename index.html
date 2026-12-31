@@ -532,6 +532,15 @@ button.pri{background:linear-gradient(90deg,#60a5fa,#a855f7);border:none;color:#
       <label>או: מחיר קנייה ממוצע למניה, <span class="heCur">בדולרים</span><input id="heBuy" type="number" inputmode="decimal" step="any" min="0" placeholder="לא חובה"></label>
       <div id="heErr" class="err"></div>
       <div class="row" style="margin-top:6px"><button class="pri" id="heSave">שמור</button><button id="heCancel">ביטול</button><button id="heDel" class="hidden">מחק מהרשימה</button></div>
+      <div id="heTrade" class="hidden" style="margin-top:12px;border-top:1px solid var(--line);padding-top:10px">
+        <b>➕➖ קנייה או מכירה חדשה</b>
+        <div class="hint">רושמים את מה שכתוב בבלינק, ב"תנועות בחשבון". הכמות ומחיר הקנייה יתעדכנו לבד.</div>
+        <div class="row" style="margin-top:6px"><button id="heTBuy" class="pri">קניתי עוד</button><button id="heTSell">מכרתי</button></div>
+        <label>כמה מניות<input id="heTQty" type="number" inputmode="decimal" step="any" min="0" placeholder="למשל 0.0717"></label>
+        <label><span id="heTAmtL">כמה שילמתי</span>, <span class="heCur">בדולרים</span><input id="heTAmt" type="number" inputmode="decimal" step="any" min="0" placeholder="למשל 20.00"></label>
+        <div id="heTErr" class="err"></div>
+        <button id="heTGo" class="pri" style="margin-top:6px;width:100%">רשום את הקנייה</button>
+      </div>
     </div>
     <div id="holdGrid" class="holdgrid"></div>
     <div class="row" style="margin-top:10px"><button id="holdAdd">+ הוספת מניה</button><button id="holdCode">📋 הדבקת קוד</button></div>
@@ -3022,8 +3031,32 @@ function heCurSet(){ const sym=(heSym||$('heSym').value.trim().toUpperCase()); d
 function editHold(sym){ heSym=sym||null; const h=sym?(S.holdings||[]).find(x=>x.sym===sym):null; delete $('heDel').dataset.c; $('heDel').textContent='מחק מהרשימה'; setTimeout(heCurSet,0);
   $('heTitle').textContent=h?'עריכה: '+((S.symbols.find(x=>x.sym===sym)||{}).name||sym):'הוספת מניה';
   $('heSym').value=h?h.sym:''; $('heSym').disabled=!!h; $('heQty').value=h?h.qty:''; $('heVal').value=''; $('heBuy').value=h&&h.buy>0?h.buy:''; $('hePaid').value=h&&h.buy>0&&!h.buyAuto?+(h.buy*h.qty).toFixed(2):''; $('heErr').textContent='';
-  $('heDel').classList.toggle('hidden',!h); $('holdEdit').classList.remove('hidden'); $('holdEdit').scrollIntoView({block:'nearest'}); }
+  $('heDel').classList.toggle('hidden',!h); $('heTrade').classList.toggle('hidden',!h); heTMode('buy'); $('heTQty').value=''; $('heTAmt').value=''; $('heTErr').textContent=''; $('holdEdit').classList.remove('hidden'); $('holdEdit').scrollIntoView({block:'nearest'}); }
 $('heSym').addEventListener('input',heCurSet);
+/* A new buy or sell, written exactly as in the broker's "account activity": the quantity changes, and the buy price becomes the average */
+let heTM='buy';
+function heTMode(m){ heTM=m; $('heTBuy').classList.toggle('pri',m==='buy'); $('heTSell').classList.toggle('pri',m==='sell'); $('heTAmtL').textContent=m==='buy'?'כמה שילמתי':'כמה קיבלתי'; $('heTGo').textContent=m==='buy'?'רשום את הקנייה':'רשום את המכירה'; $('heTErr').textContent=''; }
+$('heTBuy').onclick=()=>heTMode('buy');
+$('heTSell').onclick=()=>heTMode('sell');
+$('heTGo').onclick=()=>{
+  const h=(S.holdings||[]).find(x=>x.sym===heSym); if(!h) return;
+  const q=parseFloat($('heTQty').value), amt=parseFloat($('heTAmt').value), cur=curOf(h.sym);
+  if(!(q>0)||q>=1e9){ $('heTErr').textContent='צריך לכתוב כמה מניות (למשל 0.0717).'; return; }
+  if(!(amt>0)||amt>=1e9){ $('heTErr').textContent=heTM==='buy'?'צריך לכתוב כמה שילמת.':'צריך לכתוב כמה קיבלת.'; return; }
+  const oldCost=h.buy>0?h.buy*h.qty:null; let msg, apply;
+  if(heTM==='buy'){
+    const nq=+(h.qty+q).toFixed(6), cost=oldCost!=null?oldCost+amt:null, nb=cost!=null?+(cost/nq).toPrecision(10):+(amt/q).toPrecision(10);
+    msg=`קנייה של ${h.sym}: ${qtyTxt(q)} מניות ב־${usd(amt,2,cur)}\n\nכמות חדשה: ${qtyTxt(nq)} (היה ${qtyTxt(h.qty)})\n${cost!=null?'שילמתי בסך הכול: '+usd(cost,2,cur):'מחיר קנייה למניה: '+usd(nb,2,cur)}`;
+    apply=()=>{ h.qty=nq; h.buy=nb; delete h.buyAuto; };
+  } else {
+    if(q>h.qty+1e-6){ $('heTErr').textContent=`יש לך רק ${qtyTxt(h.qty)} מניות – אי אפשר למכור ${qtyTxt(q)}.`; return; }
+    const nq=+(h.qty-q).toFixed(6), gain=h.buy>0?amt-h.buy*q:null, all=nq<1e-5;
+    msg=`מכירה של ${h.sym}: ${qtyTxt(q)} מניות ב־${usd(amt,2,cur)}\n\n${all?'מכרת הכול – המניה תצא מ"המניות שלי".':'כמות חדשה: '+qtyTxt(nq)+' (היה '+qtyTxt(h.qty)+')'}${gain!=null?'\n'+(gain>=0?'רווחת במכירה הזו: ':'הפסדת במכירה הזו: ')+usd(Math.abs(gain),2,cur):''}`;
+    apply=()=>{ if(all) S.holdings=(S.holdings||[]).filter(x=>x!==h); else h.qty=nq; };
+  }
+  if(!confirm(msg+'\n\nלרשום?')) return;
+  holdSnap(heTM==='buy'?'קנייה':'מכירה'); apply(); save(); $('holdEdit').classList.add('hidden'); heSym=null; renderHold(); setStatus(heTM==='buy'?'הקנייה נרשמה':'המכירה נרשמה');
+};
 $('heCancel').onclick=()=>{ $('holdEdit').classList.add('hidden'); heSym=null; };
 $('heDel').onclick=()=>{ const b=$('heDel'); if(!b.dataset.c){ b.dataset.c=1; b.textContent='בטוח?'; return; } delete b.dataset.c; b.textContent='מחק מהרשימה';
   holdSnap('מחיקה'); S.holdings=(S.holdings||[]).filter(x=>x.sym!==heSym); save(); $('holdEdit').classList.add('hidden'); heSym=null; renderHold(); };
